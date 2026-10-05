@@ -9,6 +9,12 @@ const focusSections = [
     image: `${base}projects/dr-langhammer/hero-current.jpg`,
     width: 1800,
     height: 1059,
+    slides: [
+      [`${base}projects/dr-langhammer/hero-current.jpg`, "Dr. Langhammer website redesign preview"],
+      [`${base}projects/old-adhs.webp`, "ADHS website preview"],
+      [`${base}projects/maks/hero.jpg`, "MAKS therapy website preview"],
+      [`${base}projects/schatzkiste/hero.jpg`, "Ulmer Schatzkiste website preview"],
+    ],
     summary: "Digitale Auftritte fuer Praxen und medizinische Angebote: ruhig, vertrauensbildend und klar strukturiert.",
     proof: "Information Architecture · UX Audit · UI System · Responsive Website",
     href: `${base}projects/dr-langhammer/`,
@@ -20,51 +26,52 @@ const focusSections = [
         href: `${base}projects/dr-langhammer/`,
       },
       {
-        label: "ADHS Website",
-        meta: "Live website · Healthcare",
+        label: "ADHS Ulm",
+        meta: "Healthcare website for fast orientation, local trust and a calm information flow.",
         href: "https://adhs-ulm.de/",
         external: true,
-      },
-      {
-        label: "ADHS Figma",
-        meta: "Design file · Website system",
-        href: "https://www.figma.com/design/gPuYzENEiLhXCIJqrBHXH2/ADHS.view?node-id=0-1&t=jYUtr5gJcTNgrwFL-1",
-        external: true,
+        actions: [
+          ["Website", "https://adhs-ulm.de/", true],
+          ["Figma", "https://www.figma.com/design/gPuYzENEiLhXCIJqrBHXH2/ADHS.view?node-id=0-1&t=jYUtr5gJcTNgrwFL-1", true],
+        ],
       },
       {
         label: "MAKS-Therapie",
-        meta: "Live website · Dementia therapy",
+        meta: "Dementia therapy website with a clear four-part method and strong trust signals.",
         href: "https://www.maks-therapie.de/",
         external: true,
-      },
-      {
-        label: "MAKS Figma",
-        meta: "Design file · Healthcare information site",
-        href: "https://www.figma.com/design/0KCfUj0x1Pl5WRHBqa7xt4/Maks-therapie--29.07-?node-id=0-1&t=pesptJOuxZcal6UX-1",
-        external: true,
+        actions: [
+          ["Website", "https://www.maks-therapie.de/", true],
+          ["Case", `${base}projects/maks/`, false],
+          ["Figma", "https://www.figma.com/design/0KCfUj0x1Pl5WRHBqa7xt4/Maks-therapie--29.07-?node-id=0-1&t=pesptJOuxZcal6UX-1", true],
+        ],
       },
       {
         label: "Ulmer Schatzkiste",
-        meta: "Nonprofit healthcare-adjacent case",
+        meta: "Sensitive nonprofit website for families: quiet tone, clear support path and emotional care.",
         href: `${base}projects/schatzkiste/`,
-      },
-      {
-        label: "Schatzkiste Figma",
-        meta: "Design file · Sensitive support website",
-        href: "https://www.figma.com/design/v2vHHnomaIUTED1ZQlgZtT/Schatzekiste.view?node-id=100-4296&t=zwcUwSQkRxmgVrbJ-1",
-        external: true,
+        actions: [
+          ["Case", `${base}projects/schatzkiste/`, false],
+          ["Figma", "https://www.figma.com/design/v2vHHnomaIUTED1ZQlgZtT/Schatzekiste.view?node-id=100-4296&t=zwcUwSQkRxmgVrbJ-1", true],
+        ],
       },
       {
         label: "Dr. Zahnwerk Rehbein",
-        meta: "Figma concept · Praxis website",
+        meta: "Dental practice concept focused on service clarity, visual trust and modern navigation.",
         href: "https://www.figma.com/design/WUMnNag6JdcwWOVmirWdVr/%F0%9F%9F%A5Dr.-Zahnwerk-Rehbein--FIGMA---Copy---Copy-?node-id=0-1&t=WE3e4KIG9clkGhmC-1",
         external: true,
+        actions: [
+          ["Figma", "https://www.figma.com/design/WUMnNag6JdcwWOVmirWdVr/%F0%9F%9F%A5Dr.-Zahnwerk-Rehbein--FIGMA---Copy---Copy-?node-id=0-1&t=WE3e4KIG9clkGhmC-1", true],
+        ],
       },
       {
         label: "Dr. Eichenberg",
-        meta: "Figma concept · Dental website",
+        meta: "Dental website concept with calm hierarchy, treatment overview and practice-first presentation.",
         href: "https://www.figma.com/design/h0FvmY70Lrpnw3vVir11cf/Dr.-Eichenberg-2.2?node-id=0-1&t=hjBsrNkmGnvPnFiZ-1",
         external: true,
+        actions: [
+          ["Figma", "https://www.figma.com/design/h0FvmY70Lrpnw3vVir11cf/Dr.-Eichenberg-2.2?node-id=0-1&t=hjBsrNkmGnvPnFiZ-1", true],
+        ],
       },
     ],
   },
@@ -75,6 +82,12 @@ const focusSections = [
     image: `${base}projects/gymera/customer-overview.png`,
     width: 2880,
     height: 1800,
+    slides: [
+      [`${base}projects/gymera/customer-overview.png`, "Gymera product dashboard and website preview"],
+      [`${base}projects/gymera/figma-home.jpg`, "Gymera homepage design preview"],
+      [`${base}projects/agama/hero.jpg`, "Agama product storytelling preview"],
+      [`${base}projects/agama/seafood.jpg`, "Agama seafood product visual preview"],
+    ],
     summary: "Ein Produktcase fuer Website, App-Screens, Dashboard, mobile Experience und Design Kit.",
     proof: "Product Thinking · Dashboard UI · Mobile Flow · Design Kit",
     href: `${base}projects/gymera/`,
@@ -82,32 +95,32 @@ const focusSections = [
     items: [
       {
         label: "Gymera",
-        meta: "Product case · Website, app, dashboard",
+        meta: "Fitness-tech product system with website, app screens, dashboard and design kit.",
         href: `${base}projects/gymera/`,
+        actions: [
+          ["Case", `${base}projects/gymera/`, false],
+        ],
       },
       {
         label: "Welcome to Bukhta",
-        meta: "Live product/brand website",
+        meta: "Seafood brand/product website with a strong visual world and product-led storytelling.",
         href: "https://welcometobukhta.com/",
         external: true,
-      },
-      {
-        label: "Abundance Cove",
-        meta: "Figma prototype · Product experience",
-        href: "https://www.figma.com/proto/BPTp7T8ScyCf3fn3TViDLK/Abundance-Cove?page-id=0%3A1&type=design&node-id=0-43&viewport=402%2C1051%2C0.15&t=rwaXXrvmseMNewSm-1&scaling=min-zoom&starting-point-node-id=0%3A43",
-        external: true,
+        actions: [
+          ["Website", "https://welcometobukhta.com/", true],
+          ["Prototype", "https://www.figma.com/proto/BPTp7T8ScyCf3fn3TViDLK/Abundance-Cove?page-id=0%3A1&type=design&node-id=0-43&viewport=402%2C1051%2C0.15&t=rwaXXrvmseMNewSm-1&scaling=min-zoom&starting-point-node-id=0%3A43", true],
+        ],
       },
       {
         label: "Agama Brand",
-        meta: "Live seafood brand website",
+        meta: "Seafood product design direction with brand content, catalog logic and Figma system.",
         href: "https://agamabrand.com/",
         external: true,
-      },
-      {
-        label: "Agama Seafood",
-        meta: "Figma design · Product storytelling",
-        href: "https://www.figma.com/design/Wem6QT9x5LNvJxQwuzmKx0/seafood?node-id=68-901&p=f",
-        external: true,
+        actions: [
+          ["Website", "https://agamabrand.com/", true],
+          ["Case", `${base}projects/agama/`, false],
+          ["Figma", "https://www.figma.com/design/Wem6QT9x5LNvJxQwuzmKx0/seafood?node-id=68-901&p=f", true],
+        ],
       },
     ],
   },
@@ -118,6 +131,12 @@ const focusSections = [
     image: `${base}projects/green-ray/background-yellow.jpg`,
     width: 1920,
     height: 1080,
+    slides: [
+      [`${base}projects/covers/2019-astratomat.jpg`, "Green Ray Astratomat campaign preview"],
+      [`${base}projects/djadja-vanja/hero.jpg`, "Djadja Vanja campaign preview"],
+      [`${base}projects/panasonic/hero.jpg`, "Panasonic campaign preview"],
+      [`${base}projects/agama/hero.jpg`, "Agama campaign preview"],
+    ],
     summary: "Markenkampagnen auf einer grossen Food-Plattform: Landing Pages, Rezeptmodule, Videos und Content-Stories.",
     proof: "Campaign Design · Art Direction · Food Content · Brand Storytelling",
     href: `${base}projects/edimdoma/`,
@@ -125,12 +144,15 @@ const focusSections = [
     items: [
       {
         label: "EdimDoma Overview",
-        meta: "Goal, project structure, brand filter and best modules",
+        meta: "Global overview: goal, reusable structure, brand filter and best modules.",
         href: `${base}projects/edimdoma/`,
+        actions: [
+          ["Überblick", `${base}projects/edimdoma/`, false],
+        ],
       },
       {
         label: "Green Ray Astratomat",
-        meta: "Food campaign case · Video + recipe modules",
+        meta: "Video-led food campaign with yellow visual direction and recipe modules.",
         href: `${base}projects/green-ray/`,
       },
       {
@@ -272,14 +294,19 @@ const brands = [
                 href={section.href}
                 aria-label={`${section.title} ansehen`}
               >
-                <img
-                  src={section.image}
-                  alt={`${section.title} Projektvorschau`}
-                  width={section.width}
-                  height={section.height}
-                  loading="lazy"
-                  decoding="async"
-                />
+                <span class="focus-slider" aria-hidden="true">
+                  {(section.slides ?? [[section.image, `${section.title} Projektvorschau`]]).map(([src, alt], slideIndex) => (
+                    <img
+                      src={src}
+                      alt={alt}
+                      width={section.width}
+                      height={section.height}
+                      loading="lazy"
+                      decoding="async"
+                      style={`--slide-index:${slideIndex}`}
+                    />
+                  ))}
+                </span>
                 <span class="project-open" aria-hidden="true">{section.cta} ↗</span>
               </a>
               <div class="focus-info">
@@ -291,14 +318,30 @@ const brands = [
                   <p class="project-contribution">{section.proof}</p>
                   <div class="focus-links" aria-label={`Projekte in ${section.title}`}>
                     {section.items.map((item) => (
-                      <a
-                        href={item.href}
-                        target={item.external ? "_blank" : undefined}
-                        rel={item.external ? "noreferrer" : undefined}
-                      >
-                        <span>{item.label}</span>
-                        <small>{item.meta}</small>
-                      </a>
+                      <article class="focus-project">
+                        <a
+                          class="focus-project-main"
+                          href={item.href}
+                          target={item.external ? "_blank" : undefined}
+                          rel={item.external ? "noreferrer" : undefined}
+                        >
+                          <span>{item.label}</span>
+                          <small>{item.meta}</small>
+                        </a>
+                        {item.actions && (
+                          <div class="focus-project-actions" aria-label={`${item.label} Materialien`}>
+                            {item.actions.map(([label, href, external]) => (
+                              <a
+                                href={href}
+                                target={external ? "_blank" : undefined}
+                                rel={external ? "noreferrer" : undefined}
+                              >
+                                {label}
+                              </a>
+                            ))}
+                          </div>
+                        )}
+                      </article>
                     ))}
                   </div>
                 </div>
@@ -668,19 +711,44 @@ const brands = [
   .focus-2 .focus-media { grid-column: 2; }
   .focus-2 .focus-info { grid-column: 1; grid-row: 1; }
 
-  .focus-media { background: #e9e9ec; display: block; overflow: hidden; position: relative; }
-  .focus-media img {
+  .focus-media {
+    background: #e9e9ec;
+    display: block;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .focus-slider {
+    aspect-ratio: 16 / 9;
+    display: block;
+    min-height: 420px;
+    position: relative;
+  }
+
+  .focus-slider img {
+    animation: focusSlide 18s infinite;
     aspect-ratio: 16 / 9;
     height: 100%;
+    inset: 0;
+    opacity: 0;
     min-height: 420px;
     object-fit: cover;
+    position: absolute;
     transition: transform 350ms ease;
     width: 100%;
+    animation-delay: calc(var(--slide-index) * -4.5s);
   }
-  .focus-1 .focus-media img { object-position: center 42%; }
-  .focus-2 .focus-media img { object-position: center 18%; }
-  .focus-3 .focus-media img { object-position: center; }
-  .focus-media:hover img { transform: scale(1.018); }
+
+  .focus-1 .focus-slider img { object-position: center 42%; }
+  .focus-2 .focus-slider img { object-position: center 18%; }
+  .focus-3 .focus-slider img { object-position: center; }
+  .focus-media:hover .focus-slider img { transform: scale(1.018); }
+
+  @keyframes focusSlide {
+    0%, 18% { opacity: 1; }
+    24%, 94% { opacity: 0; }
+    100% { opacity: 1; }
+  }
 
   .project-open {
     background: var(--accent);
@@ -710,34 +778,64 @@ const brands = [
     margin-top: 34px;
   }
 
-  .focus-links a {
+  .focus-project {
     align-items: center;
     border-bottom: 1px solid var(--line);
     display: grid;
     gap: 14px;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    min-height: 64px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    min-height: 76px;
     padding: 14px 0;
+  }
+
+  .focus-project-main {
+    display: grid;
+    gap: 7px;
     transition: color 180ms ease, padding-left 180ms ease;
   }
 
-  .focus-links a:hover {
+  .focus-project-main:hover {
     color: var(--accent);
     padding-left: 8px;
   }
 
-  .focus-links span {
+  .focus-project-main span {
     font-family: var(--display);
     font-size: 18px;
     font-weight: 650;
     letter-spacing: -0.03em;
   }
 
-  .focus-links small {
+  .focus-project-main small {
     color: var(--muted);
     font-size: 12px;
     font-weight: 600;
     line-height: 1.4;
+  }
+
+  .focus-project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+
+  .focus-project-actions a {
+    align-items: center;
+    border: 1px solid var(--line);
+    display: inline-flex;
+    font-size: 11px;
+    font-weight: 700;
+    min-height: 34px;
+    padding: 0 11px;
+    text-transform: uppercase;
+    transition: background 180ms ease, border-color 180ms ease, color 180ms ease;
+  }
+
+  .focus-project-actions a:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
   }
 
   .proof-cases {
@@ -871,10 +969,12 @@ const brands = [
     .focus-section, .focus-2 { display: flex; flex-direction: column; }
     .focus-2 .focus-media, .focus-2 .focus-info { grid-column: auto; grid-row: auto; }
     .focus-media { order: 1; }
-    .focus-media img { min-height: 0; }
+    .focus-slider { min-height: 0; }
+    .focus-slider img { min-height: 0; }
     .focus-info { order: 2; }
     .focus-info h3 { font-size: 40px; }
-    .focus-links a { grid-template-columns: 1fr; gap: 6px; }
+    .focus-project { grid-template-columns: 1fr; gap: 12px; }
+    .focus-project-actions { justify-content: flex-start; }
     .project-open { transform: none; }
     .proof-cases { grid-template-columns: 1fr; }
     .proof-cases article,
@@ -900,5 +1000,6 @@ const brands = [
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+    .focus-slider img:first-child { opacity: 1; }
   }
 </style>

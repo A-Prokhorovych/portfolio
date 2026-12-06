@@ -1,0 +1,107 @@
+---
+import PortfolioWordmark from "../../../components/PortfolioWordmark.astro";
+const base = import.meta.env.BASE_URL;
+const media = `${base}projects/bukhta`;
+const figma = "https://www.figma.com/design/BPTp7T8ScyCf3fn3TViDLK/Abundance-Cove?node-id=2004-4";
+const original = "https://welcometobukhta.com/";
+const stops = [
+  ["Grönland", "Kaltwassergarnelen"],
+  ["Ecuador", "Riesengarnelen"],
+  ["Murmansk", "Kabeljaufilets"],
+  ["Indonesien", "Geschälte Garnelen"],
+  ["Hainan", "Tilapiafilets"],
+  ["Chile", "Miesmuscheln"],
+];
+---
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Webdesign für Buchta Izobilija: eine Reise zur Herkunft von Fisch und Meeresfrüchten und eine Rezeptwelt, die mit der Marke verbunden bleibt." />
+  <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <title>Buchta Izobilija · Webdesign | Andrii Prokhorovych</title>
+</head>
+<body>
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <PortfolioWordmark class="wordmark" href={base} aria-label="PROKHA · Startseite" />
+      <a class="back" href={`${base}#work`}>Alle Arbeiten</a>
+    </div>
+  </header>
+  <main id="inhalt">
+    <section class="intro wrap" aria-labelledby="case-title">
+      <p class="eyebrow">Buchta Izobilija <span>·</span> Markenwebsite</p>
+      <h1 id="case-title">Eine Reise dorthin,<br class="desktop-break" /> wo alles beginnt.</h1>
+      <p class="lead">Woher kommen die Garnelen, der Fisch und die Muscheln auf unserem Teller? Für Buchta Izobilija habe ich aus dieser Frage eine Reise gemacht: vom offenen Meer bis zum fertigen Gericht.</p>
+      <ul class="tags" aria-label="Schwerpunkte"><li>Webdesign</li><li>Visuelles Storytelling</li><li>Rezeptgestaltung</li></ul>
+    </section>
+    <figure class="hero wrap">
+      <picture>
+        <source media="(max-width: 590px)" srcset={`${base}projects/old-abundance-cove.png`} />
+        <img src={`${media}/hero.webp`} width="1760" height="504" alt="Startbild des Entwurfs: Ein Fischerboot fährt bei Sonnenuntergang aufs Meer hinaus." fetchpriority="high" />
+      </picture>
+    </figure>
+
+    <section id="unsere-buchten" class="chapter origin wrap" aria-labelledby="origin-title">
+      <p class="eyebrow">Herkunft der Produkte</p>
+      <div class="chapter-head">
+        <h2 id="origin-title">Unsere Buchten</h2>
+        <p>Ich wollte, dass sich die Besucher wie Teil einer Expedition fühlen. Beim Scrollen folgen sie der Route, entdecken Küsten und Fanggebiete und begegnen an jeder Station dem passenden Produkt. In Grönland geht es auf Garnelenfang, in Murmansk um Kabeljau und in Chile um Miesmuscheln. An anderen Stationen führt die Reise zu den Orten, an denen die Produkte gezüchtet werden.</p>
+      </div>
+      <ul class="stops" aria-label="Stationen der Reise">
+        {stops.map(([place, product]) => <li><strong>{place}</strong><span>{product}</span></li>)}
+      </ul>
+      <figure class="map">
+        <img src={`${media}/unsere-buchten.webp`} width="1250" height="3219" alt="Deutscher Entwurf des Abschnitts Unsere Buchten: Landschaften, Karte und Produktpackungen verbinden die sechs Stationen." loading="lazy" decoding="async" />
+        <figcaption>Der Abschnitt „Unsere Buchten“ im deutschsprachigen Entwurf.</figcaption>
+      </figure>
+    </section>
+
+    <section id="rezepte" class="chapter recipes" aria-labelledby="recipes-title">
+      <div class="wrap">
+        <p class="eyebrow">Die Rezeptwelt</p>
+        <div class="chapter-head">
+          <h2 id="recipes-title">Von der Reise<br class="desktop-break" /> in die Küche.</h2>
+          <p>Nach der Reise zeigen die Rezepte, was man aus den entdeckten Zutaten kochen kann. Für den Hintergrund habe ich Originalverpackungen zwischen Zutaten und Küchenutensilien platziert. So begleiten die Produkte die Rezeptkarten, ohne die Gerichte zu verdecken. Wer sich ein Gericht merkt, kann die passende Packung beim Einkauf wiedererkennen.</p>
+        </div>
+        <figure class="recipe-visual">
+          <img src={`${media}/rezepte.webp`} width="1320" height="1528" alt="Rezeptübersicht mit Gerichten, Kräutern, Zutaten und Originalverpackungen im Hintergrund." loading="lazy" decoding="async" />
+          <figcaption>Die Produktverpackungen sind Teil der Rezeptkulisse, nicht separate Werbebanner.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="outro wrap" aria-labelledby="outro-title">
+      <h2 id="outro-title">Projekt ansehen</h2>
+      <p>Der Figma-Entwurf ist auf Deutsch. Die veröffentlichte Website ist im russischen Original verfügbar.</p>
+      <div class="actions">
+        <a class="button primary" href={figma} target="_blank" rel="noreferrer">Figma-Entwurf auf Deutsch</a>
+        <a class="button" href={original} target="_blank" rel="noreferrer">Originalwebsite ansehen</a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap foot">Andrii Prokhorovych <span>·</span> Buchta Izobilija</footer>
+</body>
+</html>
+
+<style>
+  :root{color-scheme:light;--ocean:#101f36;--muted:#41506a;--blue:#2457f5;--paper:#f8fafd;--line:#d5deeb;--heading:"Archivo",Arial,sans-serif;--body:"Space Grotesk",Arial,sans-serif}
+  *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ocean);font-family:var(--body);-webkit-font-smoothing:antialiased}a{color:inherit}a:focus-visible{outline:2px solid var(--blue);outline-offset:5px}.wrap{width:min(calc(100% - 88px),1300px);margin-inline:auto}
+  .skip{position:absolute;top:-5rem;left:1rem;padding:.75rem;background:white;z-index:5}.skip:focus{top:.5rem}.site-header{border-bottom:1px solid var(--line);background:#fff}.bar{height:74px;display:flex;align-items:center;justify-content:space-between}.bar .wordmark{font-size:30px}.back{font-size:1rem;font-weight:600;text-underline-offset:.25rem;text-decoration-color:#8c9ab0}.back:hover{color:var(--blue)}
+  .intro{padding-block:clamp(54px,8vw,106px) 36px}.eyebrow{margin:0 0 15px;font-size:.95rem;font-weight:700;color:#1944ca}.eyebrow span,.foot span{margin-inline:4px}
+  h1,h2{font-family:var(--heading);font-weight:760;letter-spacing:-.061em;line-height:.98;margin:0;text-wrap:balance}h1{font-size:clamp(3.35rem,8vw,7.3rem)}h2{font-size:clamp(2.5rem,5.75vw,5.6rem)}
+  .lead,.chapter-head p,.outro p{line-height:1.55}.lead{font-size:clamp(1.14rem,2vw,1.52rem);max-width:680px;color:var(--muted);margin:22px 0 25px}.tags{padding:0;margin:0;list-style:none;display:flex;gap:8px;flex-wrap:wrap}.tags li{padding:.32rem .62rem;border:1px solid var(--line);border-radius:4px;font-size:.88rem;color:var(--muted)}
+  figure{margin-block:0}figure img{display:block;width:100%;height:auto}.hero img,.map img,.recipe-visual img{border-radius:8px}.hero img{background:#152438}
+  .chapter{padding-block:clamp(65px,8vw,115px)}.chapter-head{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,6vw,78px);align-items:end;margin-bottom:32px}.chapter-head p{margin:0;color:var(--muted);font-size:clamp(1.04rem,1.55vw,1.22rem);max-width:590px}
+  .stops{display:grid;grid-template-columns:repeat(6,1fr);margin:0 0 27px;padding:0;list-style:none;border-block:1px solid var(--line)}.stops li{padding:13px 10px 13px 0;display:grid;gap:3px}.stops strong{font-size:1rem}.stops span{font-size:.875rem;color:var(--muted)}
+  .map,.recipe-visual{margin-inline:auto;max-width:1010px}.map img{background:#12223c}.recipe-visual img{background:#eee9e4}figcaption{font-size:.9rem;line-height:1.5;color:var(--muted);margin:10px 0 0}
+  .recipes{background:#eceff5;border-block:1px solid var(--line)}.outro{padding-block:clamp(55px,8vw,105px)}.outro h2{font-size:clamp(2.1rem,4.7vw,4.15rem)}.outro p{margin:15px 0 22px;color:var(--muted)}.actions{display:flex;gap:12px;flex-wrap:wrap}.button{display:inline-flex;align-items:center;min-height:48px;padding:0 17px;border-radius:4px;border:1px solid #8797b0;font-weight:700;text-decoration:none}.button:hover{border-color:var(--blue);color:var(--blue)}.primary{background:var(--blue);border-color:var(--blue);color:white}.primary:hover{color:white;background:#143dc0}
+  .foot{border-top:1px solid var(--line);padding-block:21px 30px;color:var(--muted);font-size:.9rem}
+  @media(max-width:850px){.wrap{width:calc(100% - 48px)}.stops{grid-template-columns:repeat(3,1fr)}.chapter-head{align-items:start}}
+  @media(max-width:590px){.wrap{width:calc(100% - 36px)}.bar{height:64px}.desktop-break{display:none}.intro{padding-bottom:26px}h1{font-size:clamp(2.75rem,10.6vw,4rem)}.hero img{aspect-ratio:16/7;object-fit:cover;object-position:30% center}.chapter-head{grid-template-columns:1fr;gap:14px}.stops{grid-template-columns:repeat(2,1fr)}.stops li{padding-block:8px}.actions{align-items:stretch;flex-direction:column}.button{justify-content:center;text-align:center}}
+</style>

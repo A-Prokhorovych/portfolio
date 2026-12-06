@@ -1,11 +1,11 @@
 ---
+import PortfolioWordmark from "../components/PortfolioWordmark.astro";
 const base = import.meta.env.BASE_URL;
 
 const focusSections = [
   {
     number: "01",
-    kicker: "Healthcare Websites",
-    title: "Ärzte & medizinische Services",
+    title: "Healthcare website",
     image: `${base}projects/dr-langhammer/hero-current.jpg`,
     width: 1800,
     height: 1059,
@@ -79,8 +79,7 @@ const focusSections = [
   },
   {
     number: "02",
-    kicker: "Product Design",
-    title: "Gymera als Fitness-Tech-Produkt",
+    title: "Product design",
     image: `${base}projects/gymera/customer-overview.png`,
     width: 2880,
     height: 1800,
@@ -128,8 +127,7 @@ const focusSections = [
   },
   {
     number: "03",
-    kicker: "Food Campaigns",
-    title: "EdimDoma Special Projects",
+    title: "Food campaign",
     image: `${base}projects/green-ray/background-yellow.jpg`,
     width: 1920,
     height: 1080,
@@ -223,9 +221,7 @@ const brands = [
     <a class="skip-link" href="#content">Zum Inhalt springen</a>
 
     <header class="site-header">
-      <a class="wordmark" href={base} aria-label="Portfolio Startseite">
-        <span>A/</span>PROKHA
-      </a>
+      <PortfolioWordmark class="wordmark" href={base} aria-label="Prokhor · Portfolio Startseite" />
       <p class="concept-label">Web Designer · Ulm</p>
       <nav aria-label="Hauptnavigation">
         <a href="#work">Arbeiten</a>
@@ -314,7 +310,6 @@ const brands = [
               <div class="focus-info">
                 <p class="project-number">{section.number}</p>
                 <div>
-                  <p class="project-meta">{section.kicker}</p>
                   <h3>{section.title}</h3>
                   <p class="project-summary">{section.summary}</p>
                   <p class="project-contribution">{section.proof}</p>
@@ -769,8 +764,8 @@ const brands = [
 
   .focus-info { border-top: 1px solid var(--ink); display: grid; gap: 20px; grid-template-columns: 44px 1fr; padding-top: 16px; }
   .focus-info > div { min-width: 0; }
-  .project-number, .project-meta, .project-contribution { color: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
-  .focus-info h3 { font-size: clamp(34px, 4vw, 64px); letter-spacing: -0.055em; line-height: 1; margin: 18px 0 24px; }
+  .project-number, .project-contribution { color: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+  .focus-info h3 { font-size: clamp(34px, 4vw, 64px); letter-spacing: -0.055em; line-height: 1; margin: 0 0 24px; }
   .project-summary { font-size: 17px; line-height: 1.55; max-width: 480px; }
   .project-contribution { border-top: 1px solid var(--line); margin-top: 30px; padding-top: 14px; }
 

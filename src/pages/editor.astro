@@ -1,4 +1,5 @@
 ---
+import PortfolioWordmark from "../components/PortfolioWordmark.astro";
 const base = import.meta.env.BASE_URL;
 ---
 
@@ -7,14 +8,14 @@ const base = import.meta.env.BASE_URL;
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width" />
   <meta name="robots" content="noindex" />
-  <title>Редактор проектов · PROKHA</title>
+  <title>Редактор проектов · Prokhor</title>
 </head>
 <body>
   <script define:vars={{ base }}>
     if (localStorage.getItem("prokha-owner-mode") !== "1") location.replace(base);
   </script>
   <header class="toolbar">
-    <a href={base}>PROKHA</a>
+    <PortfolioWordmark href={base} />
     <div>
       <a class="toolbar-link" data-project-view hidden>Открыть страницу</a>
       <button data-import>Импорт JSON</button>

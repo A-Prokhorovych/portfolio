@@ -1,0 +1,5 @@
+---
+import "../styles/portfolio-wordmark.css";
+const { class: className, ...attrs } = Astro.props;
+---
+<a {...attrs} class:list={["portfolio-wordmark", className]}>Prokhor</a>

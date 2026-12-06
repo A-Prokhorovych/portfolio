@@ -1,4 +1,5 @@
 ---
+import PortfolioWordmark from "../components/PortfolioWordmark.astro";
 const base = import.meta.env.BASE_URL;
 
 const projects = [
@@ -83,9 +84,7 @@ const brands = [
     <a class="skip-link" href="#content">Zum Inhalt springen</a>
 
     <header class="site-header">
-      <a class="wordmark" href={`${base}alternative/`} aria-label="Alternative Portfolio Startseite">
-        <span>A/</span>PROKHA
-      </a>
+      <PortfolioWordmark class="wordmark" href={`${base}alternative/`} aria-label="Prokhor · Alternative Portfolio Startseite" />
       <p class="concept-label">Alternative Portfolio · 01</p>
       <nav aria-label="Hauptnavigation">
         <a href="#work">Arbeiten</a>

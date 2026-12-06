@@ -1,4 +1,5 @@
 ---
+import PortfolioWordmark from "../../../components/PortfolioWordmark.astro";
 const base = import.meta.env.BASE_URL;
 const cover = `${base}projects/covers/2019-astratomat.jpg`;
 
@@ -87,7 +88,7 @@ const modules = [
     <a class="skip-link" href="#content">Zum Inhalt springen</a>
 
     <header class="site-header">
-      <a class="brand" href={base}>PROKHA</a>
+      <PortfolioWordmark class="brand" href={base} />
       <a class="back-link" href={`${base}#work`}><span aria-hidden="true">←</span> Zurueck zur Startseite</a>
       <a class="archive-link" href={`${base}archive/`}>Archiv ansehen <span aria-hidden="true">↗</span></a>
     </header>

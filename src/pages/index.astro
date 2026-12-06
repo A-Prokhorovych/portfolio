@@ -10,21 +10,22 @@ const focusSections = [
     proof: "Information Architecture · UX Audit · UI System · Responsive Website",
     items: [
       {
+        label: "Dr. Eichenberg",
+        preview: `${base}projects/eichenberg/home-full.jpg`,
+        previewPosition: "center top",
+        meta: "Orthodontic website system with intent-based navigation, responsive layouts and trust-first content.",
+        href: `${base}projects/eichenberg/`,
+        actions: [
+          ["Case", `${base}projects/eichenberg/`, false],
+          ["Website", "https://dr-eichenberg.de/", true],
+          ["Figma", "https://www.figma.com/design/sRnGhdXNY2bPq60NpVl1MQ/Dr.-Eichenberg-Presentation?node-id=2356-31073", true],
+        ],
+      },
+      {
         label: "Dr. Langhammer",
         preview: `${base}projects/dr-langhammer/hero-current.jpg`,
         meta: "Website redesign · 2025",
         href: `${base}projects/dr-langhammer/`,
-      },
-      {
-        label: "ADHS Ulm",
-        preview: `${base}projects/old-adhs.webp`,
-        meta: "Healthcare website for fast orientation, local trust and a calm information flow.",
-        href: "https://adhs-ulm.de/",
-        external: true,
-        actions: [
-          ["Website", "https://adhs-ulm.de/", true],
-          ["Figma", "https://www.figma.com/design/gPuYzENEiLhXCIJqrBHXH2/ADHS.view?node-id=0-1&t=jYUtr5gJcTNgrwFL-1", true],
-        ],
       },
       {
         label: "MAKS-Therapie",
@@ -39,6 +40,17 @@ const focusSections = [
         ],
       },
       {
+        label: "ADHS Ulm",
+        preview: `${base}projects/old-adhs.webp`,
+        meta: "Healthcare website for fast orientation, local trust and a calm information flow.",
+        href: "https://adhs-ulm.de/",
+        external: true,
+        actions: [
+          ["Website", "https://adhs-ulm.de/", true],
+          ["Figma", "https://www.figma.com/design/gPuYzENEiLhXCIJqrBHXH2/ADHS.view?node-id=0-1&t=jYUtr5gJcTNgrwFL-1", true],
+        ],
+      },
+      {
         label: "Ulmer Schatzkiste",
         preview: `${base}projects/schatzkiste/hero.jpg`,
         meta: "Sensitive nonprofit website for families: quiet tone, clear support path and emotional care.",
@@ -46,18 +58,6 @@ const focusSections = [
         actions: [
           ["Case", `${base}projects/schatzkiste/`, false],
           ["Figma", "https://www.figma.com/design/v2vHHnomaIUTED1ZQlgZtT/Schatzekiste.view?node-id=100-4296&t=zwcUwSQkRxmgVrbJ-1", true],
-        ],
-      },
-      {
-        label: "Dr. Eichenberg",
-        preview: `${base}projects/eichenberg/home-full.jpg`,
-        previewPosition: "center top",
-        meta: "Orthodontic website system with intent-based navigation, responsive layouts and trust-first content.",
-        href: `${base}projects/eichenberg/`,
-        actions: [
-          ["Case", `${base}projects/eichenberg/`, false],
-          ["Website", "https://dr-eichenberg.de/", true],
-          ["Figma", "https://www.figma.com/design/sRnGhdXNY2bPq60NpVl1MQ/Dr.-Eichenberg-Presentation?node-id=2356-31073", true],
         ],
       },
     ],
@@ -70,7 +70,8 @@ const focusSections = [
     items: [
       {
         label: "Gymera",
-        preview: `${base}projects/gymera/customer-overview.png`,
+        preview: `${base}projects/gymera/portfolio-preview-poster.webp`,
+        previewVideo: `${base}projects/gymera/portfolio-preview.mp4`,
         meta: "Fitness-tech product system with website, app screens, dashboard and design kit.",
         href: `${base}projects/gymera/`,
         actions: [
@@ -90,7 +91,7 @@ const focusSections = [
       },
       {
         label: "Agama Brand",
-        preview: `${base}projects/agama/hero.jpg`,
+        preview: `${base}projects/agama/product-categories.webp`,
         meta: "Seafood product design direction with brand content, catalog logic and Figma system.",
         href: "https://agamabrand.com/",
         external: true,
@@ -272,7 +273,18 @@ const brands = [
                   <span class="focus-slider" aria-hidden="true">
                     {previews.map((item, previewIndex) => (
                       <span class="focus-slide" data-focus-slide data-active={previewIndex === 0 ? "" : undefined}>
-                        {item.preview ? (
+                        {"previewVideo" in item && item.previewVideo ? (
+                          <video
+                            data-focus-video={item.previewVideo}
+                            poster={item.preview}
+                            muted
+                            playsinline
+                            preload="none"
+                            disablepictureinpicture
+                            disableremoteplayback
+                            tabindex="-1"
+                          ></video>
+                        ) : item.preview ? (
                           <img
                             src={item.preview}
                             alt=""
@@ -467,6 +479,31 @@ const brands = [
         return [{ deck, media, rows, show }];
       });
 
+      // Only animate the visible, selected preview. A short play-once clip
+      // starts again when the visitor returns; reduced motion uses the poster.
+      const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const videos = Array.from(document.querySelectorAll<HTMLVideoElement>("[data-focus-video]"));
+      const activeVideos = new WeakSet<HTMLVideoElement>();
+      const syncVideos = () => {
+        for (const video of videos) {
+          const box = video.getBoundingClientRect();
+          const inView = box.width > 0 && Math.min(box.bottom, innerHeight) - Math.max(box.top, 0) >= Math.min(box.height * 0.35, innerHeight * 0.35);
+          const shouldPlay = !document.hidden && !motion.matches && inView &&
+            Boolean(video.closest("[data-focus-slide][data-active]"));
+          if (shouldPlay && !activeVideos.has(video)) {
+            activeVideos.add(video);
+            if (!video.hasAttribute("src") && video.dataset.focusVideo) video.src = video.dataset.focusVideo;
+            video.currentTime = 0;
+            void video.play().catch(() => {});
+          } else if (!shouldPlay && activeVideos.delete(video)) {
+            video.pause();
+            if (motion.matches) {
+              video.removeAttribute("src");
+              video.load();
+            }
+          }
+        }
+      };
       let queued = false;
       const sync = () => {
         queued = false;
@@ -482,6 +519,7 @@ const brands = [
           const preview = media.getBoundingClientRect();
           show(choosePreview(boxes, preview, section, viewport, desktop.matches));
         }
+        syncVideos();
       };
       const queue = () => {
         if (queued) return;
@@ -491,6 +529,9 @@ const brands = [
       window.addEventListener("scroll", queue, { passive: true });
       window.addEventListener("resize", queue);
       window.addEventListener("pageshow", queue);
+      document.addEventListener("visibilitychange", queue);
+      document.addEventListener("focusin", queue);
+      motion.addEventListener("change", queue);
       document.fonts?.ready.then(queue);
       queue();
     </script>
@@ -803,7 +844,7 @@ const brands = [
   }
 
   .focus-slide[data-active] { opacity: 1; visibility: visible; }
-  .focus-slide img {
+  .focus-slide img, .focus-slide video {
     display: block;
     height: 100%;
     object-fit: cover;

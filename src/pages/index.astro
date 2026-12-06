@@ -2,6 +2,7 @@
 import PortfolioWordmark from "../components/PortfolioWordmark.astro";
 const base = import.meta.env.BASE_URL;
 
+const focusActionPriority = new Map([["Case", 0], ["Figma", 1], ["Prototype", 1], ["Website", 2]]);
 const focusSections = [
   {
     number: "01",
@@ -26,6 +27,9 @@ const focusSections = [
         preview: `${base}projects/dr-langhammer/hero-current.jpg`,
         meta: "Website redesign · 2025",
         href: `${base}projects/dr-langhammer/`,
+        actions: [
+          ["Case", `${base}projects/dr-langhammer/`, false],
+        ],
       },
       {
         label: "MAKS-Therapie",
@@ -313,6 +317,7 @@ const brands = [
                   <h3>{section.title}</h3>
                   <p class="project-summary">{section.summary}</p>
                   <p class="project-contribution">{section.proof}</p>
+                  <button class="focus-rotation" type="button" data-focus-rotation aria-pressed="false" aria-label={`Automatische Vorschau pausieren: ${section.title}`} hidden>Vorschau pausieren</button>
                   <div class="focus-links" aria-label={`Projekte in ${section.title}`}>
                     {section.items.map((item) => (
                       <article
@@ -331,7 +336,7 @@ const brands = [
                         </a>
                         {item.actions && (
                           <div class="focus-project-actions" aria-label={`${item.label} Materialien`}>
-                            {item.actions.map(([label, href, external]) => (
+                            {[...item.actions].sort(([a], [b]) => (focusActionPriority.get(a) ?? 10) - (focusActionPriority.get(b) ?? 10)).map(([label, href, external]) => (
                               <a
                                 href={href}
                                 target={external ? "_blank" : undefined}
@@ -441,9 +446,8 @@ const brands = [
       </section>
     </main>
     <script>
-      import { choosePreview } from "../scripts/focus-preview.js";
-
-      const desktop = window.matchMedia("(min-width: 761px)");
+      const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const previewInterval = 2000;
       const decks = Array.from(document.querySelectorAll<HTMLElement>("[data-focus-section]")).flatMap((deck) => {
         const media = deck.querySelector<HTMLAnchorElement>("[data-focus-media]");
         const caption = deck.querySelector<HTMLElement>("[data-focus-caption]");
@@ -451,7 +455,11 @@ const brands = [
         const slides = Array.from(deck.querySelectorAll<HTMLElement>("[data-focus-slide]"));
         if (!media || !caption || !rows.length || rows.length !== slides.length) return [];
 
+        const control = deck.querySelector<HTMLButtonElement>("[data-focus-rotation]");
         let active = -1;
+        let paused = false;
+        let hovered = false;
+        let timer: number | undefined;
         const show = (next: number) => {
           if (active === next) return;
           const row = rows[next];
@@ -474,14 +482,63 @@ const brands = [
           caption.textContent = `${label} ↗`;
           active = next;
         };
-        rows.forEach((row, i) => row.addEventListener("focusin", () => show(i)));
+        const setRotationControl = () => {
+          if (!control) return;
+          control.hidden = motion.matches || rows.length < 2;
+          const state = String(paused);
+          if (control.getAttribute("aria-pressed") !== state || !control.dataset.ready) {
+            control.dataset.ready = "true";
+            control.setAttribute("aria-pressed", state);
+            control.textContent = paused ? "Vorschau fortsetzen" : "Vorschau pausieren";
+            control.setAttribute("aria-label", `${control.textContent}: ${deck.querySelector("h3")?.textContent ?? ""}`);
+          }
+        };
+        const syncRotation = () => {
+          const box = media.getBoundingClientRect();
+          const inView = box.width > 0 && Math.min(box.bottom, innerHeight) - Math.max(box.top, 0) >= Math.min(box.height * 0.35, innerHeight * 0.35);
+          const focus = document.activeElement;
+          const focusLocked = focus?.matches(":focus-visible") &&
+            (media.contains(focus) || rows.some((row) => row.contains(focus)));
+          const shouldRotate = inView && !document.hidden && !motion.matches &&
+            !paused && !hovered && !focusLocked && rows.length > 1;
+          if (!shouldRotate) {
+            window.clearTimeout(timer);
+            timer = undefined;
+          } else if (timer === undefined) {
+            timer = window.setTimeout(() => {
+              timer = undefined;
+              show((active + 1) % rows.length);
+              queue();
+            }, previewInterval);
+          }
+          setRotationControl();
+        };
+        rows.forEach((row, i) => {
+          row.addEventListener("pointermove", (event) => {
+            if (event.pointerType === "touch") return;
+            hovered = true;
+            show(i);
+            queue();
+          });
+          row.addEventListener("pointerleave", () => { hovered = false; queue(); });
+          row.addEventListener("focusin", () => { show(i); queue(); });
+        });
+        media.addEventListener("pointermove", (event) => {
+          if (event.pointerType === "touch") return;
+          hovered = true;
+          queue();
+        });
+        media.addEventListener("pointerleave", () => { hovered = false; queue(); });
+        control?.addEventListener("click", () => {
+          paused = !paused;
+          syncRotation();
+        });
         show(0);
-        return [{ deck, media, rows, show }];
+        return [{ syncRotation }];
       });
 
       // Only animate the visible, selected preview. A short play-once clip
       // starts again when the visitor returns; reduced motion uses the poster.
-      const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
       const videos = Array.from(document.querySelectorAll<HTMLVideoElement>("[data-focus-video]"));
       const activeVideos = new WeakSet<HTMLVideoElement>();
       const syncVideos = () => {
@@ -507,18 +564,7 @@ const brands = [
       let queued = false;
       const sync = () => {
         queued = false;
-        const viewport = window.innerHeight;
-        for (const { deck, media, rows, show } of decks) {
-          const section = deck.getBoundingClientRect();
-          if (section.bottom < 0 || section.top > viewport) continue;
-          if (document.activeElement?.matches(":focus-visible") && deck.contains(document.activeElement)) {
-            const row = document.activeElement.closest<HTMLElement>("[data-focus-project]");
-            if (row && rows.includes(row)) continue;
-          }
-          const boxes = rows.map((row) => row.getBoundingClientRect());
-          const preview = media.getBoundingClientRect();
-          show(choosePreview(boxes, preview, section, viewport, desktop.matches));
-        }
+        for (const { syncRotation } of decks) syncRotation();
         syncVideos();
       };
       const queue = () => {
@@ -531,6 +577,7 @@ const brands = [
       window.addEventListener("pageshow", queue);
       document.addEventListener("visibilitychange", queue);
       document.addEventListener("focusin", queue);
+      document.addEventListener("focusout", queue);
       motion.addEventListener("change", queue);
       document.fonts?.ready.then(queue);
       queue();
@@ -928,10 +975,26 @@ const brands = [
   }
 
   .focus-project-actions {
+    align-items: flex-end;
     display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    justify-content: flex-end;
+    flex-direction: column;
+    gap: 6px;
+    justify-content: center;
+  }
+
+  .focus-rotation {
+    appearance: none;
+    border: 0;
+    background: none;
+    color: var(--accent-dark);
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+    min-height: 34px;
+    margin-top: 12px;
+    padding: 0;
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   .focus-project-actions a {
@@ -1093,7 +1156,7 @@ const brands = [
     .focus-info { order: 2; }
     .focus-info h3 { font-size: 40px; }
     .focus-project { grid-template-columns: 1fr; gap: 12px; }
-    .focus-project-actions { justify-content: flex-start; }
+    .focus-project-actions { flex-direction: row; flex-wrap: wrap; justify-content: flex-start; }
     .project-open { transform: none; }
     .proof-cases { grid-template-columns: 1fr; }
     .proof-cases article,

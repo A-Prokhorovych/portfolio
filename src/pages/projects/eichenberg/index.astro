@@ -5,14 +5,16 @@ const base = import.meta.env.BASE_URL;
 const media = `${base}projects/eichenberg`;
 const figmaUrl = "https://www.figma.com/design/sRnGhdXNY2bPq60NpVl1MQ/Dr.-Eichenberg-Presentation?node-id=2356-31073";
 const siteUrl = "https://dr-eichenberg.de/";
+const youthUrl = "https://dr-eichenberg.de/kinder-jugendliche/";
+const youthFilmUrl = "https://dr-eichenberg.de/wp-content/uploads/2026/09/Teenagers-mit-Ton.mp4";
 
 const facts = [
   ["Client", "Dr. Eichenberg"],
   ["Industry", "Orthodontics / Healthcare"],
   ["Location", "Neu-Ulm, Germany"],
   ["Year", "2025"],
-  ["Role", "UX structure, UI design, responsive system"],
-  ["Platform", "WordPress"],
+  ["Role", "UX structure, UI design, responsive system, video editing"],
+  ["Platform", "WordPress / Elementor"],
 ];
 
 const constraints = [
@@ -103,6 +105,7 @@ const motionPages = [
 
         <nav aria-label="Case study navigation">
           <a href="#overview">01 Overview</a>
+          <a href="#youth-film">Featured film</a>
           <a href="#challenge">02 Challenge</a>
           <a href="#architecture">03 Architecture</a>
           <a href="#system">04 Page system</a>
@@ -123,7 +126,7 @@ const motionPages = [
             <h2>Expertise becomes orientation, not information overload.</h2>
             <p>The practice needed more than a new visual surface. The redesign creates a coherent system for medical content, treatment choices, trust signals and appointment intent.</p>
             <div class="hero-links">
-              <a class="button accent" href={siteUrl} target="_blank" rel="noreferrer">Open live website</a>
+              <a class="button accent" href="#youth-film">Watch the film</a>
               <a class="text-link" href={figmaUrl} target="_blank" rel="noreferrer">Explore the Figma case <span aria-hidden="true">&nearr;</span></a>
             </div>
           </div>
@@ -136,6 +139,34 @@ const motionPages = [
             <article><span>Approach</span><p>Intent-based navigation and a repeatable treatment-page structure.</p></article>
             <article><span>System</span><p>Desktop and mobile layouts built from shared content modules.</p></article>
             <article><span>Outcome</span><p>A calm practice website that supports both quick and careful decisions.</p></article>
+          </div>
+        </section>
+
+        <section id="youth-film" class="youth-film section-dark" aria-labelledby="youth-film-title">
+          <header class="section-heading compact">
+            <span class="section-number">FILM</span>
+            <div>
+              <p class="eyebrow" lang="de">Kinder &amp; Jugendliche</p>
+              <h2 id="youth-film-title">A film made for teenagers</h2>
+              <p>The youth landing page speaks directly to teenagers. A short film sets its tone before the “Zähne auf Abwegen” section helps them explore six common bite and alignment concerns.</p>
+            </div>
+          </header>
+          <div class="youth-film-grid">
+            <figure>
+              <video controls playsinline preload="none" width="1280" height="720" poster={`${media}/teenagers-film-poster.jpg`} aria-label="Full Kinder und Jugendliche film, 20 seconds">
+                <source src={youthFilmUrl} type="video/mp4" />
+                <a href={youthFilmUrl}>Watch the original film</a>
+              </video>
+              <figcaption>Full 20-second film from the published youth landing page. Audio is available.</figcaption>
+            </figure>
+            <div class="youth-film-credit">
+              <h3>My contribution</h3>
+              <p>I researched references, selected and arranged the footage, and edited the complete film. I shaped the pacing, added effects and selected the music. My director and I developed the copy together.</p>
+              <div class="youth-film-links">
+                <a class="button accent" href={youthUrl} target="_blank" rel="noreferrer">Open the youth landing page</a>
+                <a class="text-link" href={youthFilmUrl} target="_blank" rel="noreferrer">Open the original video <span aria-hidden="true">&nearr;</span></a>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -198,7 +229,7 @@ const motionPages = [
           <header class="section-heading">
             <span class="section-number">06</span>
             <div>
-              <p class="eyebrow">Kinder & Jugendliche</p>
+              <p class="eyebrow" lang="de">Zähne auf Abwegen</p>
               <h2>Six treatment topics become a visual navigation system.</h2>
               <p>Color, portraiture and plain-language labels help young patients and parents recognize a concern before they have to understand the clinical terminology. Hover, focus or wait to explore the complete set.</p>
             </div>
@@ -236,7 +267,7 @@ const motionPages = [
           <header class="section-heading">
             <span class="section-number">07</span>
             <div>
-              <p class="eyebrow">Pages in motion</p>
+              <p class="eyebrow">Website walkthroughs</p>
               <h2>Long-form pages keep their rhythm while the story scrolls.</h2>
               <p>The main audience route and a focused treatment page use the same structure without feeling like copies. Both recordings run continuously and show the pages at their intended desktop proportions.</p>
             </div>
@@ -455,6 +486,17 @@ const motionPages = [
   .jaw-grid figure > div { aspect-ratio:4/3; display:grid; place-items:center; overflow:hidden; }
   .jaw-grid img { width:100%; height:100%; display:block; object-fit:contain; mix-blend-mode:multiply; }
   .jaw-grid figcaption { padding:18px 22px 22px; font-size:18px; font-weight:800; border-top:1px solid var(--line); }
+  #youth-film { scroll-margin-top:88px; }
+  .youth-film .section-number { color:#bcd0d3; }
+  .youth-film-grid { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); align-items:start; gap:clamp(22px,4vw,48px); }
+  .youth-film video { display:block; width:100%; height:auto; aspect-ratio:16/9; background:#142426; }
+  .youth-film figcaption { margin-top:12px; color:#bcd0d3; font-size:14px; line-height:1.55; }
+  .youth-film-credit { padding-top:4px; }
+  .youth-film-credit h3 { margin:0; font-size:24px; }
+  .youth-film-credit p { color:#d5e0e1; line-height:1.65; }
+  .youth-film-links { display:flex; flex-wrap:wrap; gap:14px 20px; align-items:center; margin-top:24px; }
+  .youth-film-links .button { color:var(--ink); }
+  .youth-film-links .text-link { text-decoration:underline; text-underline-offset:.2em; }
   .motion-grid { display:grid; grid-template-columns:1fr 1fr; gap:28px; }
   .motion-grid video { width:100%; aspect-ratio:16/10; display:block; object-fit:cover; background:#eef4f5; }
   .motion-grid figcaption { display:grid; grid-template-columns:180px 1fr; gap:24px; padding:24px 0 0; }
@@ -526,7 +568,8 @@ const motionPages = [
     .topic-card { min-width:76vw; }
     .topic-card.is-active,.topic-card:hover,.topic-card:focus-visible { flex-grow:1; }
     .topic-copy small { max-height:100px; opacity:1; }
-    .jaw-grid,.motion-grid { grid-template-columns:1fr; }
+    #youth-film { scroll-margin-top:70px; }
+    .jaw-grid,.motion-grid,.youth-film-grid { grid-template-columns:1fr; }
     .motion-grid figcaption { grid-template-columns:1fr; gap:8px; }
     .mobile-stage { grid-template-columns:1fr 1fr; gap:16px; }
     .phone { height:520px; border-width:6px; border-radius:18px; }

@@ -5,6 +5,8 @@ const base = import.meta.env.BASE_URL;
 const media = `${base}projects/eichenberg`;
 const figmaUrl = "https://www.figma.com/design/sRnGhdXNY2bPq60NpVl1MQ/Dr.-Eichenberg-Presentation?node-id=2356-31073";
 const siteUrl = "https://dr-eichenberg.de/";
+const heroVideoUrl = "https://dr-eichenberg.de/wp-content/uploads/2026/03/corporate-3d-triangle-shapes-modern-clean-design-1080.mp4";
+const heroPosterUrl = `${media}/hero-polygons.jpg`;
 const youthUrl = "https://dr-eichenberg.de/kinder-jugendliche/";
 const youthFilmUrl = "https://dr-eichenberg.de/wp-content/uploads/2026/09/Teenagers-mit-Ton.mp4";
 
@@ -77,7 +79,7 @@ const motionPages = [
     <meta name="description" content="Dr. Eichenberg case study: information architecture, responsive UI system and WordPress website design for an orthodontic practice in Neu-Ulm." />
     <meta property="og:title" content="Dr. Eichenberg Website Case Study - Andrii Prokhorovych" />
     <meta property="og:description" content="A calm, scalable website system for complex orthodontic decisions." />
-    <meta property="og:image" content={`${media}/hero-kinder.jpg`} />
+    <meta property="og:image" content={heroPosterUrl} />
     <title>Dr. Eichenberg Website Case Study - Andrii Prokhorovych</title>
   </head>
   <body>
@@ -118,9 +120,10 @@ const motionPages = [
       </aside>
 
       <article class="case-content">
-        <section id="overview" class="hero hero-image">
-          <img class="hero-photo" src={`${media}/hero-kinder.jpg`} alt="Young patient in the Dr. Eichenberg orthodontic practice" />
+        <section id="overview" class="hero hero-polygons">
+          <video class="hero-backdrop" data-hero-video data-src={heroVideoUrl} poster={heroPosterUrl} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
           <div class="hero-shade" aria-hidden="true"></div>
+          <button class="hero-motion-toggle" type="button" data-hero-motion hidden>Play background</button>
           <div class="hero-copy">
             <p class="eyebrow">Orthodontics - Neu-Ulm - 2025</p>
             <h2>Expertise becomes orientation, not information overload.</h2>
@@ -368,6 +371,39 @@ const motionPages = [
         start();
       })();
     </script>
+    <script is:inline>
+      (() => {
+        const video = document.querySelector("[data-hero-video]");
+        const button = document.querySelector("[data-hero-motion]");
+        if (!video || !button || !video.dataset.src) return;
+
+        const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const updateButton = () => {
+          button.textContent = video.paused ? "Play background" : "Pause background";
+        };
+        const backedByPoster = () => {
+          video.pause();
+          video.removeAttribute("src");
+          video.load();
+          button.hidden = true;
+        };
+        const play = async () => {
+          if (!video.getAttribute("src")) video.src = video.dataset.src;
+          video.muted = true;
+          try { await video.play(); } catch { updateButton(); }
+        };
+
+        video.addEventListener("play", updateButton);
+        video.addEventListener("pause", updateButton);
+        video.addEventListener("error", backedByPoster);
+        button.addEventListener("click", () => video.paused ? play() : video.pause());
+        preference.addEventListener("change", (event) => {
+          if (event.matches) video.pause();
+        });
+        button.hidden = false;
+        if (!preference.matches) play();
+      })();
+    </script>
     <MotionEnhance />
   </body>
 </html>
@@ -408,15 +444,17 @@ const motionPages = [
   .section-pale { background:var(--pale); }
   .section-dark { background:var(--ink); color:#fff; }
   .hero { min-height:calc(100vh - 88px); }
-  .hero-image { position:relative; isolation:isolate; display:flex; align-items:flex-end; overflow:hidden; padding:clamp(72px,8vw,130px) clamp(36px,7vw,120px); background:#142426; color:#fff; }
-  .hero-photo,.hero-shade { position:absolute; inset:0; width:100%; height:100%; }
-  .hero-photo { z-index:-2; object-fit:cover; object-position:center 42%; }
-  .hero-shade { z-index:-1; background:linear-gradient(90deg,rgba(13,27,29,.92) 0%,rgba(13,27,29,.64) 48%,rgba(13,27,29,.12) 76%),linear-gradient(0deg,rgba(13,27,29,.58),transparent 58%); }
+  .hero-polygons { position:relative; isolation:isolate; display:flex; align-items:flex-end; overflow:hidden; padding:clamp(72px,8vw,130px) clamp(36px,7vw,120px); background:#edf2f2; color:var(--ink); }
+  .hero-backdrop,.hero-shade { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+  .hero-backdrop { z-index:-2; object-fit:cover; object-position:center; }
+  .hero-shade { z-index:-1; background:linear-gradient(90deg,rgba(244,249,249,.95) 0%,rgba(244,249,249,.62) 52%,transparent 100%),linear-gradient(0deg,rgba(244,249,249,.55),transparent 60%); }
+  .hero-motion-toggle { position:absolute; top:22px; right:22px; padding:10px 12px; border:1px solid var(--line); border-radius:4px; background:#fff; color:var(--ink); font:inherit; font-size:12px; font-weight:700; cursor:pointer; }
+  .hero-motion-toggle:focus-visible { outline:2px solid #2372c7; outline-offset:3px; }
   .hero-copy { max-width:860px; }
   .hero h2,.section-heading h2,.result h2 { margin:0; font-size:clamp(46px,5.4vw,86px); line-height:1.02; }
-  .hero-copy > p:not(.eyebrow) { max-width:720px; color:#e4edef; font-size:20px; line-height:1.6; }
-  .hero-image .eyebrow { color:#bfeaf4; }
-  .hero-image .text-link { color:#fff; }
+  .hero-copy > p:not(.eyebrow) { max-width:720px; color:#3e5153; font-size:20px; line-height:1.6; }
+  .hero-polygons .eyebrow { color:#405d61; }
+  .hero-polygons .text-link { color:var(--ink); }
   .hero-links,.result-actions { display:flex; align-items:center; gap:24px; margin-top:36px; }
   .text-link { font-weight:800; text-decoration:none; }
   .browser-window { overflow:hidden; background:#fff; border:1px solid var(--line); box-shadow:0 24px 70px rgba(42,54,55,.14); }
@@ -552,9 +590,9 @@ const motionPages = [
     .case-sidebar dl { display:none; }
     .case-content > section { padding:64px 22px; }
     .hero { min-height:72vh; }
-    .hero-image { padding:72px 22px 42px; }
-    .hero-photo { object-position:62% center; }
-    .hero-shade { background:linear-gradient(0deg,rgba(13,27,29,.96) 0%,rgba(13,27,29,.55) 58%,rgba(13,27,29,.12) 100%); }
+    .hero-polygons { padding:72px 22px 42px; }
+    .hero-shade { background:linear-gradient(0deg,rgba(244,249,249,.95) 0%,rgba(244,249,249,.66) 60%,transparent 100%); }
+    .hero-motion-toggle { top:15px; right:15px; }
     .hero h2,.section-heading h2,.result h2 { font-size:42px; }
     .hero-links { align-items:flex-start; flex-direction:column; }
     .quick-read,.section-heading { grid-template-columns:1fr; }

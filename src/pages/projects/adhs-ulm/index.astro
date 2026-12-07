@@ -1,0 +1,134 @@
+---
+import PortfolioWordmark from "../../../components/PortfolioWordmark.astro";
+
+const base = import.meta.env.BASE_URL;
+const media = `${base}projects/adhs-ulm`;
+const website = 'https://adhs-ulm.de/';
+const figma = 'https://www.figma.com/design/gPuYzENEiLhXCIJqrBHXH2/ADHS.view?node-id=0-1';
+const title = 'ADHS Ulm · Website für eine Praxis für Lerntherapie';
+const description = 'Webdesign für ADHS Ulm: ein freundlicher Einstieg, klare Schwerpunkte und ein kurzer Weg zur Beratung.';
+const chapters = [
+  ['01', 'Ein Einstieg, der Nähe schafft', 'Die Startseite stellt die Praxis in den Mittelpunkt. Großzügige Typografie benennt das Angebot; Bilder und spielerische Formen geben den Inhalten einen persönlichen Ton.', 'individual.webp', 'Startseite: Abschnitt zur individuellen Förderung mit einer Bildcollage'],
+  ['02', 'Schwerpunkte statt Textwand', 'Nummerierte Abschnitte gliedern die Startseite. Bilder, Farbe und wechselnde Anordnungen geben den Themen einen eigenen Rhythmus. Lerntherapie und Elternberatung bleiben zugleich als direkte Wege in der Navigation sichtbar.', 'strategies.webp', 'Abschnitt über Lernstrategien mit eigener typografischer Hierarchie'],
+  ['03', 'Ein sichtbarer nächster Schritt', 'Nach den Schwerpunkten und der Vorstellung der Praxis führt die Seite zu einem klar abgegrenzten Kontaktblock. Eltern können dort direkt zur Kontaktseite wechseln, ohne noch einmal durch die Leistungen zu suchen.', 'contact.webp', 'Kontaktblock auf der Startseite der Praxis'],
+];
+---
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title} · Andrii Prokhorovych</title>
+  <meta name="description" content={description} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={new URL(`${media}/individual.webp`,Astro.site).href} />
+  <link rel="canonical" href={new URL(`${media}/`,Astro.site).href} />
+  <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+</head>
+<body>
+  <a class="skip" href="#case">Zum Inhalt</a>
+  <header class="top">
+    <PortfolioWordmark class="brand" href={base} aria-label="PROKHA · Portfolio" />
+    <a href={`${base}#work`}>← Arbeiten</a>
+    <a href={`${base}archive/`}>Archiv ↗</a>
+  </header>
+  <main id="case">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">Case Study · Healthcare website</p>
+        <h1>ADHS <em>Ulm</em></h1>
+      </div>
+      <div class="summary">
+        <p class="lead">Ein freundlicher digitaler Einstieg in die Lerntherapie.</p>
+        <p>Die Website hilft Eltern, das Angebot einer Ulmer Praxis zu verstehen und den passenden nächsten Schritt zu finden.</p>
+      </div>
+    </section>
+    <figure class="hero screenshot">
+      <a href={`${media}/individual.webp`} target="_blank" rel="noopener" aria-label="Startseite in voller Größe öffnen">
+        <img src={`${media}/individual.webp`} alt={chapters[0][4]} width="1440" height="1000" fetchpriority="high" />
+      </a>
+      <figcaption><span>01 · Individuelle Förderung / Desktop</span><span>Screenshot öffnen ↗</span></figcaption>
+    </figure>
+
+    <dl class="facts">
+      <div><dt>Projekt</dt><dd>Praxis für Lerntherapie</dd></div>
+      <div><dt>Beitrag</dt><dd>Webdesign</dd></div>
+      <div><dt>Ort</dt><dd>Ulm</dd></div>
+      <div><dt>Jahr</dt><dd>2024</dd></div>
+    </dl>
+
+    <section class="feature-path" aria-labelledby="path-title">
+      <div>
+        <p class="eyebrow">Informationsstruktur</p>
+        <h2 id="path-title">Zwei Wege, ein klarer Einstieg.</h2>
+        <p class="path-intro">{chapters[0][2]}</p>
+      </div>
+      <div class="path-grid">
+        <article><span>01</span><h3>Lerntherapie</h3><p>Für Eltern, die sich zuerst über das Angebot der Praxis informieren möchten.</p></article>
+        <article><span>02</span><h3>Elternberatung</h3><p>Ein eigener Einstieg für Familien, die Orientierung und ein Gespräch suchen.</p></article>
+      </div>
+    </section>
+    <section class="chapters" aria-label="Gestaltungsdetails">
+      {chapters.slice(1).map(([nr,heading,copy,file,alt]) => (
+        <article class="chapter">
+          <div class="chapter-copy">
+            <p class="eyebrow">{nr} · Gestaltung</p>
+            <h2>{heading}</h2>
+            <p>{copy}</p>
+          </div>
+          <figure class="screenshot">
+            <a href={`${media}/${file}`} target="_blank" rel="noopener" aria-label={`${heading}: Screenshot in voller Größe öffnen`}>
+              <img src={`${media}/${file}`} width="1440" height="1000" alt={alt} loading="lazy" decoding="async" />
+            </a>
+            <figcaption><span>{nr} · Desktop</span><span>Screenshot öffnen ↗</span></figcaption>
+          </figure>
+        </article>
+      ))}
+    </section>
+
+    <section class="mobile">
+      <figure class="screenshot phone">
+        <a href={`${media}/home-mobile.webp`} target="_blank" rel="noopener" aria-label="Mobile Startseite in voller Größe öffnen">
+          <img src={`${media}/home-mobile.webp`} width="390" height="844" loading="lazy" decoding="async" alt="Mobiler Einstieg der Website mit Bildcollage und Navigation" />
+        </a>
+        <figcaption><span>Startseite / Mobil</span><span>↗</span></figcaption>
+      </figure>
+      <div>
+        <p class="eyebrow">Responsive Webdesign</p>
+        <h2>Dieselbe Geschichte im Hochformat.</h2>
+        <p>Auf dem Smartphone folgen Begrüßung und Bildwelt untereinander. Die Hauptnavigation bleibt erreichbar, ohne den Einstieg zu überladen.</p>
+      </div>
+    </section>
+
+    <section class="outro">
+      <div><p class="eyebrow">Weiter ansehen</p><h2>ADHS Ulm im Detail.</h2></div>
+      <div class="links"><a class="primary" href={website} target="_blank" rel="noopener">Website ansehen ↗</a><a href={figma} target="_blank" rel="noopener">Figma öffnen ↗</a></div>
+    </section>
+    <footer><span>ADHS Ulm · Webdesign · 2024</span><a href={`${base}#work`}>Zurück zum Portfolio ↑</a></footer>
+  </main>
+</body>
+</html>
+<style>
+  :root{font-family:Inter,Arial,sans-serif;--ink:#221c2c;--paper:#fbf7f6;--accent:#59528c;--line:#dcd3e6;color:var(--ink);background:var(--paper)}
+  *{box-sizing:border-box}body{margin:0}p,h1,h2,h3,figure,dl,dd{margin:0}a{color:inherit;text-underline-offset:4px}a:focus-visible{outline:2px solid #2457f5;outline-offset:4px}
+  .skip{position:absolute;left:1rem;top:-4rem;padding:10px;background:white;z-index:6}.skip:focus{top:1rem}
+  .top{display:grid;grid-template-columns:1fr auto auto;gap:clamp(12px,4vw,36px);align-items:center;margin:auto;max-width:1512px;padding:20px clamp(18px,5vw,76px);border-bottom:1px solid var(--line);font-size:.87rem;font-weight:650}
+  .top a{text-decoration:none}.top a:hover{text-decoration:underline}
+  main{max-width:1512px;margin:auto;padding:0 clamp(18px,5vw,76px)}
+  .intro{display:grid;grid-template-columns:1.55fr 1fr;gap:40px;align-items:end;padding:clamp(44px,9vw,132px) 0 clamp(28px,5vw,62px)}
+  .eyebrow{font-size:.74rem;line-height:1.35;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:var(--accent);margin-bottom:16px}
+  h1,h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.055em}h1{font-size:clamp(66px,13vw,165px);line-height:.86}h1 em{color:var(--accent);font-weight:400}
+  h2{font-size:clamp(36px,5.1vw,75px);line-height:.97}h3{font-size:clamp(21px,2.4vw,31px);letter-spacing:-.03em}
+  .summary{max-width:40ch}.summary .lead{font-size:clamp(21px,2.8vw,39px);line-height:1.05;font-weight:650;letter-spacing:-.04em;margin-bottom:16px}
+  .summary p:last-child,.chapter-copy>p:last-child,.mobile>div>p:last-child,.path-grid p{line-height:1.6;color:#4f4856}
+  .screenshot{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:white;min-width:0}
+  .screenshot a{display:block}.screenshot a:focus-visible{outline-offset:-4px}.screenshot img{display:block;width:100%;height:auto}.screenshot figcaption{display:flex;justify-content:space-between;gap:12px;padding:13px 15px;background:#fff;font-size:.72rem;font-weight:700;color:#574265}
+  .hero{box-shadow:0 12px 55px #3b245118}.facts{display:grid;grid-template-columns:repeat(4,1fr);margin:26px 0 0;padding:24px 0;border-block:1px solid var(--line);gap:20px}.facts dt{font-size:.72rem;color:var(--accent);text-transform:uppercase;letter-spacing:.09em;font-weight:750;margin-bottom:8px}.facts dd{font-weight:620}
+  .feature-path,.mobile,.outro{margin:clamp(42px,8vw,102px) 0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,6vw,82px);align-items:center}
+  .path-intro{line-height:1.55;color:#4f4856;margin-top:18px;max-width:42ch}.path-grid{display:grid;gap:14px}.path-grid article{border:1px solid var(--line);background:#f1e9f4;border-radius:12px;padding:20px}.path-grid article>span{display:block;color:var(--accent);font-size:.77rem;margin-bottom:8px}.path-grid p{margin-top:8px}
+  .chapters{display:grid;gap:clamp(30px,7vw,85px);border-block:1px solid var(--line);padding:clamp(35px,6vw,76px) 0}.chapter{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(18px,4vw,54px);align-items:center}.chapter-copy>p:last-child,.mobile>div>p:last-child{margin-top:18px;max-width:43ch}.chapter h2,.mobile h2{font-size:clamp(30px,4.35vw,62px)}
+  .mobile{background:#eee5f2;border-radius:18px;padding:clamp(22px,6vw,86px)}.phone{width:min(100%,300px);justify-self:center;box-shadow:0 10px 24px #442b5e25}
+  .outro{margin-bottom:34px}.links{display:flex;flex-wrap:wrap;gap:10px}.links a{border:1px solid var(--accent);border-radius:5px;text-decoration:none;padding:13px 17px;font-size:.9rem;font-weight:750;color:#49345e}.links a.primary,.links a:hover{color:white;background:#583b73}footer{border-top:1px solid var(--line);padding:22px 0 30px;display:flex;justify-content:space-between;gap:12px;font-size:.8rem;color:#554962}
+  @media(max-width:720px){.intro,.feature-path,.chapter,.mobile,.outro{grid-template-columns:1fr;gap:24px}.facts{grid-template-columns:1fr 1fr;gap:16px}.mobile>div{order:-1}.top{font-size:.8rem}.screenshot figcaption{padding:10px;font-size:.65rem}}
+</style>

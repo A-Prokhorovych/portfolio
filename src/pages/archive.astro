@@ -47,6 +47,16 @@ const compactSlug = (value) => slugify(value).replace(/-/g, "");
 
 const featuredProjects = [
   {
+    title: "Zeckenprävention",
+    year: "2026",
+    category: "Eigenprojekt · Informationsdesign",
+    image: `${base}zecken/portfolio-preview.webp`,
+    url: `${base}zecken/`,
+    internal: true,
+    actionLabel: "Interaktive Website",
+    description: "Zehn interaktive Kapitel über Lebenszyklus, Lebensraum und Schutz. Eine illustrierte Zecke bewegt sich mit der Scrollbewegung durch den Feldführer.",
+  },
+  {
     title: "Green Ray Special Project",
     year: "2019",
     category: "Food & Beverage",
@@ -595,6 +605,7 @@ const process = [
         <div class="filters" aria-label="Projektkategorien">
           <button class="filter-button is-active" type="button" data-category-filter="all">Alle</button>
           <button class="filter-button" type="button" data-category-filter="web-design">Web Design</button>
+          <button class="filter-button" type="button" data-category-filter="eigenprojekt-informationsdesign">Informationsdesign</button>
           <button class="filter-button" type="button" data-category-filter="product-design">Product Design</button>
           <button class="filter-button" type="button" data-category-filter="healthcare">Healthcare</button>
           <button class="filter-button" type="button" data-category-filter="food-and-beverage">Food & Beverage</button>
@@ -633,7 +644,7 @@ const process = [
                   <p class="meta">{project.year} · {project.category}</p>
                   <h3>{project.title}</h3>
                   <p>{project.description}</p>
-                  <span>{project.internal ? "Case Study ansehen" : "Live ansehen"}</span>
+                  <span>{project.actionLabel ?? (project.internal ? "Case Study ansehen" : "Live ansehen")}</span>
                 </div>
               </a>
             </article>

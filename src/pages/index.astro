@@ -213,7 +213,7 @@ const brands = [
         <div class="hero-copy">
           <p class="kicker"><span></span> Web & Campaign Designer · Ulm</p>
           <h1 id="hero-title">
-            Digitale Marken brauchen mehr als <em>schöne Seiten.</em>
+            <span>Digitale Marken</span> <span>brauchen mehr als</span> <em>schöne Seiten.</em>
           </h1>
           <div class="hero-intro">
             <p>
@@ -319,7 +319,6 @@ const brands = [
                   <h3>{section.title}</h3>
                   <p class="project-summary">{section.summary}</p>
                   <p class="project-contribution">{section.proof}</p>
-                  <button class="focus-rotation" type="button" data-focus-rotation aria-pressed="false" aria-label={`Automatische Vorschau pausieren: ${section.title}`} hidden>Vorschau pausieren</button>
                   <div class="focus-links" aria-label={`Projekte in ${section.title}`}>
                     {section.items.map((item) => (
                       <article
@@ -457,9 +456,7 @@ const brands = [
         const slides = Array.from(deck.querySelectorAll<HTMLElement>("[data-focus-slide]"));
         if (!media || !caption || !rows.length || rows.length !== slides.length) return [];
 
-        const control = deck.querySelector<HTMLButtonElement>("[data-focus-rotation]");
         let active = -1;
-        let paused = false;
         let hovered = false;
         let timer: number | undefined;
         const show = (next: number) => {
@@ -484,17 +481,6 @@ const brands = [
           caption.textContent = `${label} ↗`;
           active = next;
         };
-        const setRotationControl = () => {
-          if (!control) return;
-          control.hidden = motion.matches || rows.length < 2;
-          const state = String(paused);
-          if (control.getAttribute("aria-pressed") !== state || !control.dataset.ready) {
-            control.dataset.ready = "true";
-            control.setAttribute("aria-pressed", state);
-            control.textContent = paused ? "Vorschau fortsetzen" : "Vorschau pausieren";
-            control.setAttribute("aria-label", `${control.textContent}: ${deck.querySelector("h3")?.textContent ?? ""}`);
-          }
-        };
         const syncRotation = () => {
           const box = media.getBoundingClientRect();
           const inView = box.width > 0 && Math.min(box.bottom, innerHeight) - Math.max(box.top, 0) >= Math.min(box.height * 0.35, innerHeight * 0.35);
@@ -502,7 +488,7 @@ const brands = [
           const focusLocked = focus?.matches(":focus-visible") &&
             (media.contains(focus) || rows.some((row) => row.contains(focus)));
           const shouldRotate = inView && !document.hidden && !motion.matches &&
-            !paused && !hovered && !focusLocked && rows.length > 1;
+            !hovered && !focusLocked && rows.length > 1;
           if (!shouldRotate) {
             window.clearTimeout(timer);
             timer = undefined;
@@ -513,7 +499,6 @@ const brands = [
               queue();
             }, previewInterval);
           }
-          setRotationControl();
         };
         rows.forEach((row, i) => {
           row.addEventListener("pointermove", (event) => {
@@ -531,10 +516,6 @@ const brands = [
           queue();
         });
         media.addEventListener("pointerleave", () => { hovered = false; queue(); });
-        control?.addEventListener("click", () => {
-          paused = !paused;
-          syncRotation();
-        });
         show(0);
         return [{ syncRotation }];
       });
@@ -691,6 +672,7 @@ const brands = [
   }
 
   .hero-copy {
+    container-type: inline-size;
     align-content: space-between;
     border-right: 1px solid var(--line);
     display: grid;
@@ -725,6 +707,12 @@ const brands = [
     max-width: 1320px;
   }
 
+  #hero-title {
+    font-size: min(clamp(52px, 7.4vw, 126px), 12cqi);
+    hyphens: none;
+    -webkit-hyphens: none;
+  }
+  #hero-title > span, #hero-title > em { display: block; white-space: nowrap; }
   h1 em {
     color: var(--accent);
     display: block;
@@ -984,20 +972,6 @@ const brands = [
     justify-content: center;
   }
 
-  .focus-rotation {
-    appearance: none;
-    border: 0;
-    background: none;
-    color: var(--accent-dark);
-    cursor: pointer;
-    font: inherit;
-    font-size: 13px;
-    min-height: 34px;
-    margin-top: 12px;
-    padding: 0;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
 
   .focus-project-actions a {
     align-items: center;

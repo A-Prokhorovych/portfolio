@@ -4,6 +4,8 @@ import MotionEnhance from "../components/MotionEnhance.astro";
 
 const base = import.meta.env.BASE_URL;
 const campaignCover = (url) => {
+  if (url === `${base}projects/biotta/`) return `${base}projects/biotta/portfolio-preview.webp`;
+
   if (url === `${base}projects/maguro-2018/`) {
     return `${base}projects/maguro-2018/hero-concept.jpg`;
   }
@@ -48,8 +50,7 @@ const featuredProjects = [
     title: "Green Ray Special Project",
     year: "2019",
     category: "Food & Beverage",
-    image: campaignCover("https://www.edimdoma.ru/2019/astratomat#1"),
-    video: `${base}projects/green-ray/screenvideo.mp4`,
+    image: `${base}projects/green-ray/portfolio-preview.jpg`,
     url: `${base}projects/green-ray/`,
     internal: true,
     description:
@@ -59,10 +60,28 @@ const featuredProjects = [
     title: "Djadja Vanja Special Project",
     year: "2021",
     category: "Food & Beverage",
-    image: `${base}projects/covers/2021-dv.jpg`,
+    image: `${base}projects/djadja-vanja/product-hover-preview.webp`,
     url: `${base}projects/djadja-vanja/`,
     description:
       "Branded Storytelling, Rezeptinspiration und eine atmosphaerische Video-Buehne fuer die Traditionsmarke Djadja Vanja.",
+    internal: true,
+  },
+  {
+    title: "Dr. Eichenberg Website",
+    year: "2026",
+    category: "Healthcare",
+    image: `${base}projects/eichenberg/kinder-jugendliche-preview.jpg`,
+    url: `${base}projects/eichenberg/`,
+    description: "Vollständiger Website-Relaunch für eine kieferorthopädische Praxis mit neuer Struktur und einem eigenen Bereich für Kinder und Jugendliche.",
+    internal: true,
+  },
+  {
+    title: "Edim Doma: Kampagnenserie",
+    year: "2016–2022",
+    category: "Food & Beverage",
+    image: `${base}projects/green-ray/background-yellow.jpg`,
+    url: `${base}projects/edimdoma/`,
+    description: "Überblick über die Kampagnenserie mit Produktinszenierungen, Rezeptmodulen und interaktiven Marken-Landingpages.",
     internal: true,
   },
   {

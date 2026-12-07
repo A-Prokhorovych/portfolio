@@ -277,8 +277,11 @@ const reflectionItems = [
 
           <div class="hero-stage">
             <figure class="hero-media">
-              <img src={`${media}/before-woman.jpg`} alt="Archived waiting area hero image with patient from the previous Dr. Langhammer website" width="1800" height="1059" />
-              <figcaption>Homepage visual reference · patient-facing practice atmosphere</figcaption>
+              <video controls playsinline preload="none" width="960" height="600" poster={`${media}/homepage-walkthrough-poster.webp`} aria-label="Desktop walkthrough of the Dr. Langhammer homepage">
+                <source src={`${media}/homepage-walkthrough.mp4`} type="video/mp4" />
+                <a href={`${media}/homepage-walkthrough.mp4`}>Open the video</a>
+              </video>
+              <figcaption>Homepage walkthrough · desktop</figcaption>
             </figure>
             <div class="hero-panel">
               <img src={`${media}/logo.png`} alt="" width="300" height="114" />
@@ -575,6 +578,13 @@ const reflectionItems = [
                 <span>Style guide</span>
                 <strong>1908 x 1941</strong>
               </div>
+              <div class="style-identity">
+                <div>
+                  <h3>Logo usage</h3>
+                  <img src={`${media}/logo.png`} alt="Dr. Langhammer logo" width="300" height="114" loading="lazy" />
+                </div>
+                <p>The existing logo and warm colors preserve the practice’s identity. Large headlines, short paragraphs and clear labels keep the site easy to scan.</p>
+              </div>
               <div class="type-specimen">
                 <span>Fonts</span>
                 <strong>h1 - Lora: Reg. 160/90/-2</strong>
@@ -590,14 +600,29 @@ const reflectionItems = [
                 ))}
               </div>
               <div class="style-colors">
-                <span>Colors</span>
+                <span>Color tokens</span>
+                <h3>Practice palette</h3>
                 <div class="figma-color-grid">
                   {figmaColors.map(([color, label]) => (
-                    <i style={`--swatch:${color}`}>
-                      <em>{label}</em>
-                    </i>
+                    <div class="color-swatch" style={`--swatch:${label.endsWith("50%") ? "#FBc790" : color};--swatch-ink:${color === "#005588" || color === "#2C3941" ? "#FFFFFF" : "#18232C"}`}>
+                      <code>{label}</code>
+                    </div>
                   ))}
                 </div>
+                <h3 class="case-palette-heading">Case study UI palette</h3>
+                <div class="figma-color-grid">
+                  {[
+                    ["#F3F7F7", "#18232C"],
+                    ["#143044", "#FFFFFF"],
+                    ["#6F8F9F", "#102233"],
+                    ["#CBDCE0", "#18232C"],
+                  ].map(([color, ink]) => (
+                    <div class="color-swatch" style={`--swatch:${color};--swatch-ink:${ink}`}>
+                      <code>{color}</code>
+                    </div>
+                  ))}
+                </div>
+                <p class="palette-note">White (#FFFFFF) from the practice palette is also used in the case study.</p>
               </div>
             </article>
 
@@ -611,6 +636,7 @@ const reflectionItems = [
                   <a href={`${media}/layout-screens/${full}`} target="_blank" rel="noreferrer">
                     <img src={`${media}/layout-screens/${preview}`} alt={`${label} mobile layout preview`} width="520" height="650" loading="lazy" />
                     <span>{index + 1}. {label}</span>
+                    <small>Open full screenshot <span aria-hidden="true">↗</span></small>
                   </a>
                 ))}
               </div>
@@ -626,6 +652,13 @@ const reflectionItems = [
               </ul>
             </article>
           </div>
+        </section>
+
+        <section class="homepage-reference" aria-label="Homepage visual reference">
+          <figure>
+            <img src={`${media}/before-woman.jpg`} alt="Archived waiting area image from the previous Dr. Langhammer website" width="1800" height="1059" loading="lazy" />
+            <figcaption>Homepage visual reference · patient-facing practice atmosphere</figcaption>
+          </figure>
         </section>
 
         <section class="photo-strip" aria-label="Practice photography">
@@ -680,29 +713,6 @@ const reflectionItems = [
               Langhammer logo, warm neutral surfaces, deep blue type and real practice
               images, so the site feels professional without becoming anonymous.
             </p>
-          </div>
-
-          <div class="system-grid">
-            <article class="logo-card">
-              <span>Logo usage</span>
-              <img src={`${media}/logo.png`} alt="Dr. Langhammer logo" width="300" height="114" loading="lazy" />
-            </article>
-            <article class="palette-card">
-              <span>Color tokens</span>
-              <div class="swatches">
-                <i style="background:#f3f7f7"></i>
-                <i style="background:#ffffff"></i>
-                <i style="background:#143044"></i>
-                <i style="background:#6f8f9f"></i>
-                <i style="background:#cbdce0"></i>
-              </div>
-              <p>Light, clinical, warm and high-contrast enough for healthcare reading.</p>
-            </article>
-            <article class="type-card">
-              <span>Typography</span>
-              <p class="display">Calm clarity over decoration.</p>
-              <p>Large headlines, short paragraphs, strong labels and predictable spacing.</p>
-            </article>
           </div>
 
           <div class="principle-grid">
@@ -912,7 +922,7 @@ const reflectionItems = [
   .hero-copy { display: grid; gap: 28px; grid-template-columns: 1fr minmax(260px, 440px); margin-bottom: 58px; }
   .hero-copy .eyebrow { grid-column: 1 / -1; }
   .hero-copy p:last-child { align-self: end; color: var(--muted); font-size: 17px; line-height: 1.7; }
-  .hero-stage { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr) 300px; }
+  .hero-stage { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); }
   .hero-media,
   .hero-panel,
   .photo-strip figure,
@@ -925,7 +935,10 @@ const reflectionItems = [
     border-radius: var(--radius);
     overflow: hidden;
   }
-  .hero-media img { aspect-ratio: 16 / 8.4; object-fit: cover; object-position: center; width: 100%; }
+  .hero-media video { aspect-ratio: 8 / 5; background: var(--accent); display: block; height: auto; object-fit: contain; width: 100%; }
+  .homepage-reference { background: #fff; }
+  .homepage-reference figure { background: var(--accent); border-radius: var(--radius); max-width: 760px; overflow: hidden; }
+  .homepage-reference img { height: auto; width: 100%; }
   figcaption {
     color: rgba(255, 255, 255, .84);
     display: block;
@@ -1557,7 +1570,7 @@ const reflectionItems = [
   .figma-deck {
     display: grid;
     gap: 18px;
-    grid-template-columns: minmax(0, 1.1fr) minmax(300px, .9fr);
+    grid-template-columns: minmax(0, 1fr);
     margin-top: 44px;
   }
   .figma-deck > article {
@@ -1568,8 +1581,6 @@ const reflectionItems = [
     overflow: hidden;
   }
   .style-guide-card {
-    grid-row: span 2;
-    min-height: 620px;
     padding: clamp(24px, 4vw, 44px);
   }
   .figma-window-head {
@@ -1593,6 +1604,22 @@ const reflectionItems = [
     font-size: 12px;
     font-weight: 850;
   }
+  .style-identity {
+    align-items: end;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    display: grid;
+    gap: 18px 34px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    margin-bottom: 36px;
+    padding: clamp(18px, 3vw, 32px);
+  }
+  .style-identity h3, .style-colors h3 { color: var(--accent); font-size: 15px; font-weight: 850; margin-bottom: 12px; }
+  .style-identity img { height: auto; max-width: 220px; width: 100%; }
+  .style-identity p, .palette-note { color: var(--muted); font-size: 14px; line-height: 1.55; }
+  .style-colors .case-palette-heading { margin-top: 24px; }
+  .palette-note { margin-top: 10px; }
   .type-specimen span {
     color: var(--accent);
     display: block;
@@ -1632,25 +1659,21 @@ const reflectionItems = [
   .figma-color-grid {
     display: grid;
     gap: 10px;
-    grid-template-columns: repeat(7, minmax(70px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 96px), 1fr));
   }
-  .figma-color-grid i {
+  .color-swatch {
     align-items: end;
     background: var(--swatch);
-    border: 1px solid rgba(247, 143, 33, .86);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    color: var(--swatch-ink);
     display: flex;
-    font-style: normal;
-    min-height: 130px;
-    padding: 14px;
+    min-height: 110px;
+    padding: 10px;
   }
-  .figma-color-grid i:nth-child(6) {
-    background: rgba(247, 143, 33, .5);
-  }
-  .figma-color-grid em {
-    color: #2c3941;
-    font-size: 13px;
-    font-style: italic;
-    font-weight: 750;
+  .color-swatch code {
+    font: 750 11px/1.2 ui-monospace, SFMono-Regular, Consolas, monospace;
+    white-space: nowrap;
   }
   .token-list {
     border-top: 1px solid var(--line);
@@ -1702,7 +1725,7 @@ const reflectionItems = [
   .layout-preview-grid {
     display: grid;
     gap: 14px;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 176px), 1fr));
   }
   .layout-preview-grid a {
     background: var(--bg);
@@ -1715,14 +1738,17 @@ const reflectionItems = [
     padding: 10px;
   }
   .layout-preview-grid img {
-    aspect-ratio: 4 / 4.35;
+    aspect-ratio: 4 / 5;
     background: #fff;
     border-radius: 7px;
-    object-fit: cover;
+    height: auto;
+    object-fit: contain;
     object-position: top center;
     width: 100%;
   }
-  .layout-preview-grid span {
+  .layout-preview-grid a:focus-visible { outline: 2px solid #005588; outline-offset: 3px; }
+  .layout-preview-grid small { color: #355468; font-size: 12px; font-weight: 650; }
+  .layout-preview-grid a > span {
     color: #005588;
     font-size: 14px;
     font-weight: 900;
@@ -1777,16 +1803,6 @@ const reflectionItems = [
   .page-map strong { color: var(--accent); font-size: 20px; line-height: 1.1; }
 
   .visual-section { background: linear-gradient(180deg, #f3f7f7 0%, #fff 100%); }
-  .system-grid { display: grid; gap: 18px; grid-column: 2; grid-template-columns: .9fr 1fr 1.1fr; margin-top: 20px; }
-  .system-grid article { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); min-height: 280px; padding: 26px; }
-  .system-grid span { color: var(--sage); display: block; font-size: 12px; font-weight: 900; letter-spacing: .08em; margin-bottom: 26px; text-transform: uppercase; }
-  .logo-card img { height: auto; margin-top: 54px; max-width: 220px; width: 85%; }
-  .swatches { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 34px; }
-  .swatches i { border: 1px solid var(--line); border-radius: 50%; display: block; height: 44px; width: 44px; }
-  .palette-card p,
-  .type-card p { color: var(--muted); font-size: 15px; line-height: 1.6; }
-  .display { color: var(--accent) !important; font-size: clamp(34px, 3.8vw, 54px) !important; font-weight: 900; line-height: .98 !important; margin-bottom: 24px; }
-
   .services-section { background: #fff; }
   .service-grid { display: grid; gap: 16px; grid-template-columns: repeat(3, 1fr); margin-top: 44px; }
   .service-grid article { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
@@ -1926,12 +1942,10 @@ const reflectionItems = [
     .reflection-grid,
     .outcome-list ul,
     .page-map { grid-template-columns: repeat(2, 1fr); }
-    .system-grid,
     .photo-strip,
     .figma-deck,
     .sitemap-board,
     .mobile-comparison { grid-template-columns: 1fr; }
-    .style-guide-card { grid-row: auto; }
     .mobile-screen { max-width: 340px; }
     .phone-mock { max-width: 340px; }
     .mobile-photo img { min-height: 320px; }
@@ -1959,7 +1973,6 @@ const reflectionItems = [
     .component-grid,
     .development-grid,
     .reflection-grid,
-    .system-grid { grid-column: 1; }
     .metric-grid,
     .role-card-grid,
     .audit-grid,
@@ -1977,8 +1990,6 @@ const reflectionItems = [
     .slide-label,
     .new-services article,
     .after-photos,
-    .layout-preview-grid,
-    .figma-color-grid,
     .video-kicker,
     .token-list div { grid-template-columns: 1fr; }
     .after-photos figure:first-of-type,
@@ -2013,7 +2024,6 @@ const reflectionItems = [
     .table-head { display: none; }
     .table-row strong { font-size: 18px; }
     .section-number { display: none; }
-    .hero-media img { aspect-ratio: 4 / 3; }
     h2 { font-size: clamp(32px, 12vw, 48px); }
   }
 </style>

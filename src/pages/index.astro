@@ -13,7 +13,7 @@ const focusSections = [
       {
         label: "Dr. Eichenberg",
         preview: `${base}projects/eichenberg/kinder-jugendliche-preview.jpg`,
-        previewVideo: `${base}projects/eichenberg/kinder-jugendliche-preview.mp4`,
+        previewVideo: `${base}projects/eichenberg/kinder-jugendliche-preview-v2.mp4`,
         previewPosition: "center center",
         meta: "Orthodontic website system with intent-based navigation, responsive layouts and trust-first content.",
         href: `${base}projects/eichenberg/`,
@@ -111,13 +111,13 @@ const focusSections = [
   {
     number: "03",
     title: "Food campaign",
-    summary: "Markenkampagnen auf einer grossen Food-Plattform: Landing Pages, Rezeptmodule, Videos und Content-Stories.",
+    summary: "Digitale Food-Kampagnen mit Produktinszenierung, interaktiven Rezeptmodulen und Markenstorys.",
     proof: "Campaign Design · Art Direction · Food Content · Brand Storytelling",
     items: [
       {
-        label: "EdimDoma Overview",
+        label: "Edim Doma: Kampagnenserie",
         preview: `${base}projects/green-ray/background-yellow.jpg`,
-        meta: "Global overview: goal, reusable structure, brand filter and best modules.",
+        meta: "Überblick über die Kampagnenserie und ihre wiederverwendbaren Designmodule.",
         href: `${base}projects/edimdoma/`,
         actions: [
           ["Überblick", `${base}projects/edimdoma/`, false],
@@ -126,14 +126,15 @@ const focusSections = [
       {
         label: "Green Ray Astratomat",
         preview: `${base}projects/green-ray/portfolio-preview.jpg`,
-        previewVideo: `${base}projects/green-ray/portfolio-preview.mp4`,
+        previewVideo: `${base}projects/green-ray/portfolio-preview-v2.mp4`,
         meta: "Video-led food campaign with yellow visual direction and recipe modules.",
         href: `${base}projects/green-ray/`,
       },
       {
         label: "Djadja Vanja",
-        preview: `${base}projects/djadja-vanja/hero.jpg`,
-        meta: "Interactive branded food project",
+        preview: `${base}projects/djadja-vanja/product-hover-preview.webp`,
+        previewVideo: `${base}projects/djadja-vanja/product-hover-preview.mp4`,
+        meta: "Interaktive Produktgalerie mit Zutaten, Verpackungen und Hover-Details.",
         href: `${base}projects/djadja-vanja/`,
       },
       {
@@ -143,9 +144,10 @@ const focusSections = [
         href: `${base}projects/panasonic/`,
       },
       {
-        label: "Alle EdimDoma Projekte",
-        meta: "Vollständiges Projektarchiv",
-        href: `${base}archive/`,
+        label: "Biotta",
+        preview: `${base}projects/biotta/portfolio-preview.webp`,
+        meta: "Kampagne für Bio-Säfte mit eigenen Produktmotiven für jede Sorte.",
+        href: `${base}projects/biotta/`,
       },
     ],
   },
@@ -155,13 +157,6 @@ const services = [
   ["01", "Campaign & Landing Pages", "Digitale Kampagnen, die Markenbotschaft und Nutzerführung in eine klare Dramaturgie übersetzen."],
   ["02", "Responsive Web Design", "Strukturierte Websites mit präziser Hierarchie, konsistentem Designsystem und sauberem Mobile-Verhalten."],
   ["03", "Design-to-Launch", "Prototyping, produktionsnahe Layouts und verlässliche Übergabe in enger Zusammenarbeit mit Entwicklungsteams."],
-];
-
-const proofCases = [
-  ["Healthcare", "Trust-first websites · klare Struktur · sensible Entscheidungen"],
-  ["Product Design", "App, Dashboard und Design Kit als skalierbare Produkterfahrung"],
-  ["EdimDoma", "Food-Kampagnen mit Content-Modulen, Video und Markenwelt"],
-  ["Archiv", "70+ weitere digitale Kampagnen und Websites bleiben auffindbar"],
 ];
 
 const brands = [
@@ -357,15 +352,6 @@ const brands = [
             </article>
             );
           })}
-        </div>
-
-        <div class="proof-cases" aria-label="Was die Case Studies beweisen">
-          {proofCases.map(([project, proof]) => (
-            <article>
-              <span>{project}</span>
-              <strong>{proof}</strong>
-            </article>
-          ))}
         </div>
 
         <a class="archive-link" href={`${base}archive/`}>

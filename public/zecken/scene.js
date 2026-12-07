@@ -31,7 +31,7 @@ function frame(now){
   }else if(current!==stillPose){render(stillPose);}
   const range=Math.max(1,track.offsetHeight-hero.offsetHeight);
   if(!reaction)pos+=(travel/range-pos)*(1-Math.exp(-dt/.065));
-  animal.style.setProperty('--rise', reduced.matches?'0px':-pos*hero.offsetHeight*.135+'px');
+  animal.style.setProperty('--stride',reduced.matches?'0px':(-Math.sin(phase*2*Math.PI)*3)+'px');
   ground.style.backgroundPosition='0 '+(reduced.matches?0:pos*hero.offsetHeight*.36)+'px';
  }
  requestAnimationFrame(frame);

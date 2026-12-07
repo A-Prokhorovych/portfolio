@@ -204,6 +204,7 @@ const brands = [
         <a href="#work">Arbeiten</a>
         <a href="#profile">Profil</a>
         <a href="#contact">Kontakt</a>
+        <a class="header-cv" href={`${base}cv/andrii-prokhorovych-lebenslauf.pdf`} aria-label="Lebenslauf als PDF herunterladen" download>CV<span> herunterladen</span> <span aria-hidden="true">↓</span></a>
       </nav>
       <a class="original-link" href={`${base}archive/`}>Archiv ansehen <span aria-hidden="true">↗</span></a>
     </header>
@@ -649,10 +650,13 @@ const brands = [
     text-transform: uppercase;
   }
 
-  nav { display: flex; gap: 28px; }
+  .site-header nav { display: flex; align-items: center; gap: 28px; }
   nav a, .original-link { font-size: 13px; font-weight: 600; }
   nav a, .original-link, .archive-link, .profile-copy a { transition: color 180ms ease; }
   nav a:hover, .original-link:hover, .profile-copy a:hover { color: var(--accent); }
+
+  .header-cv { align-items: center; border: 1px solid var(--accent); color: var(--accent); display: inline-flex; gap: 4px; justify-content: center; min-height: 42px; padding: 0 12px; white-space: nowrap; }
+  .site-header .header-cv:hover { background: var(--accent); color: white; }
 
   .original-link {
     align-items: center;
@@ -1097,8 +1101,9 @@ const brands = [
   }
 
   @media (max-width: 760px) {
-    .site-header { grid-template-columns: 1fr auto; min-height: 64px; }
-    nav { display: none; }
+    .site-header { gap: 12px; grid-template-columns: 1fr auto auto; min-height: 64px; }
+    .site-header nav { gap: 0; }
+    .site-header nav a:not(.header-cv), .header-cv span:not([aria-hidden]) { display: none; }
     .original-link { min-height: 64px; padding-left: 18px; }
     .hero { display: flex; flex-direction: column; min-height: auto; padding-top: 40px; }
     .hero-copy { border-right: 0; display: block; padding: 0 0 42px; }

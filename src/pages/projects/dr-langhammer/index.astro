@@ -13,13 +13,6 @@ const facts = [
   ["Responsibilities", "UX, UI, IA, Design System, Handoff"],
 ];
 
-const heroFacts = [
-  ["Role", "Lead Web Designer"],
-  ["Duration", "6 weeks"],
-  ["Platform", "WordPress"],
-  ["Deliverables", "UX · UI · Information Architecture · Design System · Developer Handoff"],
-];
-
 const contextPoints = [
   ["The clinic had grown", "New services, treatment pages and practice content had been added over time."],
   ["Navigation became inconsistent", "Patients could find information, but the structure asked them to understand the clinic before choosing a path."],
@@ -169,14 +162,6 @@ const prototypeSteps = [
   ["04", "Handoff page system", "Document typography, colors, components, spacing and QA fixes in Figma."],
 ];
 
-const roleCards = [
-  ["Role", "Lead Web Designer"],
-  ["Client", "Dental Clinic"],
-  ["Timeline", "6 weeks"],
-  ["Platform", "WordPress"],
-  ["Responsibilities", "UX · UI · Information Architecture · Design System · Developer Handoff"],
-];
-
 const constraints = [
   ["Existing WordPress", "The redesign had to work with a production CMS and real implementation limits."],
   ["Large legacy content", "Old service content needed a clearer structure without losing useful information."],
@@ -288,26 +273,6 @@ const reflectionItems = [
               <p>Dental Practice in Ulm</p>
               <strong>Implantology · Aesthetic dentistry · Prophylaxis · In-house dental lab</strong>
             </div>
-          </div>
-
-          <div class="metric-grid" aria-label="Project summary">
-            {heroFacts.map(([value, label]) => (
-              <article>
-                <strong>{value}</strong>
-                <span>{label}</span>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section class="role-section">
-          <div class="role-card-grid" aria-label="Project role and scope">
-            {roleCards.map(([label, value]) => (
-              <article>
-                <span>{label}</span>
-                <strong>{value}</strong>
-              </article>
-            ))}
           </div>
         </section>
 
@@ -960,59 +925,6 @@ const reflectionItems = [
   .hero-panel img { height: auto; margin-bottom: 28px; max-width: 180px; width: 72%; }
   .hero-panel p { color: var(--muted); font-size: 13px; font-weight: 850; margin-bottom: 12px; text-transform: uppercase; }
   .hero-panel strong { color: var(--accent); font-size: 22px; line-height: 1.2; }
-  .metric-grid { display: grid; gap: 12px; grid-template-columns: repeat(4, 1fr); margin-top: 18px; }
-  .metric-grid article { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); min-height: 142px; padding: 20px; }
-  .metric-grid strong {
-    color: var(--sage);
-    display: block;
-    font-size: 12px;
-    font-weight: 950;
-    letter-spacing: .08em;
-    line-height: 1.25;
-    text-transform: uppercase;
-  }
-  .metric-grid span {
-    color: var(--accent);
-    display: block;
-    font-size: clamp(18px, 1.55vw, 26px);
-    font-weight: 850;
-    line-height: 1.15;
-    margin-top: 18px;
-  }
-
-  .role-section {
-    background: #fff;
-    padding-bottom: clamp(34px, 4vw, 58px) !important;
-    padding-top: clamp(34px, 4vw, 58px) !important;
-  }
-  .role-card-grid {
-    display: grid;
-    gap: 12px;
-    grid-template-columns: repeat(5, 1fr);
-  }
-  .role-card-grid article {
-    background: var(--bg);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    min-height: 132px;
-    padding: 20px;
-  }
-  .role-card-grid span {
-    color: var(--sage);
-    display: block;
-    font-size: 12px;
-    font-weight: 950;
-    letter-spacing: .08em;
-    margin-bottom: 18px;
-    text-transform: uppercase;
-  }
-  .role-card-grid strong {
-    color: var(--accent);
-    display: block;
-    font-size: 20px;
-    line-height: 1.18;
-  }
-
   .section-copy { max-width: 940px; }
   .section-number { color: var(--muted); font-size: 13px; font-weight: 900; padding-top: 4px; }
   .split-section,
@@ -1931,8 +1843,6 @@ const reflectionItems = [
     .service-before-after,
     .sitemap-prototype-grid,
     .screen-stage { grid-template-columns: 1fr; }
-    .metric-grid,
-    .role-card-grid,
     .audit-grid,
     .goal-grid,
     .principle-grid,
@@ -1973,8 +1883,6 @@ const reflectionItems = [
     .component-grid,
     .development-grid,
     .reflection-grid,
-    .metric-grid,
-    .role-card-grid,
     .audit-grid,
     .goal-grid,
     .principle-grid,

@@ -108,6 +108,23 @@ const focusSections = [
   },
   {
     number: "03",
+    title: "Interaktive Prävention",
+    summary: "Ein interaktiver Feldführer über Zecken und den Schutz vor Zeckenstichen.",
+    proof: "Eigenprojekt · Illustration · Interaktionsdesign",
+    items: [
+      {
+        label: "Kleine Zecke. Große Fragen.",
+        preview: `${base}zecken/portfolio-tick-v26.webp`,
+        previewVideo: `${base}zecken/portfolio-tick-v26.mp4`,
+        previewLoop: true,
+        meta: "Eine illustrierte Zecke begleitet den Weg von der Anatomie bis zum Impfcheck.",
+        href: `${base}zecken/`,
+        actions: [["Interaktive Website", `${base}zecken/`, false]],
+      },
+    ],
+  },
+  {
+    number: "04",
     title: "Food campaign",
     summary: "Digitale Food-Kampagnen mit Produktinszenierung, interaktiven Rezeptmodulen und Markenstorys.",
     proof: "Campaign Design · Art Direction · Food Content · Brand Storytelling",
@@ -149,21 +166,7 @@ const focusSections = [
       },
     ],
   },
-  {
-    number: "04",
-    title: "Informationsdesign",
-    summary: "Ein interaktiver Feldführer über Zecken und den Schutz vor Zeckenstichen.",
-    proof: "Eigenprojekt · Illustration · Interaktionsdesign",
-    items: [
-      {
-        label: "Zeckenprävention",
-        preview: `${base}zecken/portfolio-preview.webp`,
-        meta: "Eine illustrierte Zecke begleitet den Weg von der Anatomie bis zum Impfcheck.",
-        href: `${base}zecken/`,
-        actions: [["Interaktive Website", `${base}zecken/`, false]],
-      },
-    ],
-  },
+
 ];
 
 const services = [
@@ -291,6 +294,7 @@ const brands = [
                         {"previewVideo" in item && item.previewVideo ? (
                           <video
                             data-focus-video={item.previewVideo}
+                            loop={"previewLoop" in item && item.previewLoop}
                             poster={item.preview}
                             muted
                             playsinline

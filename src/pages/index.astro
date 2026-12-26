@@ -6,6 +6,23 @@ const focusActionPriority = new Map([["Case", 0], ["Figma", 1], ["Prototype", 1]
 const focusSections = [
   {
     number: "01",
+    title: "Interaktive Prävention",
+    summary: "Ein interaktiver Feldführer über Zecken und den Schutz vor Zeckenstichen.",
+    proof: "Eigenprojekt · Illustration · Interaktionsdesign",
+    items: [
+      {
+        label: "Kleine Zecke. Große Fragen.",
+        preview: `${base}projects/zecken-preview/makro-full-walk.jpg`,
+        previewVideo: `${base}projects/zecken-preview/makro-full-walk.mp4`,
+        previewLoop: true,
+        meta: "Eine illustrierte Zecke begleitet den Weg von der Anatomie bis zum Impfcheck.",
+        href: `${base}zecken/`,
+        actions: [["Website", `${base}zecken/`, false], ["About", `${base}projects/zecken/`, false]],
+      },
+    ],
+  },
+  {
+    number: "02",
     title: "Healthcare website",
     summary: "Digitale Auftritte fuer Praxen und medizinische Angebote: ruhig, vertrauensbildend und klar strukturiert.",
     proof: "Information Architecture · UX Audit · UI System · Responsive Website",
@@ -66,7 +83,7 @@ const focusSections = [
     ],
   },
   {
-    number: "02",
+    number: "03",
     title: "Product design",
     summary: "Ein Produktcase fuer Website, App-Screens, Dashboard, mobile Experience und Design Kit.",
     proof: "Product Thinking · Dashboard UI · Mobile Flow · Design Kit",
@@ -103,23 +120,6 @@ const focusSections = [
           ["Case", `${base}projects/agama/`, false],
           ["Figma", "https://www.figma.com/design/Wem6QT9x5LNvJxQwuzmKx0/seafood?node-id=68-901&p=f", true],
         ],
-      },
-    ],
-  },
-  {
-    number: "03",
-    title: "Interaktive Prävention",
-    summary: "Ein interaktiver Feldführer über Zecken und den Schutz vor Zeckenstichen.",
-    proof: "Eigenprojekt · Illustration · Interaktionsdesign",
-    items: [
-      {
-        label: "Kleine Zecke. Große Fragen.",
-        preview: `${base}projects/zecken-preview/makro-full-walk.jpg`,
-        previewVideo: `${base}projects/zecken-preview/makro-full-walk.mp4`,
-        previewLoop: true,
-        meta: "Eine illustrierte Zecke begleitet den Weg von der Anatomie bis zum Impfcheck.",
-        href: `${base}zecken/`,
-        actions: [["Website", `${base}zecken/`, false], ["About", `${base}projects/zecken/`, false]],
       },
     ],
   },
@@ -265,7 +265,7 @@ const brands = [
         <header class="section-heading">
           <p class="section-index">01 / Selected work</p>
           <div>
-            <h2 id="work-title">Von der Zahnarztpraxis <br />bis zur Zecke.</h2>
+            <h2 id="work-title">Neugier wecken. <br />Orientierung geben.</h2>
             <p>
               Eine Praxiswebsite soll Vertrauen schaffen, ein digitales Produkt den Alltag erleichtern und eine Kampagne neugierig machen. Manchmal geht es auch darum, das Leben einer Zecke verständlich zu machen. Jede Aufgabe verdient ihre eigene visuelle Sprache.
             </p>

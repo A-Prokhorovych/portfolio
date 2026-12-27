@@ -1,5 +1,5 @@
 ---
-import PortfolioWordmark from "../../../components/PortfolioWordmark.astro";
+import CaseNavigation from "../../../components/CaseNavigation.astro";
 import MotionEnhance from "../../../components/MotionEnhance.astro";
 
 const base = import.meta.env.BASE_URL;
@@ -16,7 +16,7 @@ const facts = [
   ["Branche", "Kieferorthopädie / Gesundheitswesen"],
   ["Standort", "Neu-Ulm, Deutschland"],
   ["Jahr", "2025"],
-  ["Rolle", "UX-Konzeption, UI-Design, responsives Designsystem, Videomontage"],
+  ["Rolle", "Webdesigner bei Aksis Werbeagentur GmbH"],
   ["Technologien", "Figma · WordPress · Elementor"],
 ];
 
@@ -43,9 +43,9 @@ const pageSystem = [
 ];
 
 const screens = [
-  ["home-full.jpg", "Startseite", "Der erste Bildschirm zeigt, wofür die Praxis steht und wie Besucherinnen und Besucher zu den passenden Themen gelangen."],
-  ["about-full.jpg", "Praxis und Philosophie", "Die Seite stellt den Arzt, das Team und den Behandlungsansatz gemeinsam vor."],
-  ["digital-full.jpg", "Digitale Kieferorthopädie", "Die Seite stellt nicht nur Geräte vor, sondern erklärt, was die Technik für die Behandlung bedeutet."],
+  ["home-full.jpg", "Startseite", "Einstieg in die Praxiswebsite."],
+  ["about-full.jpg", "Praxis und Philosophie", "Arzt, Team und Behandlungsansatz."],
+  ["digital-full.jpg", "Digitale Kieferorthopädie", "Technik im Kontext der Behandlung."],
 ];
 
 const treatmentTopics = [
@@ -67,8 +67,8 @@ const jawModels = [
 ];
 
 const motionPages = [
-  ["Kinder & Jugendliche", "kinder-jugendliche-scroll.mp4", "Ein einladender Einstieg führt zu typischen Behandlungsfragen und weiter zur Beratung."],
-  ["Lückengebiss", "lueckengebiss-scroll.mp4", "Die Detailseite übernimmt den Seitenrhythmus und lässt genügend Raum für medizinische Informationen."],
+  ["Kinder & Jugendliche", "kinder-jugendliche-scroll.mp4", "Einstiegsseite mit Film und Themenübersicht."],
+  ["Lückengebiss", "lueckengebiss-scroll.mp4", "Detailseite zum Thema Lückengebiss."],
 ];
 ---
 
@@ -81,76 +81,74 @@ const motionPages = [
     <meta property="og:title" content="Dr. Eichenberg · Website-Relaunch | Andrii Prokhorovych" />
     <meta property="og:description" content="Eine klar strukturierte Praxiswebsite, die Kieferorthopädie verständlich macht." />
     <meta property="og:image" content={heroPosterUrl} />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&amp;family=Space+Grotesk:wght@400;600&amp;display=swap" />
     <title>Dr. Eichenberg · Website-Relaunch | Andrii Prokhorovych</title>
   </head>
   <body>
-    <header class="site-header">
-      <PortfolioWordmark class="brand" href={base} />
-      <a class="back-link" href={`${base}#projects`}><span aria-hidden="true">&larr;</span> Zum Portfolio</a>
-      <div class="header-actions">
-        <a class="button light small" href={figmaUrl} target="_blank" rel="noreferrer">Figma</a>
-        <a class="button dark small" href={siteUrl} target="_blank" rel="noreferrer">Praxiswebsite</a>
-      </div>
-    </header>
+    <CaseNavigation />
 
     <main>
       <aside class="case-sidebar">
         <div>
-          <p class="eyebrow">Fallstudie · Kieferorthopädie</p>
-          <p class="wordmark">EICHENBERG <span>Kieferorthopädie</span></p>
-          <h1>Website-Relaunch für Dr. Eichenberg</h1>
-          <p class="intro">Ein responsiver Relaunch, der Eltern, jungen Patientinnen und Patienten sowie Erwachsenen den Weg zu den passenden Informationen erleichtert.</p>
+          <a class="case-back" href={`${base}#work`}>← Zurück zu den Arbeiten</a>
+          <h2 class="sidebar-title">Dr. Eichenberg</h2>
+          <p class="sidebar-subtitle">Website-Redesign · Neu-Ulm</p>
         </div>
 
-        <dl>
-          {facts.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
-        </dl>
-
         <nav aria-label="Abschnitte der Fallstudie">
-          <a href="#overview">01 Überblick</a>
+          <a href="#start">Projektüberblick</a>
+          <a href="#overview">Überblick</a>
           <a href="#youth-film">Film für Jugendliche</a>
-          <a href="#challenge">02 Aufgabe</a>
-          <a href="#architecture">03 Seitenstruktur</a>
-          <a href="#system">04 Seitenmodule</a>
-          <a href="#desktop">05 Desktop</a>
-          <a href="#treatments">06 Behandlungsthemen</a>
-          <a href="#motion">07 Seitenrundgänge</a>
-          <a href="#mobile">08 Mobil</a>
-          <a href="#result">09 Ergebnis</a>
+          <a href="#challenge">Aufgabe</a>
+          <a href="#architecture">Seitenstruktur</a>
+          <a href="#system">Seitenmodule</a>
+          <a href="#desktop">Desktop</a>
+          <a href="#treatments">Behandlungsthemen</a>
+          <a href="#jaw">Kieferillustrationen</a>
+          <a href="#motion">Seitenrundgänge</a>
+          <a href="#mobile">Mobil</a>
+          <a href="#designsystem">Designsystem</a>
+          <a href="#result">Ergebnis</a>
         </nav>
       </aside>
 
       <article class="case-content">
+        <section class="case-introduction" id="start">
+          <a class="case-back mobile-back" href={`${base}#work`}>← Zurück zu den Arbeiten</a>
+          <h1>Dr. Eichenberg.<span>Website-Redesign.</span></h1>
+          <p class="case-intro-text">Redesign der Website einer kieferorthopädischen Praxis in Neu-Ulm.</p>
+          <dl class="case-facts">
+            {facts.map(([label, value]) => <div><dt>{label}</dt><dd>{value}{label === "Rolle" && <span class="role-detail">UX-Konzeption · UI-Design · responsives Designsystem · Videomontage</span>}</dd></div>)}
+          </dl>
+          <div class="case-intro-actions"><a class="button dark" href={siteUrl} target="_blank" rel="noreferrer">Website ansehen ↗</a><a class="button light" href={figmaUrl} target="_blank" rel="noreferrer">Figma ansehen ↗</a></div>
+        </section>
         <section id="overview" class="hero hero-polygons">
           <video class="hero-backdrop" data-hero-video data-src={heroVideoUrl} poster={heroPosterUrl} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
           <div class="hero-shade" aria-hidden="true"></div>
           <button class="hero-motion-toggle" type="button" data-hero-motion hidden>Hintergrundvideo abspielen</button>
           <div class="hero-copy">
-            <p class="eyebrow">Kieferorthopädie · Neu-Ulm · 2025</p>
+            <p class="eyebrow idea-label">Idee</p>
             <h2>Kieferorthopädie verständlich machen.</h2>
-            <p>Ich habe die gesamte Praxiswebsite neu gestaltet und strukturiert. Behandlungsinformationen, Einblicke in die Praxis und Wege zur Terminvereinbarung greifen jetzt ineinander.</p>
+            <p>Medizinische Fachinhalte sollen verständlich wirken, ohne an fachlicher Tiefe zu verlieren.</p>
             <div class="hero-links">
               <a class="button accent" href="#youth-film">Film ansehen</a>
-              <a class="text-link" href={figmaUrl} target="_blank" rel="noreferrer">Fallstudie in Figma ansehen <span aria-hidden="true">&nearr;</span></a>
             </div>
           </div>
         </section>
 
         <section class="quick-read">
-          <div><p class="eyebrow">Kurzüberblick</p><h2>Was sich geändert hat</h2></div>
+          <div><h2>Kurzüberblick</h2></div>
           <div class="quick-grid">
             <article><span>Problem</span><p>Unterschiedliche Zielgruppen fanden nicht auf Anhieb die passenden Fachinformationen.</p></article>
-            <article><span>Ansatz</span><p>Die Navigation orientiert sich an den Fragen der Besucher. Behandlungsseiten folgen einem gemeinsamen Aufbau.</p></article>
+            <article><span>Ansatz</span><p>Die Navigation orientiert sich an den Fragen der Besucher.</p></article>
             <article><span>System</span><p>Gemeinsame Inhaltsmodule bilden die Grundlage für Desktop und Mobilgeräte.</p></article>
-            <article><span>Ergebnis</span><p>Eine übersichtliche Praxiswebsite, die schnelle Orientierung und vertiefende Informationen bietet.</p></article>
+            <article><span>Ergebnis</span><p>Ein digitaler Auftritt mit direkten Wegen zu relevanten Behandlungen.</p></article>
           </div>
         </section>
 
         <section id="youth-film" class="youth-film section-dark" aria-labelledby="youth-film-title">
           <header class="section-heading compact">
-            <span class="section-number">FILM</span>
             <div>
-              <p class="eyebrow" lang="de">Kinder &amp; Jugendliche</p>
               <h2 id="youth-film-title">Ein Film für Jugendliche</h2>
               <p>Die Seite „Kinder &amp; Jugendliche“ spricht Jugendliche direkt an. Ein kurzer Film eröffnet die Seite. Danach stellt der Bereich „Zähne auf Abwegen“ sechs häufige Zahn- und Kieferfehlstellungen vor.</p>
             </div>
@@ -161,14 +159,13 @@ const motionPages = [
                 <source src={youthFilmUrl} type="video/mp4" />
                 <a href={youthFilmUrl}>Originalfilm ansehen</a>
               </video>
-              <figcaption>Vollständiger Film von der veröffentlichten Seite „Kinder &amp; Jugendliche“ (20 Sekunden, mit Ton).</figcaption>
             </figure>
             <div class="youth-film-credit">
               <h3>Mein Beitrag</h3>
               <p>Ich habe passende Stockclips auf Envato Elements recherchiert, ausgewählt und zu einem Film montiert. Den Schnitt und die leichte Farbkorrektur habe ich selbst übernommen. Die Texte entstanden gemeinsam mit meinem Vorgesetzten.</p>
+              <p class="film-tools"><strong>Werkzeuge &amp; Material</strong><br/>Adobe After Effects · Adobe Premiere Pro · Envato Elements</p>
               <div class="youth-film-links">
                 <a class="button accent" href={youthUrl} target="_blank" rel="noreferrer">Seite für Kinder und Jugendliche öffnen</a>
-                <a class="text-link" href={youthFilmUrl} target="_blank" rel="noreferrer">Originalvideo öffnen <span aria-hidden="true">&nearr;</span></a>
               </div>
             </div>
           </div>
@@ -176,8 +173,7 @@ const motionPages = [
 
         <section id="challenge" class="challenge section-pale">
           <header class="section-heading">
-            <span class="section-number">02</span>
-            <div><p class="eyebrow">Aufgabe und Rahmenbedingungen</p><h2>Eine Praxis, viele Zielgruppen und Behandlungsfragen.</h2><p>Die Website sollte fachlich glaubwürdig wirken und dennoch zugänglich bleiben. Die Anforderungen der Umsetzung in WordPress flossen von Anfang an ins Design ein.</p></div>
+            <div><h2>Eine Praxis, viele Zielgruppen und Behandlungsfragen.</h2><p>Vier Rahmenbedingungen bestimmten die Gestaltung.</p></div>
           </header>
           <div class="constraint-grid">
             {constraints.map(([title, text], index) => <article><span>{String(index + 1).padStart(2, "0")}</span><h3>{title}</h3><p>{text}</p></article>)}
@@ -186,8 +182,7 @@ const motionPages = [
 
         <section id="architecture" class="architecture section-light">
           <header class="section-heading">
-            <span class="section-number">03</span>
-            <div><p class="eyebrow">Informationsarchitektur</p><h2>Die Navigation folgt den Fragen der Patienten.</h2><p>Die Hauptnavigation führt zu den wichtigsten Einstiegen. Vertiefende Fachseiten stehen eine Ebene darunter bereit, damit die erste Orientierung übersichtlich bleibt.</p></div>
+            <div><h2>Die Navigation folgt den Fragen der Patienten.</h2><p>Die Hauptnavigation bündelt vier Bereiche; die Behandlungsdetails liegen eine Ebene darunter.</p></div>
           </header>
           <div class="site-map">
             {architecture.map(([title, items], index) => (
@@ -201,8 +196,7 @@ const motionPages = [
 
         <section id="system" class="page-system section-dark">
           <header class="section-heading">
-            <span class="section-number">04</span>
-            <div><p class="eyebrow">Wiederverwendbare Seitenmodule</p><h2>Ein gemeinsamer Aufbau für die ganze Website.</h2><p>Behandlungsseiten folgen einem vertrauten Aufbau: vom Einstieg über die Erklärung bis zur Beratung.</p></div>
+            <div><h2>Ein gemeinsamer Aufbau für die ganze Website.</h2></div>
           </header>
           <div class="system-list">
             {pageSystem.map(([number, title, text]) => <article><span>{number}</span><h3>{title}</h3><p>{text}</p></article>)}
@@ -211,8 +205,7 @@ const motionPages = [
 
         <section id="desktop" class="desktop section-pale">
           <header class="section-heading">
-            <span class="section-number">05</span>
-            <div><p class="eyebrow">Desktop-Layouts</p><h2>Auch lange Seiten bleiben übersichtlich.</h2><p>Dieselbe visuelle Hierarchie trägt die Vorstellung der Praxis ebenso wie technische Behandlungsinformationen. Trotzdem behält jede Seite ihren eigenen Charakter.</p></div>
+            <div><h2>Auch lange Seiten bleiben übersichtlich.</h2><p>Drei Seiten im direkten Vergleich: Praxis, Philosophie und digitale Kieferorthopädie.</p></div>
           </header>
           <div class="screen-grid">
             {screens.map(([image, title, text]) => (
@@ -223,7 +216,7 @@ const motionPages = [
             ))}
           </div>
           <div class="treatment-strip">
-            <div><p class="eyebrow">Behandlungsbereiche</p><h3>Eine Bildsprache für unterschiedliche Zielgruppen.</h3></div>
+            <div><h3>Zwei Behandlungsbereiche im Vergleich.</h3></div>
             <figure><img src={`${media}/children-full.jpg`} alt="Behandlungsseite für Kinder und Jugendliche" loading="lazy" /><figcaption>Kinder und Jugendliche</figcaption></figure>
             <figure><img src={`${media}/adults-full.jpg`} alt="Seite zur Kieferorthopädie für Erwachsene" loading="lazy" /><figcaption>Erwachsene</figcaption></figure>
           </div>
@@ -231,30 +224,30 @@ const motionPages = [
 
         <section id="treatments" class="treatment-topics">
           <header class="section-heading">
-            <span class="section-number">06</span>
             <div>
-              <p class="eyebrow" lang="de">Zähne auf Abwegen</p>
-              <h2>Sechs Behandlungsfragen als visuelle Navigation.</h2>
-              <p>Farben, Porträts und verständliche Begriffe helfen jungen Patientinnen und Patienten und ihren Eltern, ein Thema wiederzuerkennen. Die Karten wechseln automatisch oder lassen sich per Maus, Tastatur und Antippen auswählen.</p>
+              <h2>Zähne auf Abwegen.</h2>
+              <p>Sechs Behandlungsfragen als visuelle Navigation. Ein Thema auswählen, um seine Beschreibung zu lesen.</p>
             </div>
           </header>
           <div class="topic-track" data-topic-track>
             {treatmentTopics.map(([title, image, text], index) => (
-              <button class:list={["topic-card", { "is-active": index === 0 }]} type="button" aria-pressed={index === 0 ? "true" : "false"}>
+              <button class:list={["topic-card", { "is-active": index === 0 }]} type="button" data-title={title} data-description={text} aria-controls="topic-description" aria-pressed={index === 0 ? "true" : "false"}>
                 <img src={`${media}/${image}`} alt={`Behandlungsthema: ${title}`} loading="lazy" />
-                <span class="topic-copy"><small>{text}</small></span>
+                
               </button>
             ))}
           </div>
+          <div class="topic-description" id="topic-description" aria-live="polite">
+            <h3 data-topic-title>{treatmentTopics[0][0]}</h3>
+            <p data-topic-description>{treatmentTopics[0][2]}</p>
+          </div>
         </section>
 
-        <section class="jaw-system section-pale">
+        <section id="jaw" class="jaw-system section-pale">
           <header class="section-heading">
-            <span class="section-number">3D</span>
             <div>
-              <p class="eyebrow">KI-gestützte medizinische Illustrationen</p>
-              <h2>Den Biss sehen, bevor man darüber liest.</h2>
-              <p>Jedes Thema erhält eine eigene Kieferillustration im selben Stil. Die Modelle ergänzen den Text und machen die Unterschiede zwischen den Bisslagen sichtbar. Sie dienen der Veranschaulichung, nicht der Diagnose.</p>
+              <h2>KI-gestützte Kieferillustrationen.</h2>
+              <p>Sechs Kiefermodelle im gleichen Stil zeigen Unterschiede der Bisslagen. Sie dienen der Veranschaulichung, nicht der Diagnose.</p>
             </div>
           </header>
           <div class="jaw-grid">
@@ -269,11 +262,9 @@ const motionPages = [
 
         <section id="motion" class="motion-pages section-light">
           <header class="section-heading">
-            <span class="section-number">07</span>
             <div>
-              <p class="eyebrow">Rundgänge durch die Website</p>
               <h2>Zwei Seiten im direkten Rundgang.</h2>
-              <p>Die Einstiegsseite für Jugendliche und eine Behandlungsseite nutzen dieselbe Struktur, ohne gleich auszusehen. Beide Aufnahmen zeigen die Seiten im Desktop-Format.</p>
+              <p></p>
             </div>
           </header>
           <div class="motion-grid">
@@ -290,27 +281,21 @@ const motionPages = [
 
         <section id="mobile" class="mobile section-light">
           <header class="section-heading">
-            <span class="section-number">08</span>
-            <div><p class="eyebrow">Ansicht auf Mobilgeräten</p><h2>Auch mobil bleibt der nächste Schritt sichtbar.</h2><p>Typografie, Navigation und Behandlungsinhalte passen sich dem schmalen Bildschirm an. Terminoptionen bleiben gut erreichbar.</p></div>
+            <div><h2>Mobile Ansichten.</h2></div>
           </header>
           <div class="mobile-stage">
             <div class="phone main-phone"><img src={`${media}/mobile-hero.png`} alt="Mobile Startseite von Dr. Eichenberg" loading="lazy" /></div>
             <div class="phone side-phone"><img src={`${media}/mobile-treatment.png`} alt="Mobile Behandlungsseite von Dr. Eichenberg" loading="lazy" /></div>
-            <div class="mobile-notes">
-              <article><span>01</span><h3>Inhalte zuerst</h3><p>Große Überschriften bleiben lesbar, die Abschnitte klar voneinander getrennt.</p></article>
-              <article><span>02</span><h3>Einheitlicher nächster Schritt</h3><p>Die Beratung bleibt in allen Behandlungsbereichen der wichtigste nächste Schritt.</p></article>
-              <article><span>03</span><h3>Gemeinsames Designsystem</h3><p>Die mobile Ansicht nutzt dieselben Module und dieselbe Gestaltung wie die Desktop-Version.</p></article>
-            </div>
+            <div class="mobile-notes"><h3>Startseite und Behandlung</h3><p>Auf kleineren Screens bleiben Überschriften und der Weg zur Terminvereinbarung sichtbar.</p></div>
           </div>
         </section>
 
-        <section class="ui-kit section-pale">
+        <section id="designsystem" class="ui-kit section-pale">
           <header class="section-heading compact">
-            <span class="section-number">UI</span>
-            <div><p class="eyebrow">Visuelles Designsystem</p><h2>Ein zurückhaltendes Design auf Basis der bestehenden Marke.</h2></div>
+            <div><h2>Visuelles Designsystem.</h2></div>
           </header>
           <div class="kit-grid">
-            <div class="type-sample"><span>Poppins</span><strong>Aa</strong><p>Die geometrische Schrift funktioniert sowohl in großen Überschriften als auch in ausführlichen Erklärungen.</p></div>
+            <div class="type-sample"><span>Poppins</span><strong>Aa</strong><p>Geometrische Schrift für Überschriften und Fließtext.</p></div>
             <div class="tokens">
               <div style="--token:#2A3637"><span>#2A3637</span></div>
               <div style="--token:#8CC9DF"><span>#8CC9DF</span></div>
@@ -322,54 +307,45 @@ const motionPages = [
         </section>
 
         <section id="result" class="result section-dark">
-          <p class="eyebrow">Ergebnis</p>
-          <h2>Eine Praxiswebsite, die auch mit neuen Inhalten übersichtlich bleibt.</h2>
-          <p>Informationsarchitektur, responsives Design, Praxisfotografie und wiederverwendbare Inhaltsmodule bilden ein System. Besucher finden schnell den passenden Einstieg und können sich bei Bedarf tiefer einlesen.</p>
-          <ul>
-            <li>Informationsarchitektur</li><li>UX-Strategie</li><li>Responsives Design</li>
-            <li>UI-System</li><li>Übergabe an die Entwicklung</li><li>Umsetzung in WordPress</li>
-          </ul>
-          <div class="result-actions">
-            <a class="button accent" href={siteUrl} target="_blank" rel="noreferrer">Praxiswebsite öffnen</a>
-            <a class="button outline" href={figmaUrl} target="_blank" rel="noreferrer">Figma öffnen</a>
-          </div>
+          <h2>Ergebnis.</h2>
+          <p>Das Redesign wurde in WordPress umgesetzt. Die wiederverwendbaren Inhaltsmodule ermöglichen es, weitere Behandlungsseiten anzulegen.</p>
         </section>
       </article>
     </main>
+    <section class="case-contact" id="contact" aria-labelledby="case-contact-title">
+      <h2 id="case-contact-title">Lassen Sie uns über Ihr nächstes digitales Projekt sprechen.</h2>
+      <a href="mailto:prohorovichandrey@gmail.com">prohorovichandrey@gmail.com <span aria-hidden="true">↗</span></a>
+    </section>
+    <footer class="case-footer"><a href={`${base}#work`}>← Zurück zu den Arbeiten</a><a href={`${base}archive/`}>Alle Projekte im Archiv ↗</a><button type="button" class="case-theme-toggle" aria-label="Dunkles Farbschema" aria-pressed="false">☾</button></footer>
     <script is:inline>
       (() => {
         const track = document.querySelector("[data-topic-track]");
         if (!track) return;
         const cards = Array.from(track.querySelectorAll(".topic-card"));
-        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        let current = 0;
-        let timer;
-
+        const title = document.querySelector("[data-topic-title]");
+        const desc = document.querySelector("[data-topic-description]");
+        if (!title || !desc) return;
         const activate = (index) => {
-          current = index;
           cards.forEach((card, cardIndex) => {
             const active = cardIndex === index;
             card.classList.toggle("is-active", active);
             card.setAttribute("aria-pressed", String(active));
           });
+          title.textContent = cards[index].dataset.title || "";
+          desc.textContent = cards[index].dataset.description || "";
         };
-
-        const stop = () => window.clearInterval(timer);
-        const start = () => {
-          stop();
-          if (!reducedMotion) timer = window.setInterval(() => activate((current + 1) % cards.length), 2600);
-        };
-
         cards.forEach((card, index) => {
-          card.addEventListener("pointerenter", () => { stop(); activate(index); });
-          card.addEventListener("focus", () => { stop(); activate(index); });
+          card.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") activate(index); });
+          card.addEventListener("focus", () => activate(index));
           card.addEventListener("click", () => activate(index));
+          card.addEventListener("keydown", e => {
+            if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+            e.preventDefault();
+            const next=(index+(e.key==="ArrowRight"?1:-1)+cards.length)%cards.length;
+            cards[next].focus();
+          });
         });
-        track.addEventListener("pointerleave", start);
-        track.addEventListener("focusout", (event) => {
-          if (!track.contains(event.relatedTarget)) start();
-        });
-        start();
+        activate(0);
       })();
     </script>
     <script is:inline>
@@ -405,6 +381,9 @@ const motionPages = [
         if (!preference.matches) play();
       })();
     </script>
+    <script is:inline>
+      (()=>{const root=document.documentElement,media=matchMedia("(prefers-color-scheme: dark)"),toggle=document.querySelector(".case-theme-toggle");let manual=null;function apply(){const t=manual||(media.matches?"dark":"light");root.dataset.theme=t;toggle.textContent=t==="dark"?"☀":"☾";toggle.setAttribute("aria-label",t==="dark"?"Helles Farbschema":"Dunkles Farbschema");toggle.setAttribute("aria-pressed",String(t==="dark"));}toggle.addEventListener("click",()=>{manual=root.dataset.theme==="dark"?"light":"dark";apply()});media.addEventListener("change",()=>{manual=null;apply()});apply();const links=[...document.querySelectorAll(".case-sidebar nav a")],sections=links.map(a=>document.querySelector(a.getAttribute("href")));let raf=0;function sync(){raf=0;let active=0;sections.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<=120)active=i});links.forEach((a,i)=>i===active?a.setAttribute("aria-current","location"):a.removeAttribute("aria-current"));}addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(sync)},{passive:true});sync();})();
+    </script>
     <MotionEnhance />
   </body>
 </html>
@@ -427,7 +406,7 @@ const motionPages = [
   .button.accent { background:var(--blue); border-color:var(--blue); }
   .button.outline { color:#fff; border-color:rgba(255,255,255,.4); }
   main { display:grid; grid-template-columns:360px minmax(0,1fr); }
-  .case-sidebar { position:sticky; top:88px; height:calc(100vh - 88px); padding:54px 38px; display:flex; flex-direction:column; gap:32px; overflow:auto; border-right:1px solid var(--line); }
+  .case-sidebar { position:sticky; top:73px; height:calc(100vh - 73px); padding:54px 38px; display:flex; flex-direction:column; gap:32px; overflow:auto; border-right:1px solid var(--line); }
   .eyebrow { margin:0 0 16px; color:#657477; font-size:13px; font-weight:900; letter-spacing:.08em; text-transform:uppercase; }
   .wordmark { margin:0 0 32px; font-size:28px; font-weight:900; line-height:1; }
   .wordmark span { display:block; margin-top:5px; font-size:13px; font-style:italic; font-weight:500; }
@@ -444,7 +423,7 @@ const motionPages = [
   .section-light { background:#fff; }
   .section-pale { background:var(--pale); }
   .section-dark { background:var(--ink); color:#fff; }
-  .hero { min-height:calc(100vh - 88px); }
+  .hero { min-height:calc(100vh - 73px); }
   .hero-polygons { position:relative; isolation:isolate; display:flex; align-items:flex-end; overflow:hidden; padding:clamp(72px,8vw,130px) clamp(36px,7vw,120px); background:#edf2f2; color:var(--ink); }
   .hero-backdrop,.hero-shade { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
   .hero-backdrop { z-index:-2; object-fit:cover; object-position:center; }
@@ -635,4 +614,105 @@ const motionPages = [
     .type-sample strong { font-size:clamp(94px,30vw,150px); }
     .tokens span { left:50%; transform:translateX(-50%); padding:3px 4px; font-size:clamp(8px,2.4vw,11px); }
   }
+
+  .case-back{display:inline-block;margin-bottom:24px;font:600 15px/1.35 "Space Grotesk",Arial,sans-serif;text-decoration:none;color:#09090b}
+  .case-back:hover,.case-footer a:hover{color:#2457f5;text-decoration:underline}
+  .case-content section[id],#contact{scroll-margin-top:73px}
+  .case-contact{padding:clamp(72px,10vw,150px) clamp(20px,4vw,64px);background:#2457f5;color:#fff;display:grid;grid-template-columns:minmax(0,1.36fr) minmax(0,.64fr);align-items:center;gap:clamp(24px,4vw,60px);min-height:400px}
+  .case-contact h2{margin:0;font:600 clamp(42px,5.8vw,90px)/.98 Archivo,Arial,sans-serif;letter-spacing:-.05em}
+  .case-contact a{justify-self:end;font:600 clamp(16px,1.65vw,26px)/1.35 "Space Grotesk",Arial,sans-serif;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+  .case-footer{background:#2457f5;color:white;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:24px clamp(20px,4vw,64px);border-top:1px solid rgba(255,255,255,.4);font:600 15px/1.4 "Space Grotesk",Arial,sans-serif}
+  .case-footer a:hover{color:white}
+  @media(max-width:760px){.case-back{margin-bottom:20px}.case-content section[id],#contact{scroll-margin-top:64px}.case-contact{grid-template-columns:1fr;min-height:360px}.case-contact h2{font-size:clamp(38px,9vw,66px)}.case-contact a{font-size:clamp(15px,4.6vw,22px)}}
+
+  /* PROKHA editorial shell, original Eichenberg visuals stay unchanged. */
+  :root{--portfolio-bg:#fafafa;--surface:#fff;--ink:#09090b;--muted:#5b5b63;--line:#d9d9df;--pale:#f1f1f3;--accent:#2457f5;--display:Archivo,Arial,sans-serif;--body:"Space Grotesk",Arial,sans-serif;font-family:var(--body)}
+  :root[data-theme="dark"]{color-scheme:dark;--portfolio-bg:#18191c;--surface:#202125;--ink:#f4f3f0;--muted:#bcbec6;--line:#45464c;--pale:#202125}
+  body{background:var(--portfolio-bg);color:var(--ink)}
+  h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.05em}
+  main{max-width:1800px;margin:auto;grid-template-columns:clamp(210px,19.5vw,280px) minmax(0,1fr)}
+  .case-sidebar{padding:40px 24px;gap:28px;background:var(--portfolio-bg);max-height:calc(100vh - 73px);height:auto;min-height:calc(100vh - 73px)}
+  .case-sidebar nav{gap:14px;margin-top:0}
+  .case-sidebar nav a{font:400 14px/1.35 var(--body);text-transform:none;letter-spacing:0}
+  .case-sidebar nav a[aria-current],.case-sidebar nav a:hover{color:var(--accent);font-weight:600}
+  .sidebar-title{font-size:28px;line-height:1.04;margin:0}
+  .sidebar-subtitle{color:var(--muted);font-size:14px;line-height:1.45}
+  .case-back{color:var(--ink)}
+  .case-content>section{padding:clamp(48px,6vw,96px) clamp(24px,4vw,70px)}
+  .eyebrow,.section-number,.quick-grid span,.constraint-grid span,.site-map article>span,.mobile-notes span{font:600 14px/1.35 var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
+  .case-introduction{background:var(--portfolio-bg);border-bottom:1px solid var(--line)}
+  .case-introduction h1{font-size:clamp(48px,7vw,100px);line-height:.96;letter-spacing:-.055em;margin:28px 0}
+  .case-introduction h1 span{display:block;color:var(--accent);font-weight:500;overflow-wrap:anywhere}
+  .case-intro-text{font-size:clamp(18px,1.55vw,22px);line-height:1.55;color:var(--muted);max-width:760px;margin:0 0 36px}
+  .case-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+  .case-facts div{display:block;border-top:0;border-bottom:1px solid var(--line);padding:16px 16px 16px 0}
+  .case-facts dt{font:600 14px/1.35 var(--body);letter-spacing:.05em}.case-facts dd{font:400 16px/1.55 var(--body);text-align:left;margin-top:6px;overflow-wrap:anywhere}
+  .case-intro-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+  .button{border-radius:0;font:600 15px/1.35 var(--body);min-height:48px;padding-inline:18px}
+  .button:hover{background:var(--accent);border-color:var(--accent);color:white;transform:none}
+  .button.dark{background:var(--ink);color:var(--portfolio-bg)}
+  .button.light{background:transparent}
+  .text-link{font:600 15px/1.4 var(--body);text-decoration:underline;text-underline-offset:4px}
+  .text-link:hover{color:var(--accent)}
+  .section-light,.quick-read{background:var(--portfolio-bg)}
+  .section-pale{background:var(--pale)}
+  .section-dark{background:#09090b;color:white}
+  .section-dark .section-heading>div>p:last-child,.section-dark .eyebrow,.section-dark .section-number{color:#bcbec6}
+  .section-heading{grid-template-columns:48px minmax(0,1fr);gap:20px;margin-bottom:42px}
+  .section-heading h2,.quick-read h2,.result h2{font-size:clamp(34px,4vw,56px);line-height:1.04}
+  .section-heading>div>p:last-child,.result>p:not(.eyebrow){font-size:18px;line-height:1.55}
+  .constraint-grid article,.quick-grid article,.screen-grid article,.type-sample{background:var(--surface)}
+  .constraint-grid,.site-map{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .constraint-grid article,.site-map article{min-height:220px;padding:24px}
+  .constraint-grid h3{margin:28px 0 12px}
+  .site-map article.active{border:1px solid var(--accent)}
+  .browser-window,.phone{box-shadow:none}
+  .hero-polygons{color:#09090b;min-height:clamp(520px,76vh,760px)}
+  .hero-polygons .text-link,.hero-polygons .hero-motion-toggle{color:#09090b}
+  .hero-copy>p:not(.eyebrow){color:#293739}
+  .hero h2{font-size:clamp(40px,5vw,70px)}
+  .hero-polygons .button.accent,.result .button.accent,.youth-film-links .button.accent{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .system-list article,.result li{background:#202125}
+  .system-list article:first-child{background:var(--accent);color:white}
+  .system-list article:first-child span,.system-list article:first-child p{color:white}
+  .tokens span{color:#09090b}
+  .jaw-grid figcaption,.treatment-strip figcaption{color:#09090b}
+  .type-sample strong{font-family:Poppins,var(--display)}
+  .phone{border-color:#09090b}
+  .case-theme-toggle{margin-left:auto;background:none;border:0;color:white;font:600 23px/1 var(--body);padding:4px 8px;cursor:pointer}
+  .mobile-back{display:none}
+  @media(max-width:1180px){main{grid-template-columns:1fr}.case-sidebar{display:none}.mobile-back{display:inline-block}}
+  @media(max-width:760px){.case-content>section{padding:48px 20px}.case-introduction h1{font-size:clamp(42px,10.5vw,66px)}.case-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.case-facts div{padding:12px 10px 12px 0}.section-heading{grid-template-columns:1fr;gap:8px}.quick-read h2,.section-heading h2,.result h2{font-size:clamp(30px,8vw,42px)}.hero h2{font-size:clamp(38px,9vw,54px)}.button{min-height:50px}.constraint-grid,.site-map{grid-template-columns:1fr}.case-facts{display:grid}.case-intro-actions .button{flex:1}.case-footer{align-items:center}}
+
+  .section-heading,.section-heading.compact{display:block;max-width:950px;margin-bottom:32px}
+  .section-heading>div>p:last-child{margin:18px 0 0}
+  .case-introduction h1{margin-top:0}
+  .idea-label{color:#2457f5!important}
+  .role-detail{display:block;margin-top:8px;color:var(--muted);font-size:14px;line-height:1.55}
+  .film-tools{font-size:14px;line-height:1.55;color:#bcbec6!important;margin-top:20px}
+  .film-tools strong{color:white;font-weight:600}
+  .youth-film-links .button{white-space:normal;text-align:center}
+  .topic-track{height:clamp(250px,28vw,360px);gap:6px;overflow:hidden}
+  .topic-card{min-width:0;flex:1 1 0;background:#151717}
+  .topic-card.is-active,.topic-card:hover,.topic-card:focus-visible{flex-grow:2.5}
+  .topic-card img{height:100%;width:100%;object-fit:cover;object-position:center}
+  .topic-card:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+  .topic-description{display:grid;grid-template-columns:minmax(160px,.4fr) minmax(0,1fr);align-items:baseline;gap:24px;padding-top:24px;margin-top:6px;border-top:1px solid #45464c;min-height:110px}
+  .topic-description h3{margin:0;color:white;font-size:clamp(24px,3vw,34px);line-height:1.1}
+  .topic-description p{margin:0;color:#d5d5da;font-size:16px;line-height:1.55;max-width:650px}
+  .result{min-height:0}
+  @media(max-width:1180px){.topic-track{height:300px;overflow-x:auto;scroll-snap-type:x proximity}.topic-card{min-width:100px;flex:1 0 100px}.topic-card.is-active,.topic-card:hover,.topic-card:focus-visible{flex:2 0 186px}}
+  @media(max-width:760px){.topic-track{height:220px;gap:5px}.topic-card{min-width:68px;flex:1 0 68px}.topic-card.is-active,.topic-card:hover,.topic-card:focus-visible{flex:2 0 150px}.topic-description{grid-template-columns:1fr;gap:8px;min-height:140px;padding-top:16px}.section-heading,.section-heading.compact{margin-bottom:26px}}
+  @media(prefers-reduced-motion:reduce){.topic-card,.topic-card img{transition:none!important}}
+
+  /* Keep the complete original portrait cards, including their lettering.
+     The active card expands without cropping the original artwork. */
+  .topic-track{align-items:end;gap:8px;background:transparent}
+  .topic-card{height:100%;background:transparent;display:flex;align-items:flex-end;justify-content:center}
+  .topic-card.is-active,.topic-card:hover,.topic-card:focus-visible{flex-grow:1.55}
+  .topic-card img{height:100%;width:100%;object-fit:contain;object-position:center bottom}
+  .topic-card.is-active img,.topic-card:hover img,.topic-card:focus-visible img{transform:none}
+  .topic-card:not(.is-active) img{filter:saturate(.75) brightness(.77)}
+  @media(max-width:1180px){.topic-card{flex:1 0 100px}.topic-card.is-active,.topic-card:hover,.topic-card:focus-visible{flex:1.55 0 186px}}
+  @media(max-width:760px){.topic-card{flex:1 0 70px}.topic-card.is-active,.topic-card:hover,.topic-card:focus-visible{flex:1.55 0 130px}}
 </style>

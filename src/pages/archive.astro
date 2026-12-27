@@ -4,6 +4,7 @@ import MotionEnhance from "../components/MotionEnhance.astro";
 
 const base = import.meta.env.BASE_URL;
 const campaignCover = (url) => {
+  if (url === `${base}projects/green-ray/`) return `${base}projects/green-ray/portfolio-preview.jpg`;
   if (url === `${base}projects/biotta/`) return `${base}projects/biotta/portfolio-preview.webp`;
 
   if (url === `${base}projects/maguro-2018/`) {
@@ -134,11 +135,13 @@ const featuredProjects = [
     internal: true,
   },
   {
-    title: "Schatzkiste",
+    title: "Ulmer Schatzkiste",
     year: "2025",
     category: "Local Business",
     image: `${base}projects/schatzkiste/hero.jpg`,
     url: `${base}projects/schatzkiste/`,
+    figmaUrl: "https://www.figma.com/design/v2vHHnomaIUTED1ZQlgZtT/Schatzekiste.view?node-id=100-4296&t=zwcUwSQkRxmgVrbJ-1",
+    actionLabel: "Figma ansehen",
     description:
       "Webdesign fuer ein lokales Projekt mit warmer Bildsprache, klarer Angebotsstruktur und freundlicher Nutzeransprache.",
     internal: true,
@@ -428,8 +431,19 @@ const campaignArchive = [
     "Kommerzielle Kampagnenseite fuer eine Marke auf einer grossen Food- und Lifestyle-Plattform.",
 }));
 
-const projects = [...featuredProjects, ...campaignArchive];
+const finalYear = (year) => Math.max(0, ...(String(year).match(/20\d{2}/g) ?? []).map(Number));
+const projects = [...featuredProjects, ...campaignArchive]
+  .filter(project => project.title !== "Edim Doma: Kampagnenserie")
+  .map((project,index)=>({project,index}))
+  .sort((a,b)=>finalYear(b.project.year)-finalYear(a.project.year)||a.index-b.index)
+  .map(entry=>entry.project);
 const visibleProjectCount = 12;
+const archiveYears = [...new Set(projects.flatMap(project => {
+  const values = String(project.year).match(/20\d{2}/g)?.map(Number) ?? [];
+  if (!values.length) return [];
+  const min = Math.min(...values), max = Math.max(...values);
+  return Array.from({length: max-min+1}, (_,i)=>min+i);
+}))].sort((a,b)=>b-a);
 
 const brandLogos = [
   ["ugleche pole.svg", "Ugleche Pole", "https://www.edimdoma.ru/agrivolga"],
@@ -612,6 +626,7 @@ const process = [
           <button class="filter-button" type="button" data-category-filter="lifestyle">Lifestyle</button>
           <button class="filter-button" type="button" data-category-filter="kuechengeraete">Kuechengeraete</button>
           <button class="filter-button" type="button" data-category-filter="saisonale-kampagne">Saisonale Kampagnen</button>
+          <label class="year-filter" for="archive-year"><span>Jahr</span><select id="archive-year" data-year-filter><option value="all">Alle Jahre</option>{archiveYears.map(year => <option value={String(year)}>{year}</option>)}</select></label>
         </div>
 
         <div class="active-brand-filter" data-active-brand hidden>
@@ -621,10 +636,12 @@ const process = [
           <button type="button" data-clear-brand-filter aria-label="Markenfilter entfernen">×</button>
         </div>
 
+        <p class="filter-status" data-filter-status aria-live="polite"></p>
+        <p class="filter-empty" data-filter-empty hidden>Keine Projekte für diese Auswahl. Wähle eine andere Kategorie oder ein anderes Jahr.</p>
         <div class="project-grid">
           {projects.map((project, index) => (
             <article class={`project-card ${index >= visibleProjectCount ? "is-hidden" : ""}`} data-project-card data-project-year={project.year} data-project-category={slugify(project.category)} data-project-search={slugify(`${project.title} ${project.category} ${project.url}`)} data-project-compact={compactSlug(`${project.title} ${project.category} ${project.url}`)}>
-              <a href={project.url} target={project.internal ? undefined : "_blank"} rel={project.internal ? undefined : "noreferrer"}>
+              <a href={project.figmaUrl ?? project.url} target={project.figmaUrl || !project.internal ? "_blank" : undefined} rel={project.figmaUrl || !project.internal ? "noreferrer" : undefined}>
                 {project.video ? (
                   <video
                     class="project-video"
@@ -647,6 +664,7 @@ const process = [
                   <span>{project.actionLabel ?? (project.internal ? "Case Study ansehen" : "Live ansehen")}</span>
                 </div>
               </a>
+              {project.figmaUrl && <a class="archive-case-link" href={project.url}>Case Study ansehen ↗</a>}
             </article>
           ))}
         </div>
@@ -761,6 +779,14 @@ const process = [
       const showProjectsButton = document.querySelector("[data-show-projects]");
       const projectCards = Array.from(document.querySelectorAll("[data-project-card]"));
       const categoryButtons = Array.from(document.querySelectorAll("[data-category-filter]"));
+      const yearFilter = document.querySelector<HTMLSelectElement>("[data-year-filter]");
+      const filterStatus = document.querySelector("[data-filter-status]");
+      const filterEmpty = document.querySelector<HTMLElement>("[data-filter-empty]");
+      let currentYear = "all";
+      function yearsOf(card: Element) {
+        const values = (card.getAttribute("data-project-year") || "").match(/20\d{2}/g)?.map(Number) ?? [];
+        return values.length ? [Math.min(...values), Math.max(...values)] : [0,0];
+      }
       const brandToggle = document.querySelector("[data-toggle-brands]");
       const brandPanel = document.querySelector("[data-brand-panel]");
       const brandStrip = document.querySelector("[data-brand-strip]");
@@ -774,7 +800,7 @@ const process = [
       let currentBrand = null;
       let currentCategory = "all";
       const projectGrid = document.querySelector(".project-grid");
-      const randomProjectOrder = [...projectCards];
+      const newestProjectOrder = [...projectCards];
 
       function animateCounter(counter) {
         const target = Number(counter.getAttribute("data-count-target") || 0);
@@ -815,11 +841,6 @@ const process = [
         counters.forEach((counter) => counterObserver.observe(counter));
       }
 
-      for (let index = randomProjectOrder.length - 1; index > 0; index -= 1) {
-        const randomIndex = Math.floor(Math.random() * (index + 1));
-        [randomProjectOrder[index], randomProjectOrder[randomIndex]] = [randomProjectOrder[randomIndex], randomProjectOrder[index]];
-      }
-
       function orderProjectCards(cards) {
         cards.forEach((card) => projectGrid?.append(card));
       }
@@ -854,11 +875,11 @@ const process = [
       }
 
       function updateProjects() {
-        const hasActiveFilter = Boolean(currentBrand) || currentCategory !== "all";
+        const hasActiveFilter = Boolean(currentBrand) || currentCategory !== "all" || currentYear !== "all";
 
         if (hasActiveFilter) {
           const sortedProjects = [...projectCards].sort((a, b) =>
-            Number(b.getAttribute("data-project-year") || 0) - Number(a.getAttribute("data-project-year") || 0)
+            yearsOf(b)[1] - yearsOf(a)[1]
           );
           orderProjectCards(sortedProjects);
 
@@ -872,7 +893,9 @@ const process = [
                   currentBrand.projectCompacts.some((projectCompact) => compact.includes(projectCompact))
                 : search.includes(currentBrand.slug) || compact.includes(currentBrand.compact));
             const matchesCategory = currentCategory === "all" || category === currentCategory;
-            return matchesBrand && matchesCategory;
+            const [from,to] = yearsOf(card);
+            const matchesYear = currentYear === "all" || (Number(currentYear) >= from && Number(currentYear) <= to);
+            return matchesBrand && matchesCategory && matchesYear;
           });
 
           sortedProjects.forEach((card) => {
@@ -880,19 +903,21 @@ const process = [
             card.classList.toggle("is-hidden", matchingIndex < 0 || matchingIndex >= visibleFilteredProjects);
           });
 
+          if (filterStatus) filterStatus.textContent = `${matchingProjects.length} Projekte`;
+          if (filterEmpty) filterEmpty.hidden = matchingProjects.length !== 0;
           if (showProjectsButton) {
-            showProjectsButton.hidden = false;
-            showProjectsButton.textContent = visibleFilteredProjects < matchingProjects.length
-              ? "Mehr Projekte anzeigen"
-              : "Alle Projekte anzeigen";
+            showProjectsButton.hidden = visibleFilteredProjects >= matchingProjects.length;
+            showProjectsButton.textContent = "Mehr Projekte anzeigen";
           }
 
           return;
         }
 
-        orderProjectCards(randomProjectOrder);
+        if (filterStatus) filterStatus.textContent = `${projectCards.length} Projekte`;
+        if (filterEmpty) filterEmpty.hidden = true;
+        orderProjectCards(newestProjectOrder);
 
-        randomProjectOrder.forEach((card, index) => {
+        newestProjectOrder.forEach((card, index) => {
           card.classList.toggle("is-hidden", index >= visibleProjects);
         });
 
@@ -933,13 +958,9 @@ const process = [
       }
 
       showProjectsButton?.addEventListener("click", () => {
-        if (currentBrand || currentCategory !== "all") {
-          if (showProjectsButton.textContent?.trim() === "Alle Projekte anzeigen") {
-            resetAllFilters();
-          } else {
-            visibleFilteredProjects += getFilteredRevealStep();
-            updateProjects();
-          }
+        if (currentBrand || currentCategory !== "all" || currentYear !== "all") {
+          visibleFilteredProjects += getFilteredRevealStep();
+          updateProjects();
           return;
         }
 
@@ -967,6 +988,13 @@ const process = [
         });
       });
 
+      yearFilter?.addEventListener("change", () => {
+        currentYear = yearFilter.value;
+        visibleFilteredProjects = getFilteredRevealStep();
+        visibleProjects = getFilteredRevealStep();
+        updateProjects();
+      });
+
       brandFilterButtons.forEach((button) => {
         button.addEventListener("click", () => setBrandFilter(button));
       });
@@ -974,7 +1002,7 @@ const process = [
       clearBrandFilter?.addEventListener("click", resetBrandFilter);
 
       window.addEventListener("resize", () => {
-        if (currentBrand || currentCategory !== "all") {
+        if (currentBrand || currentCategory !== "all" || currentYear !== "all") {
           visibleFilteredProjects = getFilteredRevealStep();
         } else {
           visibleProjects = getFilteredRevealStep();
@@ -1816,4 +1844,4 @@ const process = [
       width: auto;
     }
   }
-</style>
+.archive-case-link{display:block;margin:0 20px 20px;color:var(--ink);font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px}.year-filter{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;white-space:nowrap}.year-filter select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:10px 24px 10px 12px;cursor:pointer}.year-filter select:focus-visible{outline:2px solid #2457f5;outline-offset:3px}.filter-status{font-size:13px;color:var(--muted);margin:0 0 16px}.filter-empty{padding:24px;border:1px solid var(--line);border-radius:var(--radius);color:var(--muted)}.filter-empty[hidden]{display:none}@media(max-width:600px){.year-filter{flex-basis:100%}.year-filter select{max-width:100%}}</style>

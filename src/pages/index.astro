@@ -267,7 +267,7 @@ const brands = [
             <h1 id="hero-title">
               <span>Webdesign &amp; UI/UX.</span> <em>Mit Konzept.</em>
             </h1>
-            <a class="hero-contact" href="mailto:prohorovichandrey@gmail.com"><span class="hero-contact-label">Kontakt aufnehmen</span> <svg class="control-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
+            <div class="hero-cta-group"><a class="hero-contact" href="mailto:prohorovichandrey@gmail.com"><span class="hero-contact-label">Kontakt aufnehmen</span> <svg class="control-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"/></svg></a><a class="hero-work-link" href="#work">Arbeiten ansehen <svg class="control-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></a></div>
           </div>
           <div class="hero-intro">
             <p>
@@ -670,20 +670,23 @@ const brands = [
         const heading=document.querySelector<HTMLElement>(".hero-heading");
         const line=heading?.querySelector("h1 em");
         const button=heading?.querySelector<HTMLElement>(".hero-contact");
+        const group=heading?.querySelector<HTMLElement>(".hero-cta-group");
         const label=button?.querySelector(".hero-contact-label");
-        if(heading&&line&&button&&label){
+        if(heading&&line&&button&&label&&group){
           const baseline=(el:Element)=>{
             const marker=document.createElement("span");
             marker.setAttribute("aria-hidden","true");marker.style.cssText="display:inline-block;width:0;height:0;padding:0;margin:0;border:0;vertical-align:baseline;";
             el.append(marker);const y=marker.getBoundingClientRect().top;marker.remove();return y;
           };
           const position=()=>{
-            if(window.innerWidth<=1050)return;
+            if(window.innerWidth<=1050){group.removeAttribute("data-wrap");return;}
             const range=document.createRange();range.selectNodeContents(line);
             const r=range.getBoundingClientRect(),box=heading.getBoundingClientRect();
             const lastBaseline=baseline(line),labelBaseline=baseline(label);
             const labelOffset=labelBaseline-button.getBoundingClientRect().top;
-            heading.style.setProperty("--contact-x",Math.max(0,r.right-box.left+28)+"px");
+            const x=Math.max(0,r.right-box.left+28);
+            group.toggleAttribute("data-wrap",x+group.offsetWidth>box.width-4);
+            heading.style.setProperty("--contact-x",x+"px");
             heading.style.setProperty("--contact-y",(lastBaseline-box.top-labelOffset)+"px");
           };
           document.fonts.ready.then(position);
@@ -711,7 +714,8 @@ const brands = [
           button.addEventListener("focus",reset);
           window.addEventListener("scroll",reset,{passive:true});
         };
-        bind(document.querySelector(".hero"),document.querySelector(".hero-contact"),document.querySelector(".hero-heading"));
+        bind(document.querySelector(".hero"),document.querySelector(".hero-contact"),document.querySelector(".hero-cta-group"));
+        bind(document.querySelector(".hero"),document.querySelector(".hero-work-link"),document.querySelector(".hero-cta-group"));
         bind(document.querySelector(".work"),document.querySelector(".archive-link"),document.querySelector(".archive-cta"));
         bind(document.querySelector(".profile-copy"),document.querySelector(".cv-text"),document.querySelector(".profile-copy"));
         bind(document.querySelector(".contact-button"),document.querySelector(".contact-address"),document.querySelector(".contact-mail"));
@@ -1964,4 +1968,28 @@ const brands = [
     .mobile-tabbar a[aria-current="location"],.mobile-tabbar a[aria-current="location"]:hover,
     :root[data-theme="dark"] .mobile-tabbar a[aria-current="location"]{color:#2457f5!important;text-decoration:none!important}
   }
+
+  /* V29: primary contact and a quiet secondary in-page route. */
+  .hero-cta-group{position:absolute;display:flex;align-items:center;gap:22px;left:var(--contact-x,41vw);top:var(--contact-y,auto);bottom:auto;width:max-content}
+  .hero-contact{position:relative;inset:auto;margin:0;height:48px;min-height:48px}
+  .hero-work-link{display:inline-flex;align-items:center;gap:7px;min-height:48px;width:max-content;white-space:nowrap;color:var(--ink);font:600 15px/1.2 var(--body);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;transform:translate3d(var(--mag-x,0px),var(--mag-y,0px),0);transition:color .2s,transform 270ms cubic-bezier(.2,.8,.2,1)}
+  .hero-work-link:hover,.hero-work-link:focus-visible{color:var(--accent)}
+  .hero-work-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px;transform:none}
+  .hero-work-link .control-arrow{width:16px;height:16px}
+  .hero-cta-group[data-wrap]{position:relative;left:auto;top:auto;margin:12px 0 26px}
+  .work.section{padding-top:clamp(80px,10vw,150px)}
+  .work .editorial-card:first-child{padding-top:0}
+  @media(max-width:1050px){.hero-cta-group{position:relative;left:auto;top:auto;margin:0 0 28px}.hero-contact{height:48px}.hero-work-link{transform:none}}
+  @media(max-width:760px){.hero-cta-group{order:3;display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;margin:24px 0 0}.hero-contact{order:0;width:100%;margin:0;min-height:50px;height:50px}.hero-work-link{min-height:44px}.work.section{padding-top:80px}}
+  @media(pointer:coarse),(prefers-reduced-motion:reduce){.hero-work-link{transform:none}}
+
+  /* V30: on phones the footer is only the three useful controls. */
+  @media(max-width:760px){
+    .contact footer>p{display:none}
+    .contact footer{align-items:center;padding-top:20px}
+    .contact footer>div{display:flex;flex-wrap:nowrap;align-items:center;gap:16px;width:100%}
+    .contact footer>div>a{white-space:nowrap;flex-shrink:0}
+    .contact footer .theme-toggle{margin-left:auto;flex-shrink:0}
+  }
+  @media(max-width:374px){.contact footer>div{gap:10px}}
 </style>

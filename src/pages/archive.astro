@@ -51,7 +51,8 @@ const featuredProjects = [
     title: "PROKHA Designsystem",
     year: "2026",
     category: "Web Design",
-    image: `${base}projects/prokha/hero-1440.jpg`,
+    image: `${base}projects/prokha/prokha-logo-poster.webp`,
+    video: `${base}projects/prokha/prokha-logo-loop.mp4`,
     url: `${base}projects/prokha/`,
     internal: true,
     actionLabel: "Case Study ansehen",
@@ -593,7 +594,12 @@ const process = [
           {projects.map((project, index) => (
             <article class={`project-card ${index >= visibleProjectCount ? "is-hidden" : ""}`} data-project-card data-project-year={project.year} data-project-category={slugify(project.category)} data-project-search={slugify(`${project.title} ${project.category} ${project.url}`)} data-project-compact={compactSlug(`${project.title} ${project.category} ${project.url}`)}>
               <a href={project.figmaUrl ?? project.url} target={project.figmaUrl || !project.internal ? "_blank" : undefined} rel={project.figmaUrl || !project.internal ? "noreferrer" : undefined}>
-                {project.video ? (
+                {project.title === "PROKHA Designsystem" && project.video ? (
+                  <div class="hover-video-cover" data-hover-preview>
+                    <img src={project.image} alt="PROKHA Designsystem Vorschau" />
+                    <video class="project-video" data-hover-video data-video-src={project.video} poster={project.image} muted loop playsinline preload="none" aria-hidden="true"></video>
+                  </div>
+                ) : project.video ? (
                   <video
                     class="project-video"
                     src={project.video}
@@ -770,6 +776,31 @@ const process = [
     </main>
     <MotionEnhance />
     <script>
+      const hoverMotion = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+      document.querySelectorAll<HTMLElement>("[data-hover-preview]").forEach((cover) => {
+        const video = cover.querySelector<HTMLVideoElement>("[data-hover-video]");
+        const card = cover.closest("a");
+        if (!video || !card) return;
+        let active = false;
+        const stop = () => {
+          active = false;
+          cover.classList.remove("is-playing");
+          video.pause();
+          if (video.readyState >= 1) video.currentTime = 0;
+        };
+        card.addEventListener("pointerenter", () => {
+          if (!hoverMotion.matches) return;
+          active = true;
+          if (!video.getAttribute("src")) video.src = video.dataset.videoSrc || "";
+          video.play().then(() => {
+            if (active && hoverMotion.matches) cover.classList.add("is-playing");
+            else stop();
+          }).catch(() => {});
+        });
+        card.addEventListener("pointerleave", stop);
+        hoverMotion.addEventListener("change", stop);
+        document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); });
+      });
       const counters = Array.from(document.querySelectorAll("[data-count-target]"));
       const showProjectsButton = document.querySelector("[data-show-projects]");
       const projectCards = Array.from(document.querySelectorAll("[data-project-card]"));
@@ -1304,6 +1335,11 @@ const process = [
     width: 100%;
   }
 
+
+  .hover-video-cover { position:relative; aspect-ratio:16/9; overflow:hidden; border-bottom:1px solid var(--line); }
+  .hover-video-cover > img, .hover-video-cover > video { position:absolute; inset:0; display:block; width:100%; height:100%; border:0; object-fit:cover; }
+  .hover-video-cover > video { opacity:0; pointer-events:none; }
+  .hover-video-cover.is-playing > video { opacity:1; }
 
   .gymera-cover { position:relative; aspect-ratio:16/9; overflow:hidden; border-bottom:1px solid var(--line); }
   .gymera-cover > img:first-child { display:block; width:100%; height:100%; object-fit:cover; border:0; }

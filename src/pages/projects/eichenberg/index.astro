@@ -141,8 +141,8 @@ const motionPages = [
               </g>
               <image href={`${media}/youth-skatepark-foreground.webp`} width="1672" height="941" />
             </svg>
+            <button type="button" class="mockup-play" data-mockup-toggle aria-label="Animation abspielen" title="Animation abspielen">▶</button>
           </div>
-          <div class="mockup-caption"><span>Illustratives KI-Mockup mit Originalansichten der Seite Kinder &amp; Jugendliche.</span><button type="button" class="mockup-play" data-mockup-toggle>Animation abspielen</button></div>
         </section>
 
         <section id="overview" class="quick-read concept-summary">
@@ -301,7 +301,7 @@ const motionPages = [
         if(!holder||!video||!button)return;
         const pref=matchMedia('(prefers-reduced-motion: reduce)');
         let auto=!pref.matches,visible=false;
-        const update=()=>{button.textContent=video.paused?'Animation abspielen':'Animation pausieren'};
+        const update=()=>{const label=video.paused?'Animation abspielen':'Animation pausieren';button.textContent=video.paused?'▶':'Ⅱ';button.setAttribute('aria-label',label);button.title=label;};
         const play=()=>{if(!video.src)video.src=video.dataset.src;video.muted=true;video.play().then(()=>holder.classList.add('is-video-playing')).catch(()=>{});};
         const sync=()=>{if(auto&&visible&&!document.hidden)play();else video.pause();update();};
         video.addEventListener('playing',()=>{holder.classList.add('is-video-playing');update()});
@@ -940,4 +940,5 @@ const motionPages = [
   .gallery-arrows button svg{width:24px;height:24px}
   .gallery-arrows button:hover,.gallery-arrows button:focus-visible{color:var(--accent);border-color:var(--accent)}
   @media(max-width:760px){.gallery-description{gap:12px;align-items:flex-end}.gallery-description p{font-size:16px}.gallery-arrows{gap:6px}.gallery-arrows button{width:40px;height:40px}.gallery-arrows button svg{width:20px;height:20px}#architecture>.section-heading{margin-bottom:8px}}
+.youth-mockup{position:relative}.youth-mockup .mockup-play{position:absolute;z-index:3;right:18px;bottom:18px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid #fff9;background:#ffffffdb;color:#172b38;text-decoration:none;font:600 19px/1 var(--body);box-shadow:0 2px 12px #0001;backdrop-filter:blur(8px);padding:0}.youth-mockup .mockup-play:hover{background:#fff}@media(max-width:760px){.youth-mockup .mockup-play{right:12px;bottom:12px;width:40px;height:40px}}
 </style>

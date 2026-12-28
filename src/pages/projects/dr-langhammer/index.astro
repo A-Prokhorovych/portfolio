@@ -1,160 +1,135 @@
 ---
-import PortfolioWordmark from "../../../components/PortfolioWordmark.astro";
+import CaseNavigation from "../../../components/CaseNavigation.astro";
 const base = import.meta.env.BASE_URL;
-const media = base + "projects/dr-langhammer/";
-const facts = [
-  ["Auftraggeber", "Zahnarztpraxis Dr. Langhammer"],
-  ["Rolle", "Lead Webdesigner"],
-  ["Dauer", "6 Wochen"],
-  ["Technologien", "Figma · WordPress"],
-  ["Aufgaben", "UX, UI, Informationsarchitektur, Designsystem und Übergabe"],
+const media = base+"projects/dr-langhammer/";
+const facts=[["Auftraggeber","Zahnarztpraxis Dr. Langhammer"],["Standort","Ulm, Deutschland"],["Projekt","Website-Redesign"],["Dauer","6 Wochen"],["Rolle","Webdesigner bei Aksis Werbeagentur GmbH"],["Technologien","Figma · WordPress"]];
+const chapters=[["overview","Konzept"],["architecture","Seitenstruktur"],["typografie","Designsystem"]];
+const screens=[
+ ["home","Startseite"],["services","Leistungsspektrum"],["implantologie","Implantologie"],["aesthetische-zahnheilkunde","Ästhetische Zahnheilkunde"],["prophylaxe","Prophylaxe"],["cerec-3d","CEREC 3D"],["airflow-zahnreinigung","AIRFLOW"],["praxislabor","Praxislabor"],["zahnarztpraxis","Zahnarztpraxis"],["kontakt","Kontakt"]
 ];
-const nav = [["overview", "Überblick"], ["context", "Aufgabe"], ["strategy", "Seitenstruktur"], ["figma", "Designsystem"], ["development", "Umsetzung"]];
-const paths = [
-  { title:"Behandlungen finden", links:"Implantologie · Ästhetische Zahnheilkunde · Prophylaxe", detail:"Von den drei Einstiegsbereichen führen klare Wege zu Themen wie CEREC 3D und AIRFLOW.", image:"implantologie-preview.jpg", alt:"Ausschnitt aus dem Figma-Layout der Implantologie" },
-  { title:"Die Praxis kennenlernen", links:"Zahnarztpraxis · Team · Praxislabor", detail:"Bilder der Räume und Einblicke ins eigene Labor zeigen, wer behandelt und wie die Praxis arbeitet.", image:"zahnarztpraxis-preview.jpg", alt:"Ausschnitt aus dem Figma-Layout der Zahnarztpraxis" },
-  { title:"Kontakt aufnehmen", links:"Telefon · Öffnungszeiten · Anfahrt", detail:"Die wichtigsten Kontaktinformationen sind an den Stellen erreichbar, an denen man sich für einen Termin entscheidet.", image:"kontakt-preview.jpg", alt:"Ausschnitt aus dem Figma-Layout der Kontaktseite" },
+const routes=[
+ ["Behandlungen finden","Implantologie, ästhetische Zahnheilkunde und Prophylaxe. Von dort führen klare Wege zu weiteren Behandlungen."],
+ ["Die Praxis kennenlernen","Team, Räume und eigenes Praxislabor machen die Praxis greifbar."],
+ ["Kontakt aufnehmen","Telefon, Öffnungszeiten und Anfahrt sind dort verfügbar, wo Patientinnen und Patienten sich für einen Termin entscheiden."]
 ];
-const palette=[["#F78F21","#172b38"],["#005588","#FFFFFF"],["#2C3941","#FFFFFF"],["#E6F2F9","#172b38"],["#FAF5EF","#172b38"],["#FFFFFF","#172b38"]];
+const palette=[["Orange","#F78F21","#172b38"],["Praxisblau","#005588","#FFFFFF"],["Dunkelgrau","#2C3941","#FFFFFF"],["Hellblau","#E6F2F9","#172b38"],["Warmweiß","#FAF5EF","#172b38"],["Weiß","#FFFFFF","#172b38"]];
 ---
 <!doctype html>
 <html lang="de">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href={base+"favicon.svg"} />
-    <title>Dr. Langhammer · Website-Relaunch | Andrii Prokhorovych</title>
-    <meta name="description" content="Website-Relaunch für die Zahnarztpraxis Dr. Langhammer in Ulm: klare Seitenstruktur, responsives Webdesign und ein Designsystem für WordPress." />
-  </head>
-  <body>
-    <header class="topbar">
-      <PortfolioWordmark class="brand" href={base} />
-      <a class="back" href={base+"#work"}><span aria-hidden="true">←</span> Zum Portfolio</a>
-      <a class="archive" href={base+"archive/"}>Archiv</a>
-    </header>
-    <main class="case-shell">
-      <aside class="case-sidebar">
-        <p class="eyebrow">Fallstudie · Zahnarztpraxis</p>
-        <img class="logo" src={media+"logo.png"} alt="Logo der Zahnarztpraxis Dr. Langhammer" width="300" height="114" />
-        <h1>Website-Relaunch für Dr. Langhammer</h1>
-        <p class="intro">Eine klare Seitenstruktur für die Suche nach Behandlungen, Informationen zur Praxis und dem nächsten Termin.</p>
-        <dl>{facts.map(([label,value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
-        <nav aria-label="Abschnitte der Fallstudie">{nav.map(([id,label],i) => <a href={"#"+id}><span>{String(i+1).padStart(2,"0")}</span> {label}</a>)}</nav>
-      </aside>
-
-      <article class="case-content">
-        <section id="overview" class="hero" aria-labelledby="main-title">
-          <p class="eyebrow">01 / Überblick</p>
-          <h2 id="main-title">Schneller zur passenden Behandlung.</h2>
-          <p class="lead">Für die Ulmer Zahnarztpraxis habe ich die Website neu strukturiert und gestaltet. Die Startseite bietet drei klare Einstiege: zu den Behandlungen, zur Praxis und zum Kontakt.</p>
-          <figure class="walkthrough">
-            <video controls playsinline preload="none" width="960" height="600" poster={media+"homepage-walkthrough-poster.webp"} aria-label="Rundgang durch die Startseite am Desktop">
-              <source src={media+"homepage-walkthrough.mp4"} type="video/mp4" />
-              <a href={media+"homepage-walkthrough.mp4"}>Video ansehen</a>
-            </video>
-            <figcaption>Rundgang durch die veröffentlichte Startseite · Desktop</figcaption>
-          </figure>
-        </section>
-
-        <section id="context" aria-labelledby="context-title">
-          <p class="eyebrow">02 / Aufgabe</p>
-          <h2 id="context-title">Viele Angebote, klare Einstiege.</h2>
-          <p class="lead">Mit den Leistungen war auch die Website gewachsen. Wichtige Informationen zu Behandlungen, Praxis und Kontakt lagen auf vielen Unterseiten. Ich habe Inhalte und Navigation geprüft, verwandte Leistungen gebündelt und für Behandlungsseiten einen wiederkehrenden Aufbau entwickelt.</p>
-        </section>
-
-        <section id="strategy" class="structure" aria-labelledby="structure-title">
-          <p class="eyebrow">03 / Seitenstruktur</p>
-          <h2 id="structure-title">Drei Wege ab der Startseite.</h2>
-          <p class="lead">Die Navigation orientiert sich an dem, was Patientinnen und Patienten auf der Website erledigen möchten.</p>
-          <div class="tree">
-            <p class="tree-root">Startseite</p>
-            <ol class="routes">{paths.map(({title,links,detail,image,alt},i) => (
-              <li>
-                <div class="route-copy"><p class="eyebrow">0{i+1}</p><h3>{title}</h3><p class="subpages">{links}</p><p>{detail}</p></div>
-                <div class="preview"><img src={media+"layout-screens/"+image} alt={alt} loading="lazy" decoding="async" /></div>
-              </li>
-            ))}</ol>
-          </div>
-          <p class="caption">Drei Ausschnitte aus dem Figma-Entwurf. Weitere Seiten wie Jobs und Rechtliches ergänzen die Struktur.</p>
-        </section>
-
-        <section id="figma" class="design" aria-labelledby="design-title">
-          <p class="eyebrow">04 / Designsystem</p>
-          <h2 id="design-title">Ruhig, gut lesbar, wiedererkennbar.</h2>
-          <p class="lead">Das vorhandene Logo und der warme Orangeton bleiben wiedererkennbar. Lora prägt die Überschriften, Raleway hält Texte und Navigation gut lesbar. Fotos aus der Praxis zeigen Räume und Ausstattung.</p>
-          <div class="guide">
-            <div class="type"><p class="eyebrow">Typografie</p><p class="lora">Lora</p><p class="raleway">Raleway</p></div>
-            <div class="colors"><p class="eyebrow">Farbpalette der Praxis</p><ul>{palette.map(([color,ink])=><li style={"--swatch:"+color+";--ink:"+ink}><code>{color}</code></li>)}</ul></div>
-          </div>
-          <figure class="practice"><img src={media+"waiting-room.jpg"} alt="Wartebereich der Zahnarztpraxis Dr. Langhammer" width="1501" height="845" loading="lazy" decoding="async" /><figcaption>Fotografie aus der Praxis · Wartebereich</figcaption></figure>
-        </section>
-
-        <section id="development" aria-labelledby="implementation-title">
-          <p class="eyebrow">05 / Umsetzung</p>
-          <h2 id="implementation-title">Ein System, das mit der Praxis wächst.</h2>
-          <p class="lead">In Figma habe ich responsive Layouts, wiederverwendbare Module und Hinweise für die Umsetzung in WordPress dokumentiert. So können weitere Behandlungen dieselbe Seitenstruktur nutzen, ohne dass jede Unterseite neu entworfen werden muss.</p>
-          <div id="result" class="actions">
-            <a class="primary" href="https://zahnarzt-langhammer.de/">Praxiswebsite ansehen <span aria-hidden="true">↗</span></a>
-            <a href={base+"#work"}>Zum Portfolio <span aria-hidden="true">→</span></a>
-          </div>
-        </section>
-      </article>
-    </main>
-  </body>
-</html>
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Dr. Langhammer · Website-Redesign | Andrii Prokhorovych</title><link rel="icon" href={base+"favicon.svg"}/><meta name="description" content="Website-Redesign der Zahnarztpraxis Dr. Langhammer in Ulm."/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800&family=Space+Grotesk:wght@400;600&family=Lora:wght@400;500;600;700&family=Raleway:wght@400;500;600;700&display=swap"/></head>
+<body>
+<CaseNavigation localCaseNav={true}/>
+<main>
+<aside class="case-sidebar"><div><a class="case-back" href={base+"#work"}>← Zurück zu den Arbeiten</a><h2 class="sidebar-title">Dr. Langhammer</h2><p class="sidebar-subtitle">Website-Redesign · Ulm</p></div><nav aria-label="Abschnitte der Fallstudie">{chapters.map(([id,label])=><a href={"#"+id}>{label}</a>)}</nav></aside>
+<article class="case-content">
+<section class="case-introduction" id="start">
+<a class="case-back mobile-back" href={base+"#work"}>← Zurück zu den Arbeiten</a>
+<h1>Dr. Langhammer.<span>Website-Redesign.</span></h1>
+<p class="case-intro-text">Eine neue Website für die Ulmer Zahnarztpraxis, die Menschen vom ersten Besuch zur passenden Behandlung und zum persönlichen Kontakt führt.</p>
+<dl class="case-facts">{facts.map(([label,value])=><div><dt>{label}</dt><dd>{value}{label==="Rolle"&&<span class="role-detail">UX-Konzeption · UI-Design · Informationsarchitektur · Designsystem</span>}</dd></div>)}</dl>
+<div class="case-intro-actions"><a class="button dark" href="https://zahnarzt-langhammer.de/" target="_blank" rel="noreferrer">Website ansehen ↗</a></div>
+</section>
+<nav class="case-chapter-nav" data-case-chapter-nav aria-label="Abschnitte der Fallstudie"><div class="case-chapter-track">{chapters.map(([id,label])=><a href={"#"+id}>{label}</a>)}</div></nav>
+<section class="project-cover" aria-label="Website-Redesign in Bewegung">
+<div class="showcase reception-showcase" data-showcase>
+<svg viewBox="0 0 1671 941" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustratives KI-generiertes Tablet auf einer Halterung in der Zahnarztpraxis mit Originalansicht der Startseite">
+<rect width="1671" height="941" fill="#22282d"/>
+<image href={media+"reception-tablet-poster.webp"} x="401" y="202" width="867" height="524" preserveAspectRatio="none"/>
+<foreignObject x="401" y="202" width="867" height="524"><div xmlns="http://www.w3.org/1999/xhtml" class="tablet-video-holder"><video data-showcase-video data-src={media+"reception-tablet-scroll.mp4"} muted loop playsinline preload="none" aria-hidden="true"></video></div></foreignObject>
+<rect x="401" y="202" width="867" height="524" fill="#172b38" opacity=".045"/>
+<image href={media+"reception-tablet-foreground.webp"} width="1671" height="941"/>
+</svg>
+</div><div class="showcase-caption"><span>Illustratives KI-Mockup mit Originalansichten der Startseite.</span><button type="button" class="mockup-play" data-showcase-toggle>Animation abspielen</button></div>
+</section>
+<section id="overview" class="concept">
+<header class="section-heading"><h2>Schneller zur passenden Behandlung.</h2><p>Die Praxis bietet viele zahnmedizinische Leistungen. Das Redesign bündelt die Inhalte nach den Fragen der Patientinnen und Patienten: Welche Behandlung passt zu mir? Wer behandelt mich? Wie kann ich einen Termin vereinbaren?</p></header>
+<div class="practice-photo"><img src={media+"hero-current.webp"} alt="Dr. Langhammer in seiner Praxis" loading="lazy"/><div><img src={media+"logo.png"} alt="Dr. Langhammer"/></div></div>
+<div class="photo-pair"><img src={media+"current-chairs.webp"} alt="Behandlungs- und Wartebereich der Praxis" loading="lazy"/><img src={media+"reception.webp"} alt="Empfang der Zahnarztpraxis" loading="lazy"/></div>
+</section>
+<section id="architecture" class="architecture">
+<header class="section-heading"><h2>Drei Wege ab der Startseite.</h2><p>Die Navigation folgt den wichtigsten Anliegen statt einer langen Liste einzelner Leistungen.</p></header>
+<div class="route-grid">{routes.map(([title,text])=><article><span aria-hidden="true">↗</span><h3>{title}</h3><p>{text}</p></article>)}</div>
+<div class="gallery-heading"><h2>Ein gemeinsamer Rahmen für verschiedene Seiten.</h2><div class="gallery-description"><p>Mobile Originalentwürfe zeigen, wie Inhalte, Navigation und Behandlungsinformationen in einer einheitlichen Struktur zusammenfinden.</p><div class="gallery-arrows" role="group" aria-label="Seitenansichten wechseln"><button type="button" data-gallery-prev aria-label="Vorherige Seite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button type="button" data-gallery-next aria-label="Nächste Seite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></div></div>
+<div class="case-screen-rail" data-case-screen-rail tabindex="0" role="region" aria-label="Horizontale Galerie mit scrollbaren mobilen Originalentwürfen">{screens.map(([slug,title])=><figure class="case-screen-slide"><div class="case-screen-device" tabindex="0" aria-label={"Scrollbare Seitenansicht: "+title}><img src={media+"layout-screens/"+slug+".webp"} alt={"Dr. Langhammer – "+title} loading="lazy" draggable="false"/></div><figcaption>{title}</figcaption></figure>)}</div>
+</section>
+<section id="typografie" class="design">
+<header class="section-heading"><h2>Designsystem.</h2><p>Der warme Orangeton und die bestehende Wortmarke bleiben erhalten. Lora verleiht den Überschriften ihren Charakter, Raleway trägt die Informationen und Navigation.</p></header>
+<h3 class="subheading">Typografie</h3>
+<div class="type-specimens"><article class="type-specimen"><p>Überschriften</p><div class="lora-letter">Aa.</div><h3 class="lora">Lora</h3><span class="lora">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br/>abcdefghijklmnopqrstuvwxyz<br/>0123456789</span></article><article class="type-specimen"><p>Text &amp; Navigation</p><div class="raleway-letter">Aa.</div><h3 class="raleway">Raleway</h3><span class="raleway">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br/>abcdefghijklmnopqrstuvwxyz<br/>0123456789</span></article></div>
+<div class="type-hierarchy"><div><span>Überschrift</span><strong class="lora">Die Kunst des Lächelns.</strong></div><div><span>Zwischenüberschrift</span><strong class="lora sub">Unser eigenes Praxislabor</strong></div><div><span>Fließtext</span><p class="raleway">Individuelle Behandlung und persönliche Beratung.</p></div><div><span>Navigation &amp; Aktionen</span><p class="raleway link-example">Termin vereinbaren ↗</p></div></div>
+<h3 class="subheading color-title">Farben</h3><div class="color-specimens">{palette.map(([name,color,ink])=><article class="color-specimen"><div class="color-chip" style={"--swatch:"+color+";--text:"+ink}><span>Aa</span></div><div class="color-info"><h3>{name}</h3><button class="copy-color" type="button" data-copy={color}>{color} ↗</button></div></article>)}</div>
+</section>
+<section id="result" class="result"><h2>Ergebnis.</h2><p>Die Gestaltung verbindet die persönliche Bildsprache der Praxis mit einem nachvollziehbaren Aufbau der Behandlungsseiten. Die responsive Struktur und wiederverwendbaren Module wurden für die Umsetzung in WordPress dokumentiert.</p></section>
+<section class="next-project"><a href={base+"projects/maks/"}><div class="next-project-copy"><div><p>Nächstes Projekt</p><h2>MAKS-Therapie.</h2></div><span aria-hidden="true">↗</span></div><div class="next-project-cover"><img src={base+"projects/maks/portfolio-cover-v2.webp"} alt="MAKS-Therapie" loading="lazy"/></div></a></section>
+</article></main>
+<section class="case-contact" id="contact"><h2>Lassen Sie uns über Ihr nächstes digitales Projekt sprechen.</h2><a href="mailto:prohorovichandrey@gmail.com">prohorovichandrey@gmail.com ↗</a></section>
+<footer class="case-footer"><a href={base+"#work"}>← Zurück zu den Arbeiten</a><a href={base+"archive/"}>Alle Projekte im Archiv ↗</a><button type="button" class="case-theme-toggle" aria-label="Dunkles Farbschema" aria-pressed="false">☾</button></footer>
+<script is:inline>
+(()=>{let box=document.querySelector('[data-showcase]'),v=document.querySelector('[data-showcase-video]'),button=document.querySelector('[data-showcase-toggle]');if(!box||!v||!button)return;let reduced=matchMedia('(prefers-reduced-motion: reduce)'),visible=false,auto=!reduced.matches;const update=()=>button.textContent=v.paused?'Animation abspielen':'Animation pausieren';const sync=()=>{if(auto&&visible&&!document.hidden){if(!v.src)v.src=v.dataset.src;v.muted=true;v.play().catch(()=>{});}else v.pause();update();};v.addEventListener('playing',()=>{box.classList.add('playing');update()});v.addEventListener('pause',update);v.addEventListener('error',()=>{box.classList.remove('playing');update()});button.addEventListener('click',()=>{auto=v.paused;visible=true;sync()});reduced.addEventListener('change',()=>{auto=!reduced.matches;sync()});document.addEventListener('visibilitychange',sync);new IntersectionObserver(es=>{visible=es.some(e=>e.isIntersecting);sync()},{threshold:.2}).observe(box)})();
+</script>
+          <script is:inline>
+          (() => {
+            const rail=document.querySelector('[data-case-screen-rail]');if(!rail)return;
+            const originals=[...rail.querySelectorAll('.case-screen-slide')],count=originals.length;if(!count)return;
+            const reduced=matchMedia('(prefers-reduced-motion: reduce)'),pointer=matchMedia('(hover: hover) and (pointer: fine)');
+            const clone=(node,index)=>{const copy=node.cloneNode(true);copy.dataset.galleryIndex=String(index);copy.setAttribute('aria-hidden','true');copy.querySelectorAll('[tabindex]').forEach(n=>n.tabIndex=-1);return copy};
+            originals.forEach((card,i)=>card.dataset.galleryIndex=String(i));
+            const before=originals.map(clone),after=originals.map(clone);
+            rail.prepend(...before);rail.append(...after);
+            const cards=[...before,...originals,...after];
+            let cycle=0,step=0,speed=0,raf=0,last=0,arrowRaf=0,initialized=false;
+            const normalize=()=>{if(!cycle)return;let x=rail.scrollLeft;if(x<cycle*.5)rail.scrollLeft=x+cycle;else if(x>cycle*1.5)rail.scrollLeft=x-cycle};
+            const measure=()=>{const old=cycle,x=rail.scrollLeft;cycle=originals[0].offsetLeft-before[0].offsetLeft;step=originals[1].offsetLeft-originals[0].offsetLeft;
+              if(!cycle||!step)return;if(!initialized){rail.scrollLeft=cycle-Math.min(step*.20,rail.clientWidth*.17);initialized=true}else if(old!==cycle&&old)rail.scrollLeft=x/old*cycle;normalize()};
+            requestAnimationFrame(measure);new ResizeObserver(measure).observe(rail);rail.addEventListener('scroll',normalize,{passive:true});
+            const advance=delta=>{rail.scrollLeft+=delta;normalize()};
+            const stop=()=>{speed=0;last=0;if(raf)cancelAnimationFrame(raf);raf=0};
+            const cancelArrow=()=>{if(arrowRaf)cancelAnimationFrame(arrowRaf);arrowRaf=0};
+            const move=now=>{raf=0;if(!speed||!pointer.matches||reduced.matches)return;const dt=last?Math.min(.04,(now-last)/1000):0;last=now;advance(speed*dt);raf=requestAnimationFrame(move)};
+            rail.addEventListener('pointermove',e=>{if(arrowRaf||!pointer.matches||reduced.matches||e.pointerType!=='mouse')return;const r=rail.getBoundingClientRect(),position=(e.clientX-r.left)/r.width;
+              const edge=position<.34?(position-.34)/.34:position>.66?(position-.66)/.34:0;
+              if(!edge){stop();return}speed=Math.sign(edge)*Math.pow(Math.abs(edge),1.4)*620;if(!raf){last=0;raf=requestAnimationFrame(move)}});
+            rail.addEventListener('pointerleave',stop);rail.addEventListener('pointercancel',stop);rail.addEventListener('pointerdown',()=>{stop();cancelArrow()});reduced.addEventListener('change',()=>{stop();cancelArrow()});document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();cancelArrow()}});
+            const turn=direction=>{stop();cancelArrow();if(!step)return;if(reduced.matches){advance(direction*step);return}let start=0,previous=0;const tick=now=>{if(!start)start=now;const t=Math.min(1,(now-start)/440),e=1-Math.pow(1-t,3);const offset=Math.round(e*step);advance((offset-previous)*direction);previous=offset;arrowRaf=t<1?requestAnimationFrame(tick):0};arrowRaf=requestAnimationFrame(tick)};
+            document.querySelector('[data-gallery-prev]')?.addEventListener('click',()=>turn(-1));
+            document.querySelector('[data-gallery-next]')?.addEventListener('click',()=>turn(1));
+            rail.addEventListener('keydown',e=>{if(e.target!==rail)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();turn(e.key==='ArrowLeft'?-1:1)}});
+            // Keep each page's internal vertical scroll position identical across loop copies.
+            cards.forEach(card=>{const panel=card.querySelector('.case-screen-device');panel?.addEventListener('scroll',()=>{cards.filter(other=>other!==card&&other.dataset.galleryIndex===card.dataset.galleryIndex).forEach(other=>{const copy=other.querySelector('.case-screen-device');if(copy&&Math.abs(copy.scrollTop-panel.scrollTop)>1)copy.scrollTop=panel.scrollTop})},{passive:true})});
+          })();
+          </script>
+    <script is:inline>
+      (() => {
+        const nav=document.querySelector('[data-case-chapter-nav]'),header=document.querySelector('.case-global-header');if(!nav||!header)return;
+        const track=nav.querySelector('.case-chapter-track'),links=[...track.querySelectorAll('a')],sections=links.map(a=>document.querySelector(a.getAttribute('href'))),compact=matchMedia('(max-width:1180px)'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
+        let current=-1,frame=0;
+        function measure(){document.documentElement.style.setProperty('--case-header-height',Math.round(header.getBoundingClientRect().height)+'px');document.documentElement.style.setProperty('--case-chapter-height',compact.matches?Math.round(nav.getBoundingClientRect().height)+'px':'0px');queue();}
+        function sync(){frame=0;if(!compact.matches)return;const boundary=header.getBoundingClientRect().bottom+nav.getBoundingClientRect().height+18;let active=0;sections.forEach((section,index)=>{if(section&&section.getBoundingClientRect().top<=boundary)active=index});if(current===active)return;current=active;links.forEach((link,index)=>index===active?link.setAttribute('aria-current','location'):link.removeAttribute('aria-current'));const a=links[active],box=a.getBoundingClientRect(),rail=track.getBoundingClientRect();if(box.left<rail.left+8||box.right>rail.right-8)track.scrollTo({left:track.scrollLeft+box.left-rail.left-(track.clientWidth-box.width)/2,behavior:reduce.matches?'auto':'smooth'});}
+        function queue(){if(!frame)frame=requestAnimationFrame(sync)}
+        const ro=new ResizeObserver(measure);ro.observe(header);ro.observe(nav);compact.addEventListener('change',()=>{current=-1;measure()});addEventListener('scroll',queue,{passive:true});addEventListener('resize',measure,{passive:true});measure();
+      })();
+      (()=>{const root=document.documentElement,media=matchMedia("(prefers-color-scheme: dark)"),toggle=document.querySelector(".case-theme-toggle");let manual=null;function apply(){const t=manual||(media.matches?"dark":"light");root.dataset.theme=t;toggle.textContent=t==="dark"?"☀":"☾";toggle.setAttribute("aria-label",t==="dark"?"Helles Farbschema":"Dunkles Farbschema");toggle.setAttribute("aria-pressed",String(t==="dark"));}toggle.addEventListener("click",()=>{manual=root.dataset.theme==="dark"?"light":"dark";apply()});media.addEventListener("change",()=>{manual=null;apply()});apply();const links=[...document.querySelectorAll(".case-sidebar nav a")],sections=links.map(a=>document.querySelector(a.getAttribute("href")));let raf=0;function sync(){raf=0;let active=0;sections.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<=120)active=i});links.forEach((a,i)=>i===active?a.setAttribute("aria-current","location"):a.removeAttribute("aria-current"));}addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(sync)},{passive:true});sync();})();
+    </script>
+<script is:inline>
+(()=>{document.querySelectorAll('.copy-color').forEach(button=>button.addEventListener('click',async()=>{const value=button.dataset.copy;try{await navigator.clipboard.writeText(value);}catch{const t=document.createElement('textarea');t.value=value;document.body.append(t);t.select();document.execCommand('copy');t.remove()}button.textContent=value+' · Kopiert';setTimeout(()=>button.textContent=value+' ↗',1500)}))})();
+</script>
+</body></html>
 <style>
-  :global(*){box-sizing:border-box}
-  :global(html){scroll-padding-top:88px}
-  :global(body){margin:0;color:#142a3b;background:#f2f6f7;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px;line-height:1.55}
-  :global(a){color:inherit;text-underline-offset:.2em}
-  :global(:focus-visible){outline:3px solid #2649fb;outline-offset:4px}
-  .topbar{position:sticky;z-index:5;top:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;padding:13px clamp(18px,4vw,82px);min-height:64px;background:#f5f8f9;border-bottom:1px solid #d5e0e3}
-  .topbar :global(.brand){justify-self:start}
-  .back,.archive{font-size:.875rem;text-decoration:none;font-weight:750}.back span{margin-right:.45em}
-  .archive{justify-self:end;padding:.48rem .85rem;border:1px solid currentColor;border-radius:8px}
-  .case-shell{display:grid;grid-template-columns:minmax(255px,27%) minmax(0,1fr);max-width:1800px;margin:auto}
-  .case-sidebar{scrollbar-width:thin;position:sticky;top:64px;align-self:start;padding:clamp(23px,3vw,56px);background:#fff;border-right:1px solid #d5e0e3;max-height:calc(100dvh - 64px);overflow:auto}
-  .logo{display:block;width:min(180px,100%);height:auto;margin:1.05rem 0 1.65rem}
-  h1,h2,h3,p,figure,dl,dd{margin:0}
-  h1,h2,h3{line-height:1.12;letter-spacing:-.035em;text-wrap:balance}
-  h1{font-size:clamp(28px,2.7vw,48px)}
-  h2{font-size:clamp(31px,4.35vw,65px);max-width:17ch;margin:.32em 0 .36em}
-  h3{font-size:clamp(21px,2.1vw,30px);letter-spacing:-.02em}
-  .eyebrow{font-size:.74rem;line-height:1.4;letter-spacing:.13em;font-weight:800;text-transform:uppercase;color:#466476}
-  .intro,.lead,.route-copy>p:last-child{color:#394e5b}.intro{margin-top:1rem}
-  dl{margin:2rem 0 1.55rem;font-size:.81rem}
-  dl div{display:grid;grid-template-columns:minmax(70px,.8fr) minmax(0,1.35fr);gap:.6rem;padding:.53rem 0;border-top:1px solid #dde5e8}
-  dl div:last-child{border-bottom:1px solid #dde5e8}
-  dt{font-weight:650;color:#4a6270}dd{text-align:right;font-weight:730}
-  nav{display:grid;gap:.45rem}nav a{font-size:.83rem;font-weight:700;text-decoration:none}nav a:hover{text-decoration:underline}nav span{display:inline-block;color:#466476;min-width:2em}
-  .case-content{min-width:0}
-  section{padding:clamp(38px,6vw,90px) clamp(22px,6vw,112px);border-bottom:1px solid #d5e0e3}
-  section:nth-of-type(even){background:#fff}
-  .lead{max-width:64ch;font-size:clamp(1rem,1.4vw,1.19rem)}
-  .walkthrough,.practice{margin-top:clamp(21px,3.4vw,43px);border:1px solid #d5e0e3;border-radius:12px;overflow:hidden;background:#142a3b;color:white}
-  video,.practice img{width:100%;height:auto;display:block}
-  figcaption,.caption{font-size:.8rem}figcaption{padding:.68rem 1rem}
-  .tree{margin:2rem 0 .75rem}.tree-root{position:relative;width:max-content;margin:auto;padding:.45rem 1.3rem;background:#153447;color:white;border-radius:6px;font-weight:750}
-  .tree-root::after{content:"";position:absolute;top:100%;left:50%;height:20px;border-left:1px solid #9aafb9}
-  .routes{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:20px 0 0}
-  .routes li{position:relative;background:#fff;border:1px solid #d5e0e3;border-radius:10px;display:grid;grid-template-rows:1fr auto}
-  .route-copy{padding:clamp(13px,1.7vw,24px)}
-  .route-copy h3{margin:.33em 0 .55em}
-  .subpages{font-size:.84rem;font-weight:750;margin-bottom:.6em}
-  .route-copy>p:last-child{font-size:.88rem}
-  .preview{aspect-ratio:16/10;overflow:hidden;border-radius:0 0 9px 9px;border-top:1px solid #d5e0e3;background:#e6edf0}
-  .preview img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 34%}
-  .caption{color:#4a6270}
-  .guide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);gap:1.2rem;margin-top:1.7rem;padding:clamp(16px,3vw,34px);background:#f2f6f7;border-radius:10px;border:1px solid #d5e0e3}
-  .lora{font:2.6rem/1.1 Georgia,serif;margin-top:.35rem}.raleway{font-size:1.3rem;letter-spacing:.04em}
-  .colors ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:0;list-style:none;margin:.65rem 0 0}
-  .colors li{color:var(--ink);background:var(--swatch);border:1px solid #152c4228;border-radius:5px;line-height:1.1;padding:.55rem .1rem;text-align:center;min-width:0}
-  .colors code{font-size:clamp(.65rem,1.15vw,.86rem);white-space:nowrap}
-  .practice img{max-height:420px;object-fit:cover}
-  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:1.55rem}
-  .actions a{padding:.58rem 1rem;border:1px solid #153447;border-radius:7px;text-decoration:none;font-weight:750}
-  .primary{color:white;background:#153447}
-  @media(max-width:1000px){.case-shell{grid-template-columns:minmax(228px,27%) minmax(0,1fr)}section{padding-inline:clamp(22px,3.4vw,42px)}.case-sidebar{padding-inline:22px}.routes{gap:9px}}
-  @media(max-width:760px){.case-shell{display:block}.case-sidebar{position:static;max-height:none;overflow:visible;border-right:0;border-bottom:1px solid #d5e0e3;padding:28px 22px}.case-sidebar h1{max-width:16ch}.case-sidebar dl{margin:1.3rem 0}.case-sidebar nav{display:flex;flex-wrap:wrap;gap:.4rem .8rem}.route-copy{padding:13px}}
-  @media(max-width:500px){.topbar{gap:8px;padding-inline:13px}.back,.archive{font-size:.72rem}.archive{padding:.35rem .45rem}.back span{margin-right:0}.routes,.guide{grid-template-columns:1fr}.preview{aspect-ratio:16/8}.tree-root{margin-left:0}.tree-root::after{left:28px}.colors li{padding:.55rem .25rem}}
+:root{color-scheme:light;--portfolio-bg:#fafafa;--surface:#fff;--ink:#09090b;--muted:#5b5b63;--line:#d9d9df;--pale:#f1f1f3;--accent:#2457f5;--display:Archivo,Arial,sans-serif;--body:"Space Grotesk",Arial,sans-serif;font-family:var(--body)}
+:root[data-theme=dark]{color-scheme:dark;--portfolio-bg:#18191c;--surface:#202125;--ink:#f4f3f0;--muted:#bcbec6;--line:#45464c;--pale:#202125}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--portfolio-bg);color:var(--ink)}a{color:inherit}button{font:inherit}h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.05em;line-height:1.04;margin:0}p,figure,dl,dd{margin:0}img{display:block;max-width:100%;height:auto}button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+main{display:grid;max-width:1800px;margin:auto;grid-template-columns:clamp(210px,19.5vw,280px) minmax(0,1fr)}.case-content{min-width:0}.case-sidebar{position:sticky;top:73px;padding:40px 24px;display:flex;flex-direction:column;gap:28px;background:var(--portfolio-bg);max-height:calc(100vh - 73px);min-height:calc(100vh - 73px);border-right:1px solid var(--line);overflow:auto}.case-sidebar nav{display:flex;flex-direction:column;gap:14px}.case-sidebar nav a{font:400 14px/1.35 var(--body);text-decoration:none;color:var(--muted)}.case-sidebar nav a[aria-current],.case-sidebar nav a:hover{color:var(--accent);font-weight:600}.sidebar-title{font-size:28px;margin:0}.sidebar-subtitle{color:var(--muted);font-size:14px;line-height:1.45;margin:8px 0 0}.case-back{display:inline-block;margin-bottom:24px;font:600 15px/1.35 var(--body);text-decoration:none;color:var(--ink)}.case-back:hover{color:var(--accent);text-decoration:underline}.mobile-back{display:none}
+.case-content>section{padding:clamp(48px,6vw,96px) clamp(24px,4vw,70px)}.case-content section[id]{scroll-margin-top:82px}.case-introduction{border-bottom:1px solid var(--line)}.case-introduction h1{font-size:clamp(48px,7vw,100px);line-height:.96;letter-spacing:-.055em;margin:0 0 28px}.case-introduction h1 span{display:block;color:var(--accent);font-weight:500;overflow-wrap:anywhere}.case-intro-text{font-size:clamp(18px,1.55vw,22px);line-height:1.55;color:var(--muted);max-width:760px;margin:0 0 36px}.case-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}.case-facts div{border-bottom:1px solid var(--line);padding:16px 16px 16px 0}.case-facts dt{color:var(--muted);font:600 14px/1.35 var(--body);letter-spacing:.05em}.case-facts dd{font:400 16px/1.55 var(--body);margin-top:6px;overflow-wrap:anywhere}.role-detail{display:block;margin-top:8px;color:var(--muted);font-size:14px;line-height:1.55}.case-intro-actions{display:flex;gap:12px;margin-top:24px}.button{min-height:48px;display:inline-flex;align-items:center;justify-content:center;padding:0 18px;font:600 15px/1.35 var(--body);border:1px solid var(--ink);text-decoration:none;background:var(--ink);color:var(--portfolio-bg)}.button:hover{background:var(--accent);border-color:var(--accent);color:white}
+.case-chapter-nav{display:none}.case-content>.project-cover{padding:0 0 32px}.showcase{position:relative;background:#e5f1f6;aspect-ratio:16/9;overflow:hidden}.showcase picture,.showcase img,.showcase video{display:block;width:100%;height:100%;object-fit:cover}.showcase video{position:absolute;inset:0;opacity:0}.showcase.playing video{opacity:1}.showcase-caption{padding:14px clamp(24px,4vw,70px) 0;color:var(--muted);display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;font-size:13px}.mockup-play{border:0;background:transparent;color:var(--ink);font:500 13px/1.35 var(--body);padding:3px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.section-heading{max-width:950px;margin-bottom:32px}.section-heading h2,.result h2,.gallery-heading h2{font-size:clamp(34px,4vw,56px)}.section-heading p,.result p,.gallery-description p{max-width:780px;font-size:18px;line-height:1.55;color:var(--muted);margin:18px 0 0}
+.practice-photo{position:relative;overflow:hidden;background:#e6f2f9}.practice-photo>img{width:100%;aspect-ratio:16/9;object-fit:cover}.practice-photo>div{position:absolute;bottom:22px;right:22px;background:#fff;padding:14px;display:grid;place-items:center;max-width:34%;border-radius:4px}.practice-photo>div img{width:145px}.photo-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.photo-pair img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.architecture{background:var(--pale)}.route-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.route-grid article{background:var(--surface);padding:24px;border:1px solid var(--line);border-top:3px solid #F78F21;min-width:0}.route-grid article>span{display:block;color:#F78F21;font-size:36px;margin-bottom:20px}.route-grid h3{font-size:clamp(22px,2.1vw,30px);margin-bottom:14px}.route-grid p{font-size:16px;line-height:1.55;color:var(--muted)}.gallery-heading{margin-top:clamp(50px,7vw,100px);max-width:100%;margin-bottom:24px}.gallery-description{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}.gallery-description p{margin:18px 0 0;min-width:0;overflow-wrap:anywhere}.gallery-arrows{display:flex;gap:8px;flex-shrink:0}.gallery-arrows button{display:grid;place-items:center;width:48px;height:48px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--ink);cursor:pointer}.gallery-arrows button:hover{border-color:var(--accent);color:var(--accent)}.gallery-arrows svg{width:24px;height:24px}
+.case-screen-rail{display:flex;align-items:flex-start;gap:clamp(16px,2.2vw,28px);width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;padding:8px 0;touch-action:pan-x pan-y}.case-screen-rail::-webkit-scrollbar{display:none}.case-screen-slide{flex:0 0 clamp(230px,32%,325px);min-width:0;margin:0}.case-screen-device{height:auto;aspect-ratio:390/750;width:100%;overflow-y:auto;overflow-x:hidden;background:#fff;border:6px solid #293239;border-radius:26px;scrollbar-width:thin;scrollbar-color:#b9c4c6 transparent;overscroll-behavior-y:auto;touch-action:pan-x pan-y}.case-screen-device img{width:100%;height:auto;user-select:none;pointer-events:none}.case-screen-slide figcaption{padding:14px 0 0;font:600 clamp(17px,2vw,22px)/1.2 var(--body)}
+.subheading{font-size:clamp(23px,3vw,34px);margin:34px 0 20px}.type-specimens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.type-specimen{border:1px solid var(--line);background:var(--surface);padding:24px;min-width:0}.type-specimen>p{font:600 14px/1.35 var(--body);color:var(--accent);margin-bottom:16px}.lora{font-family:Lora,Georgia,serif;letter-spacing:0}.raleway{font-family:Raleway,Arial,sans-serif;letter-spacing:0}.lora-letter{font:500 clamp(74px,8vw,126px)/1.1 Lora,Georgia,serif}.raleway-letter{font:600 clamp(74px,8vw,126px)/1.1 Raleway,Arial,sans-serif}.type-specimen h3{font-size:28px;margin:12px 0}.type-specimen span{display:block;font-size:14px;line-height:1.55;overflow-wrap:anywhere;color:var(--muted)}.type-hierarchy{margin-top:26px;border-top:1px solid var(--line)}.type-hierarchy>div{display:grid;grid-template-columns:minmax(120px,24%) minmax(0,1fr);align-items:baseline;gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}.type-hierarchy>div>span{font-size:14px;color:var(--muted)}.type-hierarchy strong{font-size:clamp(28px,4vw,56px);font-weight:500;line-height:1.15}.type-hierarchy strong.sub{font-size:clamp(22px,2.8vw,36px)}.type-hierarchy p{font-size:17px}.link-example{color:#F78F21;font-weight:600}.color-title{margin-top:48px}.color-specimens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.color-specimen{border:1px solid var(--line);background:var(--surface)}.color-chip{height:120px;background:var(--swatch);color:var(--text);padding:18px;display:flex;align-items:flex-end;font:500 36px/1 Lora,Georgia,serif}.color-info{padding:14px}.color-info h3{font:600 15px/1.35 var(--body);letter-spacing:0;margin-bottom:5px}.copy-color{border:0;background:none;color:var(--muted);padding:0;text-align:left;font-size:14px;cursor:pointer}.copy-color:hover{color:var(--accent)}
+.result{background:var(--pale)}.case-content>.next-project{padding-top:22px;padding-bottom:70px}.next-project a{text-decoration:none;display:block}.next-project-copy{display:flex;gap:20px;justify-content:space-between;align-items:flex-end;border-top:1px solid var(--line);padding:24px 0}.next-project-copy p{color:var(--muted);margin:0 0 12px;font-size:15px}.next-project-copy h2{font-size:clamp(36px,5vw,70px)}.next-project-copy>span{font-size:clamp(36px,5vw,68px);color:var(--accent)}.next-project-cover{overflow:hidden;aspect-ratio:16/8;background:var(--surface)}.next-project-cover img{width:100%;height:100%;object-fit:cover;transition:transform .65s}.next-project a:hover img{transform:scale(1.035)}.next-project a:hover h2{color:var(--accent)}
+.case-contact{padding:clamp(72px,10vw,150px) clamp(20px,4vw,64px);background:#2457f5;color:white;display:grid;grid-template-columns:minmax(0,1.36fr) minmax(0,.64fr);align-items:center;gap:clamp(24px,4vw,60px);min-height:400px}.case-contact h2{font-size:clamp(42px,5.8vw,90px);line-height:.98}.case-contact a{justify-self:end;font:600 clamp(16px,1.65vw,26px)/1.35 var(--body);overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:4px}.case-footer{background:#2457f5;color:white;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:24px clamp(20px,4vw,64px);border-top:1px solid #fff6;font:600 15px/1.4 var(--body)}.case-theme-toggle{margin-left:auto;background:none;border:0;color:white;font:600 23px/1 var(--body);padding:4px 8px;cursor:pointer}
+@media(max-width:1180px){main{grid-template-columns:1fr}.case-sidebar{display:none}.mobile-back{display:inline-block}.case-chapter-nav{display:block;position:sticky;top:var(--case-header-height,73px);z-index:35;background:var(--portfolio-bg);border-bottom:1px solid var(--line);width:100%;min-width:0}.case-chapter-track{display:flex;align-items:stretch;gap:clamp(20px,4vw,36px);padding:0 clamp(20px,6vw,80px);overflow-x:auto;scrollbar-width:none;white-space:nowrap;min-height:48px}.case-chapter-track::-webkit-scrollbar{display:none}.case-chapter-track a{display:flex;align-items:center;position:relative;font-size:14px;color:var(--muted);text-decoration:none}.case-chapter-track a[aria-current]{color:var(--accent);font-weight:600}.case-chapter-track a[aria-current]::after{content:"";position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--accent)}.case-content section[id]{scroll-margin-top:calc(var(--case-header-height,73px) + var(--case-chapter-height,48px) + 8px)}}
+@media(max-width:760px){.case-content>section{padding:48px 20px}.case-introduction h1{font-size:clamp(42px,10.5vw,66px)}.case-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.case-facts div{padding:12px 10px 12px 0}.section-heading h2,.result h2,.gallery-heading h2{font-size:clamp(30px,8vw,42px)}.section-heading{margin-bottom:26px}.showcase{aspect-ratio:4/5}.showcase picture,.showcase img,.showcase video{object-fit:cover;object-position:center}.case-contact{grid-template-columns:1fr;min-height:360px}.case-contact h2{font-size:clamp(38px,9vw,66px)}.case-contact a{font-size:clamp(15px,4.6vw,22px)}.route-grid{grid-template-columns:1fr;gap:12px}.route-grid article{padding:20px}.route-grid article>span{font-size:28px;margin-bottom:12px}.gallery-description{gap:12px}.gallery-description p{font-size:16px}.gallery-arrows{gap:6px}.gallery-arrows button{width:40px;height:40px}.gallery-arrows svg{width:20px;height:20px}.case-screen-rail{gap:14px}.case-screen-slide{flex-basis:76%}.case-screen-device{border-width:5px;border-radius:22px}.case-screen-slide figcaption{font-size:16px}.type-specimens{grid-template-columns:1fr;gap:12px}.type-specimen{padding:18px}.type-hierarchy>div{grid-template-columns:1fr;gap:8px;padding:16px 0}.color-specimens{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.color-chip{height:90px}.practice-photo>div{padding:8px;bottom:10px;right:10px}.photo-pair{gap:8px;margin-top:8px}.case-footer{align-items:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.next-project-cover img{transition:none}}
+.reception-showcase{aspect-ratio:1671/941;background:#e8e8e8}.reception-showcase svg{display:block;width:100%;height:100%}.reception-showcase .tablet-video-holder{width:867px;height:524px;overflow:hidden}.reception-showcase .tablet-video-holder video{position:static;inset:auto;display:block;width:867px;height:524px;object-fit:fill;opacity:0}.reception-showcase.playing .tablet-video-holder video{opacity:1}@media(max-width:760px){.reception-showcase{aspect-ratio:4/3}}
 </style>

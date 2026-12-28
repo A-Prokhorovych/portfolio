@@ -1,8 +1,9 @@
 ---
 import PortfolioWordmark from "./PortfolioWordmark.astro";
 const base = import.meta.env.BASE_URL;
+const { localCaseNav = false } = Astro.props;
 ---
-<header class="case-global-header">
+<header class="case-global-header" data-local-case-nav={localCaseNav?"true":undefined}>
   <PortfolioWordmark href={base} aria-label="PROKHA · Portfolio Startseite" />
   <nav aria-label="Hauptnavigation">
     <a href={`${base}#work`} aria-current="location">Arbeiten</a>
@@ -20,9 +21,10 @@ const base = import.meta.env.BASE_URL;
     let frame=0;
     const sync=()=>{
       frame=0;
+      const hasLocal=header.dataset.localCaseNav==="true"&&innerWidth<=1180;
       const isContact=contact.getBoundingClientRect().top<=header.getBoundingClientRect().bottom+16 || (scrollY>0 && innerHeight+scrollY>=document.documentElement.scrollHeight-4);
       for(const nav of [header.querySelector("nav"),tabs]){
-        nav?.querySelectorAll<HTMLAnchorElement>("a").forEach((a,i)=>{if(i===(isContact?2:0))a.setAttribute("aria-current","location");else a.removeAttribute("aria-current")});
+        nav?.querySelectorAll<HTMLAnchorElement>("a").forEach((a,i)=>{if(i===(isContact?2:hasLocal?-1:0))a.setAttribute("aria-current","location");else a.removeAttribute("aria-current")});
       }
       header.dataset.zone=isContact?"contact":"main";
       tabs.dataset.zone=header.dataset.zone;
@@ -30,6 +32,57 @@ const base = import.meta.env.BASE_URL;
     const q=()=>{if(!frame)frame=requestAnimationFrame(sync)};
     addEventListener("scroll",q,{passive:true});addEventListener("resize",q,{passive:true});sync();
   }
+      // Wordmark shuffle: original typography returns after a brief hover.
+      {
+        const logo=document.querySelector<HTMLAnchorElement>(".case-global-header .portfolio-wordmark");
+        if(logo && header.dataset.localCaseNav==="true"){
+          const mode=window.matchMedia("(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)");
+          const word=logo.textContent?.trim()||"PROKHA";
+          const styles=[
+            ["Georgia,serif","italic","700"],
+            ["Courier New,monospace","normal","700"],
+            ["Arial,sans-serif","italic","400"],
+            ["Times New Roman,serif","normal","700"],
+            ["Space Grotesk,Arial,sans-serif","normal","500"],
+            ["Georgia,serif","normal","400"],
+            ["Arial Black,Arial,sans-serif","normal","900"]
+          ];
+          let timer=0,running=false,armed=true;
+          const reset=()=>{
+            if(timer)window.clearInterval(timer);timer=0;running=false;logo.textContent=word;logo.style.removeProperty("width");logo.classList.remove("logo-shuffle");
+          };
+          const play=()=>{
+            if(!mode.matches||running||!armed)return;
+            armed=false;
+            const node=logo.firstChild;if(!node||node.nodeType!==Node.TEXT_NODE)return;
+            const range=document.createRange(),width=logo.getBoundingClientRect().width;
+            const letters=Array.from(word).map((ch,i)=>{
+              range.setStart(node,i);range.setEnd(node,i+1);
+              const w=range.getBoundingClientRect().width;
+              const el=document.createElement("span");el.textContent=ch;el.className="logo-shuffle-glyph";el.style.width=w+"px";return el;
+            });
+            logo.style.width=width+"px";logo.classList.add("logo-shuffle");logo.replaceChildren(...letters);
+            running=true;let step=0;
+            const frame=()=>{
+              letters.forEach((el,i)=>{
+                if(step>=6+i){el.style.removeProperty("font-family");el.style.removeProperty("font-style");el.style.removeProperty("font-weight");return;}
+                const [family,style,weight]=styles[(step*3+i*5)%styles.length];
+                el.style.fontFamily=family;el.style.fontStyle=style;el.style.fontWeight=weight;
+              });
+              if(++step>12)reset();
+            };
+            frame();timer=window.setInterval(frame,72);
+          };
+          logo.addEventListener("pointerenter",play);
+          logo.addEventListener("pointerleave",e=>{
+            const r=logo.getBoundingClientRect();
+            if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)return;
+            reset();armed=true;
+          });
+          mode.addEventListener("change",()=>{reset();armed=true;});
+        }
+      }
+
 </script>
 <style>
   .case-global-header{position:sticky;top:0;z-index:40;min-height:73px;padding:0 clamp(20px,4vw,64px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:28px;background:rgba(250,250,250,.96);color:#09090b;border-bottom:1px solid #d9d9df;backdrop-filter:blur(16px);font-family:"Space Grotesk",Arial,sans-serif;transition:background .3s,color .3s}
@@ -59,4 +112,5 @@ const base = import.meta.env.BASE_URL;
     :global(html){scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
   }
 @media(prefers-reduced-motion:reduce){:global(html){scroll-behavior:auto!important}}
+  .case-global-header :global(.logo-shuffle-glyph){display:inline-block;text-align:center;vertical-align:baseline;line-height:1;letter-spacing:inherit;color:inherit}
 </style>

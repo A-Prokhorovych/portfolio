@@ -1,0 +1,386 @@
+---
+const { media } = Astro.props;
+const a = (name) => `${media}/ruckbiss-ref/${name}`;
+const topics = [
+  ["Kreuzbiss", "imgContainer4.webp", "imgContainer5.webp"],
+  ["Engstand", "imgContainer6.webp", "imgContainer7.webp"],
+  ["Lückengebiss", "imgContainer8.webp", "imgContainer9.webp"],
+  ["Vorbiss", "imgContainer10.webp", "imgContainer11.webp"],
+  ["Rückbiss", "imgImageRuckbissPhoto.webp", null],
+  ["Offener Biss", "imgContainer12.webp", "imgContainer13.webp"]
+];
+const portraits = [
+ ["Kreuzbiss","imgKreuzbiss-card.webp","#dab917","#fdd72e","kreuzbiss"],
+ ["Engstand","imgEngstand-card.webp","#bf93fb","#bf93fb","engstand"],
+ ["Lückengebiss","imgLuckengebiss-card.webp","#74c0eb","#74c0eb","luckengebiss"],
+ ["Vorbiss","imgVorbiss-card.webp","#fc9dbc","#f99cbb","vorbiss"],
+ ["Rückbiss","imgRuckbiss-card.webp","#a493fa","#a493fa","ruckbiss"],
+ ["Offener Biss","imgOffenerBiss-card.webp","#a9ea73","#88c654","offener-biss"]
+];
+const partners = [
+  ["imgLink.webp", "Deutsche Gesellschaft für Kinder- und Jugendmedizin e.V."],
+  ["imgLink1.webp", "Deutsche Gesellschaft für Zahn-, Mund- und Kieferheilkunde e.V."],
+  ["imgLink2.webp", "Deutsche Gesellschaft für Kieferorthopädie e.V."],
+  ["imgLink3.webp", "Deutsche Gesellschaft für Kosmetische Zahnmedizin e.V."]
+];
+---
+<div class="ruck-demo" id="ruckbiss-demo" data-ruck-demo>
+  <div class="ruck-story" data-ruck-story>
+    <div class="ruck-pin" data-ruck-pin>
+      <div class="ruck-stage" data-ruck-stage>
+    <div class="ruck-pattern" aria-hidden="true">
+      {Array.from({ length: 14 }, (_, row) => <div class="ruck-pattern-row" style={`--row:${row}`}><span>Rückbiss&nbsp; Rückbiss&nbsp; Rückbiss&nbsp; Rückbiss&nbsp; Rückbiss&nbsp; Rückbiss&nbsp; Rückbiss&nbsp; Rückbiss&nbsp; </span><span>Rückbiss&nbsp; Rückbiss&nbsp; Rückbiss&nbsp; Rückbiss&nbsp; Rückbiss&nbsp; Rückbiss&nbsp; Rückbiss&nbsp; Rückbiss&nbsp; </span></div>)}
+    </div>
+    <div class="ruck-portraits" data-ruck-portraits role="group" aria-label="Sechs Behandlungsthemen">
+      {portraits.map(([title,img,color,light,slug],index)=>
+        <a class:list={["ruck-portrait",{"ruck-portrait-rueck":index===4}]} data-ruck-card data-index={index} style={`--tone:${color};--light:${light}`} href={`https://dr-eichenberg.de/${slug}/`} target="_blank" rel="noreferrer" aria-label={`Originalseite ${title} öffnen`}>
+          <img src={a(img)} alt={`Porträt: ${title}`} />
+          <span class="ruck-tint" aria-hidden="true"></span>
+          {index===4 && <>
+            <img class="ruck-color-photo" src={a(img)} alt="" aria-hidden="true" />
+            <img class="ruck-morph-hero" src={a("imgContainer.webp")} alt="" aria-hidden="true" />
+          </>}
+          <span class="ruck-portrait-name">{title}</span>
+        </a>
+      )}
+    </div>
+    <div class="ruck-tablet" aria-label="Scroll-Demonstration der Rückbiss-Seite">
+      <div class="ruck-viewport" data-ruck-viewport>
+        <div class="ruck-page" data-ruck-page aria-hidden="true">
+          <div class="ruck-body">
+            <section class="ruck-intro">
+              <img class="ruck-main-photo" src={a("imgContainer.webp")} alt="" width="1440" height="900" />
+              <h2>Rückbiss</h2>
+              <p class="ruck-lead">Wenn der Unterkiefer im Verhältnis zum Oberkiefer zu weit zurückliegt</p>
+              <p>Von einem Rückbiss spricht man, wenn der Unterkiefer im Wachstum hinter dem Oberkiefer zurückbleibt. Dies beeinflusst nicht nur das Gesichtsprofil, sondern auch die Funktion von Zähnen, Kiefergelenken und Muskulatur.</p>
+              <p>Ein Rückbiss entwickelt sich häufig schleichend während der Wachstumsphase.</p>
+            </section>
+            <section class="ruck-function">
+              <div><h3>Funktion, Atmung und Kiefergelenke im Blick</h3>
+                <p>Ein unbehandelter Rückbiss kann langfristig zu verschiedenen funktionellen Problemen führen, darunter:</p>
+                <ul><li>Fehlbelastung der Kiefergelenke</li><li>Einschränkungen der Kaufunktion</li><li>Verspannungen im Nacken- und Schulterbereich</li><li>ungünstige Mundatmung</li><li>Auswirkungen auf Haltung und Muskelbalance</li></ul>
+                <p>Gerade im Wachstum lassen sich diese Entwicklungen gezielt beeinflussen und stabil korrigieren.</p>
+              </div>
+            </section>
+            <section class="ruck-causes">
+              <h3>Wieso verschieben sich die Zähne?</h3>
+              <p>Ein Rückbiss entsteht häufig durch eine verzögerte Entwicklung des Unterkiefers. Zu den häufigsten Ursachen zählen genetische Veranlagung, Wachstumsstörungen des Kiefers sowie funktionelle Probleme der Mund- und Gesichtsmuskulatur. Auch Mundatmung, eine falsche Zungenlage und frühkindliche Gewohnheiten wie Daumenlutschen können die Kieferentwicklung negativ beeinflussen. Oft wirken mehrere Faktoren gleichzeitig zusammen.</p>
+            </section>
+            <div class="ruck-texture">
+              <img class="ruck-texture-bg" src={a("imgContainer1.webp")} alt="" width="1440" height="1564" />
+              <img class="ruck-texture-top" src={a("ruckbiss-polygon-poster.webp")} alt="" width="1920" height="1080" />
+              <video class="ruck-texture-motion" data-ruck-texture-video data-src={a("ruckbiss-polygon-bg.mp4")} muted loop playsinline preload="none" aria-hidden="true"></video>
+              <section class="ruck-pair">
+                <div><h3>Wachstum gezielt aktivieren</h3><p>Im Kindes- und Jugendalter lässt sich das Wachstum des Unterkiefers gezielt fördern. Je nach Alter, Wachstum und Ausprägung kommen unterschiedliche Behandlungskonzepte zum Einsatz, zum Beispiel:</p>
+                  <ul><li>funktionskieferorthopädische Geräte zur Aktivierung des Unterkiefers</li><li>Steuerung der Kieferlage während der Wachstumsphase</li><li>Kombination aus herausnehmbaren und festen Apparaturen</li><li>spätere Feinkorrektur mit Alignern oder Brackets</li></ul><p>Die Therapie wird individuell an die Entwicklung Ihres Kindes angepasst.</p>
+                </div>
+                <img src={a("imgContainer3.webp")} alt="" width="704" height="1056" />
+              </section>
+              <section class="ruck-pair ruck-reversed">
+                <img src={a("imgImageRuckbiss.webp")} alt="" width="710" height="777" />
+                <div><h3>Harmonische Kieferlage und stabile Funktion</h3><p>Ziel der Rückbissbehandlung ist:</p><ul><li>eine ausgeglichene Kieferrelation</li><li>Entlastung der Kiefergelenke</li><li>Verbesserung der Kaufunktion</li><li>Unterstützung einer physiologischen Atmung</li><li>langfristig stabile funktionelle Ergebnisse</li></ul><p>Frühe Behandlung nutzt natürliche Wachstumsprozesse und kann spätere aufwendige Therapien reduzieren.</p></div>
+              </section>
+              <div class="ruck-related">
+                {topics.map(([title, image, tinted]) => <div class:list={["ruck-related-item", { "selected":title==="Rückbiss" }]}><div class="ruck-related-img"><img src={a(image)} alt="" />{tinted && <img class="ruck-related-tint" src={a(tinted)} alt="" />}</div><span>{title}</span></div>)}
+              </div>
+            </div>
+            <section class="ruck-cta"><div><h3>Wachstum nutzen – Entwicklung begleiten</h3><p>Gerne besprechen wir gemeinsam, ob und wann eine Behandlung für Ihr Kind sinnvoll ist.</p><span class="ruck-cta-button">Beratungstermin unverbindlich vereinbaren</span></div></section>
+          </div>
+          <div class="ruck-site-footer">
+            <div class="ruck-partners">{partners.map(([image, name]) => <div><img src={a(image)} alt="" /><p>{name}</p></div>)}</div>
+            <div class="ruck-footer-links">
+              <div><strong>Startseite</strong><span>Über uns</span><span>Philosophie</span><span>Dr. Eichenberg</span><span>Team</span></div>
+              <div><strong>Kinder &amp; Jugendliche</strong>{topics.map(([name]) => <span>{name}</span>)}</div>
+              <div><strong>Erwachsene KFO</strong><span>Digitale Kieferorthopädie</span><span>Praxislabor</span></div>
+              <div><strong>Service</strong><span>Karriere</span><span>Kontakt</span></div>
+            </div>
+            <div class="ruck-copyright"><span>Copyright by Aksis Werbeagentur 2025</span><span>Impressum &amp; Datenschutz</span></div>
+          </div>
+        </div>
+        <div class="ruck-fixed-header" data-ruck-header aria-hidden="true">
+          <img src={a("imgGroup1.svg")} alt="" width="246" height="48" />
+          <img class="ruck-mobile-menu" src={a("ruckbiss-mobile-menu.svg")} alt="" />
+          <div class="ruck-nav"><span>Über uns ⌄</span><span>Kompetenzen ⌄</span><span>Service</span><span>Karriere</span><span>Kontakt</span><span class="ruck-phone">+49 731 72 30 33</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="ruck-jaw" data-ruck-jaw>
+      <img src={a("imgVideo.webp")} alt="Standbild der Kieferanimation" width="1126" height="720" />
+      <video data-ruck-video data-src={a("ruckbiss-jaw.mp4")} muted playsinline preload="none" aria-label="Originale Rückbiss-Kieferanimation"></video>
+    </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+(() => {
+  const root=document.querySelector('[data-ruck-demo]'); if(!root)return;
+  const story=root.querySelector('[data-ruck-story]'),pin=root.querySelector('[data-ruck-pin]'),stage=root.querySelector('[data-ruck-stage]'),viewport=root.querySelector('[data-ruck-viewport]'),page=root.querySelector('[data-ruck-page]'),header=root.querySelector('[data-ruck-header]'),video=root.querySelector('[data-ruck-video]'),cards=[...root.querySelectorAll('[data-ruck-card]')],tablet=root.querySelector('.ruck-tablet'),jaw=root.querySelector('[data-ruck-jaw]'),pattern=root.querySelector('.ruck-pattern'),textureVideo=root.querySelector('[data-ruck-texture-video]');
+  if(!story||!pin||!stage||!viewport||!page||!header||!video||cards.length!==6)return;
+  const pref=matchMedia('(prefers-reduced-motion: reduce)'),mobile=matchMedia('(max-width:760px)');
+  const baseWidth=()=>mobile.matches?402:1440;root.classList.toggle('is-mobile',mobile.matches);
+  const clamp=(n,min=0,max=1)=>Math.max(min,Math.min(max,n)),mix=(a,b,t)=>a+(b-a)*t,ease=t=>{t=clamp(t);return t*t*(3-2*t)};
+  const sequence=[-1,0,1,2,3,4,5,4];
+  const names=['Kreuzbiss','Engstand','Lückengebiss','Vorbiss','Rückbiss','Offener Biss'];
+  let scale=1,travel=0,raf=0,latest=0,loaded=false;
+  const hero=page.querySelector('.ruck-main-photo');
+  const measure=()=>{root.classList.toggle('is-mobile',mobile.matches);scale=viewport.clientWidth/baseWidth();
+    if(scale>0 && hero){const heroHeight=mobile.matches?567:Math.max(890,Math.ceil(viewport.clientHeight/scale-header.offsetHeight));const value=heroHeight+'px';if(hero.style.height!==value)hero.style.height=value;}
+    travel=Math.max(0,page.offsetHeight*scale-viewport.clientHeight);header.style.transform='scale('+scale+')';schedule()};
+  const seek=progress=>{
+    latest=clamp(progress);
+    page.style.transform='translate3d(0,'+(-travel*latest)+'px,0) scale('+scale+')';
+    if(Number.isFinite(video.duration)&&video.duration>0){
+      const target=video.duration*latest;
+      if(Math.abs(video.currentTime-target)>.012) video.currentTime=target;
+    }
+    root.dataset.progress=latest.toFixed(5);
+  };
+  const rects=(selected,w,h)=>{
+    const pad=w*.095,gap=Math.max(3,w*.008),available=w-2*pad-5*gap;
+    const spread=selected<0?available/6:available*.58;
+    let x=pad;
+    return cards.map((_,i)=>{
+      const active=i===selected, width=selected<0?spread:active?spread:(available-spread)/5;
+      const height=h*(active?.70:.49),top=selected<0?8:Math.max(8,(h-height)*.5-h*.12),rect=[x,top,width,height];
+      x+=width+gap;return rect;
+    });
+  };
+  const setRect=(el,r)=>{el.style.left=r[0]+'px';el.style.top=r[1]+'px';el.style.width=Math.max(0,r[2])+'px';el.style.height=Math.max(0,r[3])+'px'};
+  const render=()=>{
+    raf=0;
+    const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;
+    const pinTop=parseFloat(getComputedStyle(pin).top)||80;
+    const range=Math.max(1,story.offsetHeight-pin.offsetHeight);
+    const progress=clamp((pinTop-story.getBoundingClientRect().top)/range);
+    root.dataset.storyProgress=progress.toFixed(5);
+    if(pref.matches){root.dataset.phase='reduced';root.classList.add('is-reduced');cards.forEach(c=>c.tabIndex=0);page.style.zoom=String(scale);page.style.transform='none';page.style.opacity='1';return;}
+    page.style.zoom='1';
+    root.classList.remove('is-reduced');
+    const cardEnd=.49,growEnd=.625,revealEnd=.66,morphEnd=.70;
+    let selected=-1,phase='portraits',morph=0,frameReveal=0,scroll=0;
+    const tabletRect=[w*.114,h*.05,w*.772,h*.90];setRect(tablet,tabletRect);
+    if(progress<cardEnd){
+      const sequencePosition=progress/cardEnd*(sequence.length-1);
+      const ix=Math.min(sequence.length-2,Math.floor(sequencePosition)),fraction=sequencePosition-ix;
+      const t=ease(clamp(fraction/.70)),a=rects(sequence[ix],w,h),b=rects(sequence[ix+1],w,h);
+      selected=t>.5?sequence[ix+1]:sequence[ix];
+      cards[4].style.setProperty('--color-reveal',String(mix(sequence[ix]===4?1:0,sequence[ix+1]===4?1:0,t)));
+      cards.forEach((card,i)=>{setRect(card,a[i].map((n,j)=>mix(n,b[i][j],t)));card.style.opacity='1';card.style.zIndex=i===selected?'4':'2';card.classList.toggle('is-current',i===selected);card.style.pointerEvents='auto';card.tabIndex=0;});
+    }else{
+      morph=ease(clamp((progress-cardEnd)/(growEnd-cardEnd)));
+      frameReveal=ease(clamp((progress-growEnd)/(revealEnd-growEnd)));
+      phase=progress<morphEnd?'morph':'tablet';selected=4;cards[4].style.setProperty('--color-reveal','1');
+      const a=rects(4,w,h);
+      cards.forEach((card,i)=>{
+        if(i===4){
+          // The original Figma portrait grows directly into the tablet window.
+          const targetScale=Math.max(0,viewport.clientWidth/baseWidth());
+          const vr=viewport.getBoundingClientRect(),sr=stage.getBoundingClientRect();
+          const heroDisplayHeight=(hero?.offsetHeight||890)*targetScale;
+          const gutter=mobile.matches?0:8;const inner=[vr.left-sr.left+gutter*targetScale,vr.top-sr.top+header.offsetHeight*targetScale,(baseWidth()-gutter*2)*targetScale,Math.min(heroDisplayHeight,viewport.clientHeight-header.offsetHeight*targetScale)];
+          setRect(card,a[i].map((n,j)=>mix(n,inner[j],morph)));
+          card.style.zIndex='5';card.style.opacity=frameReveal>=1?'0':'1';
+          card.style.clipPath='none';
+          card.style.setProperty('--hero-alpha',String(ease((morph-.50)/.35)));
+          card.style.setProperty('--hero-render-height',mix(a[i][3],heroDisplayHeight,morph)+'px');
+          card.style.borderRadius=mix(8,4,morph)+'px';
+          card.style.setProperty('--label-alpha',String(1-morph));
+        }else{setRect(card,a[i]);card.style.opacity=String(1-ease(morph*1.6));card.style.zIndex='2';}
+        card.style.pointerEvents='none';card.tabIndex=-1;
+      });
+      if(progress>=morphEnd)scroll=clamp((progress-morphEnd)/(1-morphEnd));
+    }
+    if(progress<cardEnd)cards.forEach(card=>{card.style.borderRadius='8px';card.style.clipPath='none';card.style.setProperty('--label-alpha','1');card.style.setProperty('--hero-alpha','0');card.style.removeProperty('--hero-render-height')});
+    root.classList.toggle('has-selection',selected>=0);root.dataset.phase=phase;root.dataset.topic=selected<0?'all':names[selected];
+    pattern.style.opacity=String(morph);
+    pattern.style.setProperty('--shift',(-scroll*140)+'px');
+    // The native page is completely concealed until the portrait reaches its final size.
+    // Then the frame appears, followed by a single pixel-aligned swap to the real hero.
+    tablet.style.opacity=String(frameReveal);
+    page.style.opacity=frameReveal>=1?'1':'0';
+    tablet.style.borderColor='#2a3637';
+    jaw.style.opacity=String(ease(scroll/.045));
+    root.classList.toggle('is-tablet',progress>=morphEnd);
+    if(progress>.53&&!loaded){loaded=true;video.src=video.dataset.src;video.load();}
+    seek(scroll);
+    if(textureVideo){
+      const textureRect=textureVideo.getBoundingClientRect(),viewRect=viewport.getBoundingClientRect(),stageRect=stage.getBoundingClientRect();
+      const visible=progress>=morphEnd&&!mobile.matches&&!pref.matches&&!document.hidden&&stageRect.bottom>0&&stageRect.top<innerHeight&&textureRect.bottom>viewRect.top&&textureRect.top<viewRect.bottom;
+      if(visible){if(!textureVideo.getAttribute('src'))textureVideo.src=textureVideo.dataset.src;textureVideo.muted=true;if(textureVideo.paused)textureVideo.play().catch(()=>{});}
+      else if(!textureVideo.paused)textureVideo.pause();
+    }
+  };
+  const schedule=()=>{if(!raf)raf=requestAnimationFrame(render)};
+  video.addEventListener('loadedmetadata',()=>{root.classList.add('has-video');seek(latest)});
+  video.addEventListener('error',()=>root.classList.remove('has-video'));
+  const resize=new ResizeObserver(measure);resize.observe(stage);resize.observe(viewport);resize.observe(page);
+  if(document.fonts?.ready)document.fonts.ready.then(measure);
+  addEventListener('scroll',schedule,{passive:true});addEventListener('resize',measure,{passive:true});
+  pref.addEventListener('change',()=>{root.classList.toggle('is-reduced',pref.matches);measure()});
+  mobile.addEventListener('change',measure);document.addEventListener('visibilitychange',schedule);
+  if(textureVideo)textureVideo.addEventListener('playing',()=>textureVideo.classList.add('is-playing'));
+  if(pref.matches)root.classList.add('is-reduced');
+  measure();
+})();
+</script>
+
+<style>
+.ruck-demo{margin:0;scroll-margin-top:100px}
+.ruck-caption{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding-bottom:22px}
+.ruck-caption h3{margin:0 0 9px;font-size:clamp(28px,3vw,40px);line-height:1.04}
+.ruck-caption p{color:#bcbec6;margin:0;font:400 16px/1.5 "Space Grotesk",sans-serif;max-width:680px}
+.ruck-toggle{border:1px solid #fff8;background:none;color:white;white-space:nowrap;min-height:44px;padding:8px 16px;font:500 14px/1.3 "Space Grotesk",sans-serif;cursor:pointer}
+.ruck-toggle:hover{background:#fff;color:#2a3637}
+.ruck-stage{position:relative;isolation:isolate;overflow:hidden;background:#a493fa;aspect-ratio:1986/2046;width:min(100%,85vh);margin-inline:auto;container-type:inline-size}
+.ruck-pattern{position:absolute;left:50%;top:50%;width:255%;height:230%;transform:translate(-50%,-50%) rotate(30deg);display:grid;align-content:center;gap:0;pointer-events:none;z-index:-1;overflow:hidden}
+.ruck-pattern-row{display:flex;width:max-content;white-space:nowrap;color:#2a3637;font:600 clamp(34px,10.05cqw,128px)/1.20 Inter,Arial,sans-serif;letter-spacing:-.02em;animation:ruck-drift 25s linear infinite paused}
+.ruck-pattern-row:nth-child(even){margin-left:-1.6em}
+.ruck-stage.is-running .ruck-pattern-row{animation-play-state:running}
+@keyframes ruck-drift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ruck-tablet{position:absolute;left:9.75%;top:8.95%;width:72.51%;height:85.83%;border:clamp(4px,.9vw,11px) solid #2a3637;border-radius:clamp(8px,2vw,24px);background:white;overflow:hidden;box-shadow:0 14px 40px #1f164722}
+.ruck-viewport{position:relative;width:100%;height:100%;overflow:hidden;background:white}
+.ruck-page,.ruck-fixed-header{position:absolute;top:0;left:0;width:1440px;transform-origin:top left;color:#2a3637;font-family:Inter,Arial,sans-serif;letter-spacing:normal;box-sizing:border-box}
+.ruck-page{background:white;will-change:transform}
+.ruck-page *,.ruck-fixed-header *{box-sizing:border-box}
+.ruck-page img{display:block;max-width:none}
+.ruck-body{padding-top:92px}
+.ruck-body h2,.ruck-body h3,.ruck-body p,.ruck-body ul{color:#2a3637;font-family:Inter,Arial,sans-serif;letter-spacing:-.02em}
+.ruck-body h2{margin:0;font-weight:600;font-size:100px;line-height:110px}
+.ruck-body h3{margin:0 0 16px;font-weight:600;font-size:64px;line-height:1.1}
+.ruck-body p,.ruck-body li{font-size:20px;line-height:32px;font-weight:400;letter-spacing:0;margin:0 0 12px}
+.ruck-body ul{margin:16px 0;padding-left:40px}
+.ruck-body li{margin-bottom:10px}
+.ruck-body .ruck-lead{font-size:32px;line-height:38.4px;margin:0 0 16px;letter-spacing:-.02em}
+.ruck-intro{padding:0 8px}
+.ruck-intro p{max-width:1017px}.ruck-intro .ruck-lead{max-width:1400px}
+.ruck-intro .ruck-main-photo{width:1424px;height:890px;object-fit:cover;border-radius:8px;margin:0 0 16px}
+.ruck-function{padding:128px 8px 96px;min-height:620px}
+.ruck-function>div{width:704px}
+.ruck-causes{padding:0 8px 96px}
+.ruck-texture{position:relative;overflow:hidden;isolation:isolate;padding:96px 8px}
+.ruck-texture-bg,.ruck-texture-top{position:absolute;left:0;width:1440px;z-index:-1;object-fit:cover}
+.ruck-texture-bg{top:0;height:100%}
+.ruck-texture-top{top:0;height:960px}
+.ruck-texture-motion{position:absolute;left:0;top:0;width:1440px;height:960px;object-fit:cover;z-index:-1;opacity:0;pointer-events:none}.ruck-texture-motion.is-playing{opacity:1}
+.ruck-pair{display:grid;grid-template-columns:704px 704px;gap:16px;align-items:center;margin-bottom:96px}
+.ruck-pair>img{width:704px;height:774px;object-fit:cover;border-radius:8px}
+.ruck-pair>div{padding:0 22px 0 0}
+.ruck-reversed>div{padding:0 0 0 22px}
+.ruck-related{display:grid;grid-template-columns:repeat(6,224px);gap:16px;justify-content:center}
+.ruck-related-item{font-size:20px;text-align:center;padding:0 0 16px;background:#fff;border-radius:8px;overflow:hidden}
+.ruck-related-img{position:relative;height:200px}
+.ruck-related-img img{width:224px;height:200px;object-fit:cover}
+.ruck-related-tint{position:absolute;inset:0;opacity:.5}
+.ruck-related-item.selected{outline:2px solid #a493fa;outline-offset:-2px}
+.ruck-related-item span{display:block;margin-top:14px}
+.ruck-cta{padding:96px 8px 64px;min-height:570px}
+.ruck-cta>div{max-width:860px}
+.ruck-cta-button{display:inline-flex;align-items:center;background:#00c3e5;padding:20px 24px;color:#2a3637;border-radius:8px;font-size:25px;margin-top:25px}
+.ruck-site-footer{color:#2a3637;font:400 18px/1.5 Inter,Arial,sans-serif}
+.ruck-partners{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:end;background:#f7f7f7;padding:40px 16px}
+.ruck-partners div{text-align:center}.ruck-partners img{margin:0 auto 10px;max-width:151px;height:56px;object-fit:contain}
+.ruck-partners p{font-size:16px;margin:0}
+.ruck-footer-links{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:42px 32px;background:#00c3e5}
+.ruck-footer-links div{display:grid;align-content:start;gap:8px}
+.ruck-footer-links strong,.ruck-footer-links span{font-size:20px;line-height:1.4}
+.ruck-copyright{display:flex;justify-content:space-between;padding:18px 32px;background:#2a3637;color:white;font-size:15px}
+.ruck-fixed-header{height:92px;background:#fff;display:flex;gap:20px;align-items:center;justify-content:space-between;padding:12px 8px;z-index:3;box-shadow:0 2px 6px #0000000a}
+.ruck-fixed-header>img{width:auto;height:auto;flex:none}.ruck-fixed-header .ruck-mobile-menu{display:none}
+.ruck-nav{display:flex;align-items:center;gap:27px;font:400 15px/1.3 Inter,Arial,sans-serif;white-space:nowrap}
+.ruck-phone{border:1px solid #2372c7;border-radius:6px;padding:15px 20px;font-weight:600}
+.ruck-jaw{position:absolute;left:70.25%;top:70.5%;width:24%;aspect-ratio:1126/720;border-radius:clamp(4px,.7vw,10px);overflow:hidden;background:#fafafa;box-shadow:0 10px 24px #241c5030;z-index:2}
+.ruck-jaw img,.ruck-jaw video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.ruck-jaw video{opacity:0}.ruck-demo.has-video .ruck-jaw video{opacity:1}
+.ruck-demo-footer{display:flex;justify-content:space-between;gap:14px;align-items:center;margin-top:15px;color:#bcbec6;font-size:14px}
+.ruck-demo-footer a{color:white;text-decoration:none}.ruck-demo-footer a:hover{text-decoration:underline}
+@media(max-width:760px){.ruck-caption{align-items:flex-start;flex-direction:column;gap:16px}.ruck-caption p{font-size:15px}.ruck-pattern-row{font-size:clamp(28px,10.05cqw,70px)}.ruck-tablet{left:6.5%;width:78%;height:86%}.ruck-jaw{left:68%;width:28%;top:70%}.ruck-demo-footer{align-items:flex-start;flex-direction:column}.ruck-toggle{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.ruck-pattern-row{animation:none!important}}
+
+/* One pinned scroll narrative: overview, six individual portraits, morph, tablet. */
+.ruck-story{height:470svh;position:relative}
+.ruck-pin{position:sticky;top:clamp(78px,11vh,116px);width:100%;margin-inline:auto}
+.ruck-story .ruck-stage{height:auto;aspect-ratio:16/9;width:100%;max-height:calc(100svh - 160px);margin:0;overflow:hidden;background:transparent;isolation:isolate;border-radius:8px}
+.ruck-story .ruck-pattern{opacity:0;background:#a493fa;z-index:-1;overflow:visible}
+.ruck-story .ruck-pattern-row{animation:none;transform:translateX(var(--shift,0px));font-size:clamp(50px,7.8cqw,150px)}
+.ruck-demo.is-tablet .ruck-pattern-row{animation:ruck-story-drift 34s linear infinite}
+@keyframes ruck-story-drift{from{transform:translateX(var(--shift,0px))}to{transform:translateX(calc(var(--shift,0px) - 50%))}}
+.ruck-portraits{position:absolute;inset:0;pointer-events:none}
+.ruck-portrait{container-type:inline-size;position:absolute;display:block;overflow:hidden;border-radius:8px;background:var(--tone);isolation:isolate;color:#fff;text-decoration:none;pointer-events:auto}
+.ruck-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;mix-blend-mode:multiply;display:block}
+.ruck-tint{position:absolute;inset:0;background:var(--light);mix-blend-mode:soft-light;pointer-events:none}
+.ruck-portrait-rueck>img:first-child{filter:grayscale(1);mix-blend-mode:multiply}.ruck-portrait-rueck .ruck-color-photo{mix-blend-mode:normal;opacity:var(--color-reveal,0);pointer-events:none}.ruck-portrait-rueck .ruck-morph-hero{mix-blend-mode:normal;opacity:var(--hero-alpha,0);height:var(--hero-render-height,100%);object-position:center;pointer-events:none}
+.ruck-portrait-name{position:absolute;bottom:7px;left:8px;right:5px;font:600 clamp(11px,12cqw,28px)/1.07 Poppins,Arial,sans-serif;letter-spacing:-.03em;color:white;text-shadow:0 1px 5px #0001;overflow-wrap:anywhere;hyphens:auto;opacity:var(--label-alpha,1)}
+.ruck-portrait-rueck .ruck-portrait-name{border-radius:3px;background:#7e6adc;padding:3px}
+.ruck-portrait:focus-visible{outline:3px solid white;outline-offset:-3px}
+.ruck-story .ruck-tablet{box-sizing:border-box;opacity:0;z-index:3;left:10.5%;top:4.5%;width:77%;height:91%;border:clamp(5px,.9vw,14px) solid #2a3637;border-radius:clamp(10px,2vw,26px);box-shadow:none;background:white}
+.ruck-story .ruck-jaw{opacity:0;z-index:6;left:75%;top:67%;width:24%;background:#fafafa}
+.ruck-story-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--muted);padding-top:10px;font:400 14px/1.35 "Space Grotesk",sans-serif}
+.ruck-story-skip{border:0;background:transparent;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font:inherit;min-height:44px}
+.ruck-story-skip:hover{color:var(--ink)}
+.ruck-demo-footer{padding-top:12px;color:var(--muted)}.ruck-demo-footer a{color:var(--ink)}
+@media(max-width:760px){
+ .ruck-story{height:445svh}
+ .ruck-pin{top:72px}
+ .ruck-story .ruck-stage{height:min(58svh,490px);aspect-ratio:auto;max-height:calc(100svh - 200px)}
+ .ruck-portrait-name{font-size:clamp(9px,19cqw,15px);left:3px;right:2px;bottom:5px;overflow-wrap:anywhere}
+ .ruck-portrait.is-current .ruck-portrait-name{font-size:clamp(15px,12cqw,20px);left:7px;right:4px;overflow-wrap:normal}
+ .ruck-demo.has-selection .ruck-portrait:not(.is-current) .ruck-portrait-name{opacity:0}
+ .ruck-story .ruck-jaw{left:69%;width:29%;top:72%}
+ .ruck-story-controls{font-size:12px}
+ .ruck-story .ruck-tablet{border-width:5px}
+}
+.ruck-demo.is-reduced .ruck-story{height:auto}
+.ruck-demo.is-reduced .ruck-pin{position:relative;top:0}
+.ruck-demo.is-reduced .ruck-stage{height:auto;max-height:none;aspect-ratio:auto;display:flex;flex-direction:column;gap:18px;background:transparent;overflow:visible}
+.ruck-demo.is-reduced .ruck-portraits{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;pointer-events:auto}
+.ruck-demo.is-reduced .ruck-portrait{position:relative;inset:auto!important;width:auto!important;height:clamp(110px,22vw,230px)!important;opacity:1!important;pointer-events:auto!important}
+.ruck-demo.is-reduced .ruck-pattern,.ruck-demo.is-reduced .ruck-jaw,.ruck-demo.is-reduced .ruck-story-controls{display:none}
+.ruck-demo.is-reduced .ruck-tablet{position:relative;inset:auto!important;width:100%!important;height:clamp(290px,55vw,550px)!important;opacity:1!important}
+.ruck-demo.is-reduced .ruck-viewport{overflow:auto}
+.ruck-demo.is-reduced .ruck-page{position:relative;transform-origin:top left}
+.ruck-demo.is-reduced .ruck-fixed-header{display:none}
+
+/* Responsive treatment screen, derived from the genuine 402 px mobile treatment design. */
+.ruck-demo.is-mobile .ruck-page,.ruck-demo.is-mobile .ruck-fixed-header{width:402px;font-family:Poppins,Arial,sans-serif}
+.ruck-demo.is-mobile .ruck-fixed-header{height:78px;background:rgba(255,255,255,.97);padding:0 10px}
+.ruck-demo.is-mobile .ruck-fixed-header>img:first-child{width:207.174px;height:40px;filter:brightness(0) saturate(100%) invert(38%) sepia(95%) saturate(1262%) hue-rotate(186deg) brightness(91%) contrast(93%)}
+.ruck-demo.is-mobile .ruck-fixed-header .ruck-mobile-menu{display:block;width:48px;height:64px}
+.ruck-demo.is-mobile .ruck-nav{display:none}
+.ruck-demo.is-mobile .ruck-body{padding-top:78px;font-family:Poppins,Arial,sans-serif}
+.ruck-demo.is-mobile .ruck-body h2,.ruck-demo.is-mobile .ruck-body h3,.ruck-demo.is-mobile .ruck-body p,.ruck-demo.is-mobile .ruck-body li{font-family:Poppins,Arial,sans-serif;letter-spacing:normal;color:#2a3637}
+.ruck-demo.is-mobile .ruck-intro{position:relative;padding:0 8px 0}
+.ruck-demo.is-mobile .ruck-intro .ruck-main-photo{width:402px;height:567px;max-width:none;margin:0 -8px 32px;border-radius:0;object-fit:cover;object-position:center}
+.ruck-demo.is-mobile .ruck-intro h2{position:absolute;top:480px;left:10px;font-size:64px;line-height:1.1;color:white;font-weight:600;letter-spacing:-.02em;margin:0;text-shadow:0 1px 5px #0001}
+.ruck-demo.is-mobile .ruck-body h3{font-size:32px;line-height:1.1;letter-spacing:-.02em;margin:0 0 16px}
+.ruck-demo.is-mobile .ruck-body p,.ruck-demo.is-mobile .ruck-body li{font-size:14px;line-height:1.6;margin:0 0 12px}
+.ruck-demo.is-mobile .ruck-intro .ruck-lead{font-size:21px;line-height:1.4;font-style:italic;letter-spacing:-.02em;margin-bottom:26px}
+.ruck-demo.is-mobile .ruck-function{padding:64px 8px 0;min-height:0}
+.ruck-demo.is-mobile .ruck-function>div,.ruck-demo.is-mobile .ruck-pair>div{width:auto;padding:0}
+.ruck-demo.is-mobile .ruck-body ul{padding-left:22px;margin:12px 0 16px}
+.ruck-demo.is-mobile .ruck-causes{padding:64px 8px}
+.ruck-demo.is-mobile .ruck-texture{padding:64px 8px}
+.ruck-demo.is-mobile .ruck-texture-bg,.ruck-demo.is-mobile .ruck-texture-top{width:402px;object-fit:cover}
+.ruck-demo.is-mobile .ruck-texture-motion{display:none}
+.ruck-demo.is-mobile .ruck-pair{display:flex;flex-direction:column;gap:24px;align-items:stretch;margin-bottom:64px}
+.ruck-demo.is-mobile .ruck-pair>img{width:386px;height:auto;max-height:490px;object-fit:cover}
+.ruck-demo.is-mobile .ruck-related{grid-template-columns:repeat(2,1fr);gap:10px;justify-content:stretch}
+.ruck-demo.is-mobile .ruck-related-item{font-size:14px;padding-bottom:10px}
+.ruck-demo.is-mobile .ruck-related-img{height:155px}
+.ruck-demo.is-mobile .ruck-related-img img{width:100%;height:155px}
+.ruck-demo.is-mobile .ruck-cta{padding:64px 8px 40px;min-height:0}
+.ruck-demo.is-mobile .ruck-cta-button{font-size:16px;line-height:1.2;padding:17px 18px;margin-top:16px}
+.ruck-demo.is-mobile .ruck-site-footer{font-family:Poppins,Arial,sans-serif}
+.ruck-demo.is-mobile .ruck-partners{grid-template-columns:repeat(2,1fr);padding:24px 12px;gap:20px}
+.ruck-demo.is-mobile .ruck-partners img{max-width:110px;height:48px}
+.ruck-demo.is-mobile .ruck-partners p{font-size:10px;line-height:1.4}
+.ruck-demo.is-mobile .ruck-footer-links{grid-template-columns:1fr 1fr;gap:20px;padding:24px 12px}
+.ruck-demo.is-mobile .ruck-footer-links strong,.ruck-demo.is-mobile .ruck-footer-links span{font-size:13px}
+.ruck-demo.is-mobile .ruck-copyright{font-size:10px;padding:14px 12px;gap:8px}
+@media(max-width:1180px){
+.ruck-pin{top:calc(var(--case-header-height,73px) + var(--case-chapter-height,48px) + 10px)}
+.ruck-story .ruck-stage{max-height:calc(100svh - var(--case-header-height,73px) - var(--case-chapter-height,48px) - 30px)}
+}
+@media(max-width:760px){.ruck-story .ruck-stage{max-height:calc(100svh - var(--case-header-height,64px) - var(--case-chapter-height,48px) - 100px)}}
+</style>

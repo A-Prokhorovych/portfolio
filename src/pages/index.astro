@@ -63,15 +63,14 @@ const focusSections = [
         ],
       },
       {
-        label: "ADHS Ulm",
-        preview: `${base}projects/adhs-ulm/adhs-figma-poster.webp`,
-        previewVideo: `${base}projects/adhs-ulm/adhs-figma-preview.mp4`,
+        label: "Lerntherapie für ADHS",
+        preview: `${base}projects/adhs-ulm/v7/startseite-poster.webp`,
+        previewVideo: `${base}projects/adhs-ulm/v7/startseite.mp4`,
         meta: "Webdesign für eine Praxis für Lerntherapie und Elternberatung.",
         href: `${base}projects/adhs-ulm/`,
         actions: [
           ["Case", `${base}projects/adhs-ulm/`, false],
           ["Website", "https://adhs-ulm.de/", true],
-          ["Figma", "https://www.figma.com/design/gPuYzENEiLhXCIJqrBHXH2/ADHS.view?node-id=0-1", true],
         ],
       },
       {
@@ -175,7 +174,7 @@ const focusSections = [
 
 ];
 
-const featuredLabels = ["Kleine Zecke. Große Fragen.", "Dr. Eichenberg", "Dr. Langhammer", "MAKS-Therapie", "Gymera", "ADHS Ulm", "Ulmer Schatzkiste", "Welcome to Bukhta", "Edim Doma"];
+const featuredLabels = ["Kleine Zecke. Große Fragen.", "Dr. Eichenberg", "Dr. Langhammer", "MAKS-Therapie", "Gymera", "Lerntherapie für ADHS", "Ulmer Schatzkiste", "Welcome to Bukhta", "Edim Doma"];
 const allProjects = focusSections.flatMap(section => section.items.map(item => ({ ...item, category: section.title })));
 const featuredProjects = featuredLabels.map(label => allProjects.find(item => item.label === label)).filter(Boolean);
 const campaignLabels = ["Green Ray Astratomat", "Djadja Vanja", "Biotta", "Panasonic", "Agama Brand"];
@@ -1993,3 +1992,4 @@ const brands = [
   }
   @media(max-width:374px){.contact footer>div{gap:10px}}
 </style>
+

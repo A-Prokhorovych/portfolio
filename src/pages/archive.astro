@@ -64,9 +64,10 @@ const featuredProjects = [
     category: "Eigenprojekt · Informationsdesign",
     image: `${base}projects/zecken-preview/makro-full-walk.jpg`,
     video: `${base}projects/zecken-preview/makro-full-walk.mp4`,
-    url: `${base}zecken/`,
+    url: `${base}projects/zecken/`,
+    websiteUrl: `${base}zecken/`,
     internal: true,
-    actionLabel: "Interaktive Website",
+    actionLabel: "Projektinfo ansehen",
     description: "Zehn interaktive Kapitel über Lebenszyklus, Lebensraum und Schutz. Eine illustrierte Zecke bewegt sich mit der Scrollbewegung durch den Feldführer.",
   },
   {
@@ -121,7 +122,7 @@ const featuredProjects = [
     title: "Lerntherapie für ADHS",
     year: "2024",
     category: "Healthcare",
-    image: `${base}projects/adhs-ulm/v7/startseite-poster.webp`,
+    image: `${base}projects/adhs-ulm/v7/adhs-second-slide.webp`,
     url: `${base}projects/adhs-ulm/`,
     description: "Webdesign für eine Praxis für Lerntherapie: ein freundlicher Einstieg, klare Schwerpunkte und ein kurzer Weg zur Beratung.",
     internal: true,
@@ -601,7 +602,7 @@ const process = [
         <div class="project-grid">
           {projects.map((project, index) => (
             <article class={`project-card ${index >= visibleProjectCount ? "is-hidden" : ""}`} data-project-card data-project-year={project.year} data-project-category={slugify(project.category)} data-project-search={slugify(`${project.title} ${project.category} ${project.url}`)} data-project-compact={compactSlug(`${project.title} ${project.category} ${project.url}`)}>
-              <a href={project.figmaUrl ?? project.url} target={project.figmaUrl || !project.internal ? "_blank" : undefined} rel={project.figmaUrl || !project.internal ? "noreferrer" : undefined}>
+              <a href={project.internal ? project.url : project.figmaUrl ?? project.url} target={!project.internal ? "_blank" : undefined} rel={!project.internal ? "noreferrer" : undefined}>
                 {["PROKHA Designsystem", "Zeckenprävention", "Ulmer Schatzkiste"].includes(project.title) && project.video ? (
                   <div class="hover-video-cover" data-hover-preview>
                     <img src={project.image} alt={`${project.title} Vorschau`} loading="lazy" />
@@ -631,10 +632,11 @@ const process = [
                   <p class="meta">{project.year} · {project.category}</p>
                   <h3>{project.title}</h3>
                   <p>{project.description}</p>
-                  <span>{project.actionLabel ?? (project.internal ? "Case Study ansehen" : "Live ansehen")}</span>
+                  <span>{project.internal ? "Projektinfo ansehen" : project.actionLabel ?? "Live ansehen"}</span>
                 </div>
               </a>
-              {project.figmaUrl && <a class="archive-case-link" href={project.url}>Case Study ansehen ↗</a>}
+              {project.internal && project.figmaUrl && <a class="archive-case-link" href={project.figmaUrl} target="_blank" rel="noreferrer">Figma ansehen ↗</a>}
+              {project.internal && "websiteUrl" in project && project.websiteUrl && <a class="archive-case-link" href={project.websiteUrl}>Website erleben ↗</a>}
             </article>
           ))}
         </div>

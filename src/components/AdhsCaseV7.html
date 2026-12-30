@@ -199,7 +199,10 @@
  .individual-motion video{object-fit:cover}
  .adhs-focus.original-clip{place-items:end center;padding:0;margin:0}
  .adhs-focus.original-clip .prototype-media{width:100%;aspect-ratio:4/3;max-height:100%;border-radius:0}
- .adhs-focus.dark,.adhs-focus.strategy,.adhs-focus.concentration{margin:0}.adhs-focus.profile .adhs-profile-scene>img{transform:translateX(-22px)}
+ .adhs-focus.dark,.adhs-focus.strategy,.adhs-focus.concentration{margin:0}
+ /* Preserve the complete original portrait on touch-sized layouts. */
+ .adhs-focus.profile .adhs-profile-scene>img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;transform:none}
+ .adhs-focus.profile .adhs-profile-sheet{width:54%;right:3%}
  .adhs-focus.dark{padding:18px}
  .adhs-focus.concentration{padding:14px 20px 20px}
 }

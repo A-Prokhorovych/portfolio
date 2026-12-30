@@ -1,0 +1,155 @@
+import { readFile, readdir, writeFile, mkdir } from "node:fs/promises";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { parse } from "parse5";
+import postcss from "postcss";
+
+const BASE = "/portfolio/";
+const ASSET = "shared/prokha-case-footer";
+const walk = (n, out = []) => {
+  if (n.tagName) out.push(n);
+  for (const child of n.childNodes || []) walk(child, out);
+  return out;
+};
+const attr = (node, name) => node.attrs?.find(a => a.name === name)?.value;
+const hasClass = (node, cls) => (attr(node, "class") || "").split(/\s+/).includes(cls);
+const location = node => node.sourceCodeLocation;
+const source = (html, node) => html.slice(location(node).startOffset, location(node).endOffset);
+
+// Keep exactly the rules that style the homepage contact block and its controls.
+// The homepage's compiled scope attributes are retained on the shared markup.
+const footerSelector = /(?:\.contact(?:\b|-)|\.theme-toggle|\.theme-(?:moon|sun)|\.hero-field|\.control-arrow|\.magnetic-text)/;
+function footerStyles(container) {
+  const target = postcss.root();
+  for (const n of container.nodes || []) {
+    if (n.type === "rule") {
+      const selectors = n.selectors.filter(s => footerSelector.test(s));
+      if (selectors.length) { const clone = n.clone(); clone.selectors = selectors; target.append(clone); }
+    } else if (n.type === "atrule" && n.name === "media") {
+      const sub = footerStyles(n);
+      if (sub.nodes.length) { const clone = n.clone({ nodes: [] }); clone.append(sub.nodes); target.append(clone); }
+    }
+  }
+  return target;
+}
+
+// Existing modern case pages contain a theme-only prefix before their sidebar
+// navigation code. Retire that prefix without touching the navigation logic.
+const oldThemePrefix = /const root=document\.documentElement,media=matchMedia\("\(prefers-color-scheme: dark\)"\),toggle=document\.querySelector\("\.case-theme-toggle"\);let manual=null;function apply\(\)\{[^}]*\}toggle\.addEventListener\("click",\(\)=>\{[^}]*\}\);media\.addEventListener\("change",\(\)=>\{[^}]*\}\);apply\(\);(?=const links=)/g;
+const fallbackMarker = '<meta name="prokha-case-theme-fallback" content="true">';
+function transformCase(html, footer, cssLink, jsLink, fontLink, supportsTheme) {
+  const nodes = walk(parse(html, { sourceCodeLocationInfo: true }));
+  const main = nodes.find(n => n.tagName === "main");
+  const head = nodes.find(n => n.tagName === "head");
+  if (!main?.sourceCodeLocation || !head?.sourceCodeLocation?.endTag) throw new Error("Case missing main/head");
+  const existing = nodes.filter(n =>
+    attr(n, "id") === "contact" || (n.tagName === "footer" && n.parentNode?.tagName === "body"));
+  if (existing.some(n => !location(n))) throw new Error("Cannot determine existing footer position");
+  const sorted = existing.sort((a,b) => location(a).startOffset-location(b).startOffset);
+  // A nested old footer is removed with its enclosing contact section, if any.
+  const ranges = [];
+  for (const n of sorted) {
+    const l=location(n);
+    if (!ranges.some(r=>l.startOffset>=r.start && l.endOffset<=r.end))
+      ranges.push({start:l.startOffset,end:l.endOffset});
+  }
+  const pos = ranges.length ? ranges[0].start : location(main).endOffset;
+  const footerBlock = "\n" + footer + "\n" + jsLink + "\n";
+  const edits = ranges.map((r,i)=>({...r,replacement:i===0?footerBlock:""}));
+  if (!ranges.length) edits.push({start:pos,end:pos,replacement:footerBlock});
+  const fontPresent = nodes.some(n=>n.tagName==="link" &&
+    (attr(n,"href")||"").includes("family=Archivo") && (attr(n,"href")||"").includes("Space+Grotesk"));
+  const headPos=head.sourceCodeLocation.endTag.startOffset;
+  edits.push({start:headPos,end:headPos,replacement:(fontPresent?"":fontLink)+cssLink+(supportsTheme?"":fallbackMarker)});
+  edits.sort((a,b)=>b.start-a.start);
+  let result=html;
+  for(const edit of edits) result=result.slice(0,edit.start)+edit.replacement+result.slice(edit.end);
+  // The legacy event binding would overwrite the new SVG icons. Preserve the
+  // separate sidebar synchronization in the same inline script.
+  if(result.includes('toggle=document.querySelector(".case-theme-toggle")')){
+    const prior=result;
+    result=result.replace(oldThemePrefix,"");
+    if(prior===result || result.includes('toggle=document.querySelector(".case-theme-toggle")'))
+      throw new Error("Unrecognized legacy theme handler; refusing to publish duplicate handlers");
+  }
+  const after=walk(parse(result,{sourceCodeLocationInfo:true}));
+  const contacts=after.filter(n=>attr(n,"id")==="contact");
+  if(contacts.length!==1 || !hasClass(contacts[0],"prokha-shared-footer") ||
+    after.filter(n=>hasClass(n,"theme-toggle")).length!==1)
+    throw new Error("Footer validation failed");
+  return result;
+}
+
+export default function prokhaCaseFooter(){
+  return {
+    name:"prokha-case-footer",
+    hooks:{
+      "astro:build:done":async({dir,logger})=>{
+        const out=fileURLToPath(dir);
+        const home=await readFile(join(out,"index.html"),"utf8");
+        const nodes=walk(parse(home,{sourceCodeLocationInfo:true}));
+        const original=nodes.find(n=>attr(n,"id")==="contact");
+        if(!original || !hasClass(original,"contact")) throw new Error("Homepage footer missing");
+        const footer=source(home,original).replace(/class="contact section"/,'class="contact section prokha-shared-footer"');
+        if(!footer.includes("prokha-shared-footer") || !footer.includes("theme-moon") || !footer.includes("theme-sun"))
+          throw new Error("Homepage contact design changed unexpectedly");
+        const fonts=nodes.find(n=>n.tagName==="link"&&(attr(n,"href")||"").includes("family=Archivo")&&(attr(n,"href")||"").includes("Space+Grotesk"));
+        if(!fonts) throw new Error("Homepage font link missing");
+        const cssParts=[];
+        for(const node of nodes){
+          const href=attr(node,"href")||"";
+          if(node.tagName==="link"&&attr(node,"rel")==="stylesheet"&&href.startsWith(BASE)&&href.endsWith(".css")){
+            cssParts.push(await readFile(join(out,href.slice(BASE.length)),"utf8"));
+          }else if(node.tagName==="style")cssParts.push(node.childNodes?.map(x=>x.value||"").join("")||"");
+        }
+        let css=cssParts.map(part=>footerStyles(postcss.parse(part)).toString()).join("\n");
+        if(!css.includes(".contact")||!css.includes(".theme-toggle"))throw new Error("Homepage contact styles not found");
+        css+=`
+/* Shared shell: scope typography and spacing to the portfolio contact block. */
+.prokha-shared-footer#contact{--accent:#2457f5;--body:"Space Grotesk",Arial,sans-serif;--display:"Archivo",Arial,sans-serif;--control-font:15px;--control-height:48px;--control-weight:600;position:relative;isolation:isolate;overflow:hidden;display:block;width:100%;max-width:none;margin:0;padding:0 0 32px;border-top:1px solid rgba(255,255,255,.25);background:#2457f5;color:#fff;font-family:var(--body);-webkit-font-smoothing:antialiased;scroll-margin-top:72px}
+.prokha-shared-footer,.prokha-shared-footer *{box-sizing:border-box}
+.prokha-shared-footer#contact a{color:inherit;text-decoration:none}
+.prokha-shared-footer#contact h2{color:#fff;font-family:var(--display);font-weight:600;letter-spacing:-.055em;line-height:.98}
+.prokha-shared-footer#contact footer{background:transparent;color:#fff;width:auto;max-width:none;min-height:0;border-bottom:0;border-left:0;border-right:0}
+.prokha-shared-footer#contact footer>p{margin:0;color:#fff;line-height:1.35;font-size:12px}
+.prokha-shared-footer#contact footer a{color:#fff}
+.prokha-shared-footer#contact .contact-address{text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+.prokha-shared-footer#contact .contact-button:focus-visible,.prokha-shared-footer#contact a:focus-visible,.prokha-shared-footer#contact button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.prokha-shared-footer#contact .contact .contact-field{pointer-events:none}
+@media(max-width:760px){.prokha-shared-footer#contact footer>p{display:none}.prokha-shared-footer#contact footer>div{width:100%;display:flex;flex-wrap:nowrap;gap:16px;align-items:center}.prokha-shared-footer#contact footer>div>a{white-space:nowrap;flex-shrink:0}.prokha-shared-footer#contact .theme-toggle{margin-left:auto;flex-shrink:0}}
+@media(max-width:374px){.prokha-shared-footer#contact footer>div{gap:10px}}
+/* Legacy case templates use the same neutral palette in dark mode. Leave
+   project imagery, color-coded sections and project-specific CSS untouched. */
+:root[data-prokha-footer-theme-fallback][data-theme="dark"]{color-scheme:dark;--bg:#18191c;--paper:#202125;--surface:#202125;--ink:#f4f3f0;--muted:#bcbec6;--line:#45464c;--rule:#45464c;--ocean:#f4f3f0;--soft:#282c38}
+:root[data-prokha-footer-theme-fallback][data-theme="dark"] body{background:#18191c;color:#f4f3f0}
+:root[data-prokha-footer-theme-fallback][data-theme="dark"] .site-header,:root[data-prokha-footer-theme-fallback][data-theme="dark"] .case-sidebar{background:#18191c;color:#f4f3f0;border-color:#45464c}
+:root[data-prokha-footer-theme-fallback][data-theme="dark"] .button.dark{background:#f4f3f0;color:#18191c}
+`;
+        const sharedDir=join(out,"shared");
+        await mkdir(sharedDir,{recursive:true});
+        await writeFile(join(out,ASSET+".css"),css);
+        const cssLink=`<link rel="stylesheet" href="${BASE+ASSET}.css">`;
+        const jsLink=`<script defer src="${BASE+ASSET}.js"></script>`;
+        let count=0;
+        for(const entry of await readdir(join(out,"projects"),{withFileTypes:true})){
+          if(!entry.isDirectory())continue;
+          const path=join(out,"projects",entry.name,"index.html");
+          let html;
+          try{html=await readFile(path,"utf8")}catch(e){if(e.code==="ENOENT")continue;throw e}
+          const caseNodes=walk(parse(html,{sourceCodeLocationInfo:true}));
+          let caseCss=caseNodes.filter(n=>n.tagName==="style").map(n=>n.childNodes?.map(x=>x.value||"").join("")||"").join("\n");
+          for(const node of caseNodes){
+            const href=attr(node,"href")||"";
+            if(node.tagName==="link"&&attr(node,"rel")==="stylesheet"&&href.startsWith(BASE)&&href.endsWith(".css")){
+              try{caseCss+="\n"+await readFile(join(out,href.slice(BASE.length)),"utf8")}catch(e){if(e.code!=="ENOENT")throw e}
+            }
+          }
+          const supportsTheme=/data-theme[^{}]*dark/.test(caseCss);
+          try{const updated=transformCase(html,footer,cssLink,jsLink,source(home,fonts),supportsTheme);await writeFile(path,updated);count++;}
+          catch(e){throw new Error(`Footer for ${entry.name}: ${e.message}`)}
+        }
+        logger.info(`Unified homepage footer on ${count} case pages`);
+      }
+    }
+  }
+}

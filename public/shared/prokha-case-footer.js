@@ -30,7 +30,12 @@
     } catch {
     }
     apply(saved === "dark" || saved === "light" ? saved === "dark" : system.matches);
-    button?.addEventListener("click", () => apply(root.dataset.theme !== "dark", true));
+    button?.addEventListener("click", () => {
+      apply(root.dataset.theme !== "dark", true);
+      if (location.hash) history.replaceState(history.state,"",location.pathname+location.search);
+      window.scrollTo({top:0,left:0,behavior:"instant"});
+      document.querySelector(".site-header a, .case-global-header a")?.focus({preventScroll:true});
+    });
     system.addEventListener("change", () => {
       try {
         localStorage.removeItem("prokha-theme");

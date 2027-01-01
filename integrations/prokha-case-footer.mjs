@@ -129,7 +129,7 @@ export default function prokhaCaseFooter(){
         await mkdir(sharedDir,{recursive:true});
         await writeFile(join(out,ASSET+".css"),css);
         const cssLink=`<link rel="stylesheet" href="${BASE+ASSET}.css">`;
-        const jsLink=`<script defer src="${BASE+ASSET}.js"></script>`;
+        const jsLink=`<script defer src="${BASE+ASSET}.js?v=theme-top-1"></script>`;
         let count=0;
         for(const entry of await readdir(join(out,"projects"),{withFileTypes:true})){
           if(!entry.isDirectory())continue;

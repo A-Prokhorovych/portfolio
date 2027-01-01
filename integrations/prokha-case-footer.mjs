@@ -77,6 +77,53 @@ function transformCase(html, footer, cssLink, jsLink, fontLink, supportsTheme) {
   if(contacts.length!==1 || !hasClass(contacts[0],"prokha-shared-footer") ||
     after.filter(n=>hasClass(n,"theme-toggle")).length!==1)
     throw new Error("Footer validation failed");
+  return normalizeCaseControls(result);
+}
+
+
+/* Normalize portfolio controls only, leaving media and artwork intact. */
+const UI_PATHS = {
+  left:"M20 12H5m6-6-6 6 6 6", right:"M4 12h15m-6-6 6 6-6 6",
+  up:"M12 20V5m-6 6 6-6 6 6", down:"M12 4v15m-6-6 6 6 6-6",
+  external:"M6 18 18 6M8 6h10v10", close:"M6 6 18 18M18 6 6 18",
+  prev:"M14.5 6.5 9 12l5.5 5.5", next:"M9.5 6.5 15 12l-5.5 5.5"
+};
+const uiSvg = (kind, extra="") => '<svg class="prokha-ui-arrow'+(extra?' '+extra:'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="'+UI_PATHS[kind]+'"></path></svg>';
+const uiText = n => n.nodeName==="#text" ? (n.value||"") : (n.childNodes||[]).map(uiText).join("");
+const uiGlyphs = {"←":"left","→":"right","↑":"up","↓":"down","↗":"external","‹":"prev","›":"next","×":"close"};
+const uiTextNodes = (n, out=[]) => {
+  if(n.tagName==="svg"||n.tagName==="img"||n.tagName==="picture")return out;
+  if(n.nodeName==="#text"){out.push(n);return out;}
+  for(const c of n.childNodes||[])uiTextNodes(c,out);
+  return out;
+};
+function normalizeCaseControls(html) {
+  const nodes=walk(parse(html,{sourceCodeLocationInfo:true})), edits=[];
+  const add=(start,end,replacement)=>{if(Number.isInteger(start)&&Number.isInteger(end)&&end>=start)edits.push({start,end,replacement});};
+  for(const n of nodes.filter(n=>n.tagName==="a"||n.tagName==="button")){
+    const l=location(n);if(!l?.startTag||!l?.endTag)continue;
+    const c=attr(n,"class")||"";
+    const prev=n.tagName==="button"&&(attr(n,"data-gallery-prev")!==undefined||attr(n,"data-archive-prev")!==undefined||/(?:^|\s)(?:c-prev|sk-prev)(?:\s|$)/.test(c));
+    const next=n.tagName==="button"&&(attr(n,"data-gallery-next")!==undefined||attr(n,"data-archive-next")!==undefined||/(?:^|\s)(?:c-next|sk-next)(?:\s|$)/.test(c));
+    if(prev||next){add(l.startTag.endOffset,l.endTag.startOffset,uiSvg(prev?"prev":"next","prokha-carousel-symbol"));continue;}
+    const close=n.tagName==="button"&&(/(?:schließ|schliess|close)/i.test(attr(n,"aria-label")||"")||/(?:^|\s)(?:close|modal-close|case-runner-close)(?:\s|$)/.test(c));
+    // Replace edge glyphs in action labels, not arrows used within sentences.
+    for(const t of uiTextNodes(n)){
+      const loc=location(t);if(!loc)continue;
+      let raw=html.slice(loc.startOffset,loc.endOffset);
+      const old=raw;
+      raw=raw.replace(/^(\s*)([←→↑↓↗‹›×])(?=\s|$)/,(m,space,g)=>g==="×"&&!close?m:space+uiSvg(uiGlyphs[g]));
+      raw=raw.replace(/([←→↑↓↗‹›×])(\s*)$/,(m,g,space)=>g==="×"&&!close?m:uiSvg(uiGlyphs[g])+space);
+      if(raw!==old)add(loc.startOffset,loc.endOffset,raw);
+    }
+    // Existing small diagonal SVGs are the same navigation icon at a different scale.
+    for(const svg of walk(n,[]).filter(x=>x.tagName==="svg"&&hasClass(x,"ext-arrow"))){
+      const sl=location(svg);if(sl)add(sl.startOffset,sl.endOffset,uiSvg("external","ext-arrow"));
+    }
+  }
+  edits.sort((a,b)=>b.start-a.start||b.end-a.end);
+  let result=html,last=html.length;
+  for(const e of edits){if(e.end>last)continue;result=result.slice(0,e.start)+e.replacement+result.slice(e.end);last=e.start;}
   return result;
 }
 
@@ -124,6 +171,16 @@ export default function prokhaCaseFooter(){
 :root[data-prokha-footer-theme-fallback][data-theme="dark"] body{background:#18191c;color:#f4f3f0}
 :root[data-prokha-footer-theme-fallback][data-theme="dark"] .site-header,:root[data-prokha-footer-theme-fallback][data-theme="dark"] .case-sidebar{background:#18191c;color:#f4f3f0;border-color:#45464c}
 :root[data-prokha-footer-theme-fallback][data-theme="dark"] .button.dark{background:#f4f3f0;color:#18191c}
+
+/* PROKHA: actual action icons use the same rounded paths as the style guide. */
+.prokha-ui-arrow{display:inline-block;width:18px;height:18px;vertical-align:-.18em;flex:none;pointer-events:none}
+.case-back .prokha-ui-arrow,.back .prokha-ui-arrow{width:16px;height:16px}
+:root :is(.gallery-arrows,.carousel-controls,.film-controls,.sk-archive-controls)>button{display:inline-grid!important;place-items:center!important;width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;padding:0!important;border-radius:4px!important;box-sizing:border-box;border:1px solid var(--line,var(--rule,#d9d9df))!important;background:transparent!important;color:var(--ink,currentColor)!important;flex:0 0 auto}
+:root :is(.gallery-arrows,.carousel-controls,.film-controls,.sk-archive-controls)>button:hover,:root :is(.gallery-arrows,.carousel-controls,.film-controls,.sk-archive-controls)>button[aria-pressed="true"]{border-color:#2457f5!important;color:#2457f5!important}
+:root :is(.gallery-arrows,.carousel-controls,.film-controls,.sk-archive-controls)>button>svg{width:18px!important;height:18px!important;display:block;margin:auto}
+:root :is(.carousel-controls,.sk-archive-controls)>button[aria-pressed]>svg{width:15px!important;height:15px!important}
+:root :is(.carousel-controls,.sk-archive-controls) button[aria-pressed] svg path[fill="currentColor"],:root :is(.carousel-controls,.sk-archive-controls) button[aria-pressed] svg[fill="currentColor"] path{stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:650px),(pointer:coarse){:root :is(.gallery-arrows,.carousel-controls,.film-controls,.sk-archive-controls)>button{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important}}
 `;
         const sharedDir=join(out,"shared");
         await mkdir(sharedDir,{recursive:true});

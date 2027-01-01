@@ -1,0 +1,3617 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="https://a-prokhorovych.github.io/portfolio/favicon.svg" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content="Gymera Fitness Tech Case Study - Product Website, App UI und Design Kit von Andrii Prokhorovych." />
+    <title>Gymera Product Design - Andrii Prokhorovych</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap"><style>
+  :root {
+    color-scheme: light;
+    --bg: #eef4fb;
+    --paper: #fff;
+    --ink: #05070a;
+    --muted: #607080;
+    --line: rgba(5, 7, 10, .12);
+    --accent: #9f5cff;
+    --blue: #3189ff;
+    --signal: #98ff44;
+    --cloud: #edf5ff;
+    --radius: 8px;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  p, h1, h2, h3, h4, dl, dd, figure, ul { margin: 0; }
+  ul { list-style: none; padding: 0; }
+  img, video { display: block; max-width: 100%; }
+  button { font: inherit; }
+  [hidden] { display: none !important; }
+
+  .site-header {
+    align-items: center;
+    background: rgba(238, 244, 251, .92);
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    gap: 24px;
+    grid-template-columns: 1fr auto 1fr;
+    left: 0;
+    padding: 20px clamp(20px, 4vw, 72px);
+    position: sticky;
+    right: 0;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: blur(18px);
+  }
+
+  .brand {
+    align-items: center;
+    display: inline-flex;
+    font-size: 28px;
+    font-weight: 900;
+    gap: 10px;
+    justify-self: start;
+  }
+  .back-link { font-size: 14px; font-weight: 800; }
+  .back-link span { margin-right: 8px; }
+  .button {
+    align-items: center;
+    border: 1px solid var(--ink);
+    border-radius: var(--radius);
+    display: inline-flex;
+    font-size: 14px;
+    font-weight: 800;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 24px;
+  }
+  .button.light { background: transparent; }
+  .button.small { justify-self: end; min-height: 42px; }
+  .header-actions { display: flex; gap: 8px; justify-self: end; }
+  .edit-page {
+    background: transparent !important;
+    border-color: rgba(5, 7, 10, .18) !important;
+    color: rgba(5, 7, 10, .46) !important;
+  }
+
+  main {
+    display: grid;
+    grid-template-columns: minmax(280px, 25vw) minmax(0, 1fr);
+    min-width: 0;
+    transition: grid-template-columns .42s cubic-bezier(.16, 1, .3, 1);
+  }
+  body.case-nav-collapsed main {
+    grid-template-columns: 0 minmax(0, 1fr);
+  }
+  .case-sidebar {
+    align-content: space-between;
+    background: var(--paper);
+    border-right: 1px solid var(--line);
+    display: grid;
+    gap: 44px;
+    height: calc(100vh - 83px);
+    padding: clamp(36px, 4vw, 64px) clamp(24px, 3vw, 48px);
+    position: sticky;
+    top: 83px;
+    overflow: hidden;
+    transition: opacity .28s ease, transform .42s cubic-bezier(.16, 1, .3, 1), visibility .28s ease;
+  }
+  body.case-nav-collapsed .case-sidebar {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-20px);
+    visibility: hidden;
+  }
+  .case-content {
+    min-width: 0;
+    overflow: hidden;
+  }
+  .eyebrow {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: .08em;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+  .gymera-mark {
+    align-items: center;
+    background: #fff;
+    display: inline-flex;
+    margin-bottom: 32px;
+    min-height: 46px;
+    padding: 0;
+    width: min(100%, 230px);
+  }
+  .gymera-mark img {
+    height: auto;
+    width: 100%;
+  }
+  h1 { font-size: clamp(25px, 2.25vw, 38px); hyphens: auto; line-height: 1.08; overflow-wrap: anywhere; }
+  h2 { font-size: clamp(32px, 4.5vw, 68px); line-height: 1.02; max-width: 940px; }
+  .intro, .section-copy > p:last-child, .result-copy > p {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.7;
+    margin-top: 22px;
+  }
+  dl { border-top: 1px solid var(--line); }
+  dl div { border-bottom: 1px solid var(--line); display: flex; gap: 18px; justify-content: space-between; padding: 11px 0; }
+  dt { color: var(--muted); font-size: 12px; font-weight: 800; text-transform: uppercase; }
+  dd { font-size: 13px; font-weight: 800; text-align: right; }
+  nav { display: grid; gap: 10px; }
+  nav a { color: var(--muted); font-size: 12px; font-weight: 800; text-transform: uppercase; }
+  nav a:hover { color: var(--ink); }
+
+  .case-content > section { border-bottom: 1px solid var(--line); padding: clamp(56px, 7vw, 110px) clamp(24px, 6vw, 100px); }
+  .hero {
+    background: #05070a;
+    min-height: calc(100vh - 83px);
+    padding: 0 !important;
+  }
+  .hero-copy { display: grid; gap: 28px; grid-template-columns: 1fr minmax(260px, 420px); margin-bottom: 58px; }
+  .hero-copy .eyebrow { grid-column: 1 / -1; }
+  .hero-copy p:last-child { align-self: end; color: var(--muted); font-size: 17px; line-height: 1.7; }
+  .hero-media, .wide-frame {
+    background: var(--ink);
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: var(--radius);
+    box-shadow: 0 26px 80px rgba(42, 59, 88, .18);
+    overflow: hidden;
+  }
+  .hero-media img { aspect-ratio: 21 / 9; object-fit: cover; object-position: center; width: 100%; }
+  .hero-3d {
+    position: relative;
+    min-height: min(68vh, 720px);
+    background:
+      radial-gradient(circle at 72% 24%, rgba(210, 236, 241, .16), transparent 22%),
+      radial-gradient(circle at 48% 84%, rgba(142, 232, 222, .14), transparent 28%),
+      linear-gradient(180deg, #060909, #010202);
+    isolation: isolate;
+  }
+  .hero-3d::after {
+    background: linear-gradient(180deg, transparent, rgba(1, 2, 2, .68));
+    bottom: 0;
+    content: "";
+    height: 32%;
+    left: 0;
+    pointer-events: none;
+    position: absolute;
+    right: 0;
+    z-index: 2;
+  }
+  #gymera-hero-canvas {
+    display: block;
+    height: min(68vh, 720px);
+    min-height: 520px;
+    position: relative;
+    width: 100%;
+    z-index: 1;
+  }
+  .hero-3d-fallback {
+    display: none;
+    inset: 0;
+    height: 100%;
+    object-fit: cover;
+    object-position: 72% center;
+    opacity: .86;
+    position: absolute;
+    width: 100%;
+    z-index: 0;
+  }
+  .hero-3d-copy {
+    bottom: 56px;
+    color: #fff;
+    left: clamp(22px, 4vw, 48px);
+    max-width: 420px;
+    position: absolute;
+    text-shadow: 0 20px 54px rgba(0, 0, 0, .95);
+    z-index: 3;
+  }
+  .hero-3d-copy strong {
+    display: block;
+    font-size: clamp(28px, 4vw, 56px);
+    font-weight: 950;
+    letter-spacing: -.03em;
+    line-height: .96;
+    margin-top: 10px;
+  }
+  .hero-3d-kicker {
+    color: rgba(190, 255, 248, .78);
+    display: block;
+    font-size: 11px;
+    font-weight: 950;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+  .hero-3d.is-fallback #gymera-hero-canvas {
+    display: none;
+  }
+  .hero-3d.is-fallback .hero-3d-fallback {
+    display: block;
+  }
+  .hero-sequence {
+    aspect-ratio: auto;
+    background: #010202;
+    contain: layout paint;
+    min-height: calc(100vh - 83px);
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .hero-sequence::before {
+    background:
+      linear-gradient(90deg, #000 0%, rgba(0, 0, 0, .86) 4%, transparent 15%, transparent 85%, rgba(0, 0, 0, .86) 96%, #000 100%),
+      linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .78) 14%, transparent 42%, rgba(0, 0, 0, .42) 100%);
+    content: "";
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+    z-index: 4;
+  }
+  .hero-sequence-bg {
+    background:
+      radial-gradient(ellipse at 24% 76%, rgba(159, 92, 255, .22), transparent 26%),
+      radial-gradient(ellipse at 72% 76%, rgba(26, 210, 214, .2), transparent 27%),
+      radial-gradient(circle at 50% 24%, rgba(49, 137, 255, .1), transparent 31%),
+      linear-gradient(180deg, #000 0%, #030506 52%, #000 100%);
+    inset: 0;
+    position: absolute;
+    z-index: 0;
+  }
+  .hero-sequence-bg::before {
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, .02), transparent 34%),
+      radial-gradient(ellipse at 50% 88%, rgba(255, 255, 255, .07), transparent 36%);
+    content: "";
+    inset: 0;
+    opacity: .86;
+    position: absolute;
+  }
+  .hero-sequence-bg::after {
+    background:
+      linear-gradient(90deg, rgba(0, 0, 0, .92), rgba(0, 0, 0, .68) 30%, transparent 54%, rgba(0, 0, 0, .82)),
+      linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .92) 18%, transparent 46%, rgba(0, 0, 0, .84));
+    content: "";
+    inset: 0;
+    position: absolute;
+  }
+  .hero-media .hero-sequence-logo,
+  .hero-media .hero-sequence-video,
+  .hero-media .hero-sequence-frame {
+    aspect-ratio: auto;
+    max-width: none;
+    position: absolute;
+  }
+  .hero-media .hero-sequence-logo {
+    filter: brightness(0) invert(1);
+    height: auto;
+    left: 50%;
+    opacity: .06;
+    top: 34%;
+    transform: translate(-50%, -50%);
+    width: min(78%, 900px);
+    z-index: 1;
+  }
+  .hero-media .hero-sequence-video {
+    bottom: 0;
+    display: block;
+    height: 100%;
+    left: 0;
+    object-fit: cover;
+    object-position: center bottom;
+    width: 100%;
+    z-index: 3;
+  }
+  .hero-media .hero-sequence-frame {
+    bottom: 0;
+    height: 100%;
+    left: 0;
+    object-fit: cover;
+    object-position: center bottom;
+    width: 100%;
+    z-index: 2;
+  }
+  .hero-sequence.is-video-ready .hero-sequence-frame {
+    display: none;
+  }
+  .hero-sequence-copy {
+    color: #fff;
+    left: clamp(20px, 4vw, 48px);
+    max-width: min(48vw, 760px);
+    position: absolute;
+    text-shadow: 0 18px 50px rgba(0, 0, 0, .92);
+    top: clamp(26px, 5vw, 68px);
+    z-index: 5;
+  }
+  .hero-sequence-copy h2 {
+    color: #fff;
+    display: block;
+    font-size: clamp(38px, 5.3vw, 82px);
+    font-weight: 950;
+    letter-spacing: 0;
+    line-height: .92;
+    margin-top: 16px;
+    max-width: 820px;
+  }
+  .hero-sequence-copy p {
+    color: rgba(255, 255, 255, .58);
+    font-size: clamp(15px, 1.4vw, 19px);
+    line-height: 1.6;
+    margin-top: 22px;
+    max-width: min(34vw, 560px);
+  }
+  .hero-sequence-kicker {
+    color: rgba(190, 255, 248, .78);
+    display: block;
+    font-size: 11px;
+    font-weight: 950;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+  .hero-sequence-caption,
+  .hero-media > span:not(.hero-sequence-kicker),
+  figcaption {
+    color: rgba(255, 255, 255, .82);
+    display: block;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: .08em;
+    padding: 16px 18px;
+    text-transform: uppercase;
+  }
+  .hero-sequence-caption {
+    background: linear-gradient(90deg, rgba(0, 0, 0, .72), rgba(0, 0, 0, .08));
+    bottom: 0;
+    left: 0;
+    position: absolute;
+    right: 0;
+    z-index: 4;
+  }
+
+  .reel-section {
+    background:
+      radial-gradient(circle at 82% 10%, rgba(152, 255, 68, .16), transparent 28%),
+      linear-gradient(135deg, #05070a, #121b2b);
+    color: #fff;
+  }
+  .brief-section {
+    background: #fff;
+    align-items: start;
+    display: grid;
+    gap: 28px;
+    grid-template-columns: minmax(0, .92fr) minmax(360px, .8fr);
+  }
+  .brief-constraints-section {
+    background: #f7faff;
+  }
+  .brief-source-video {
+    background:
+      linear-gradient(#f7faff, #edf3fb) padding-box,
+      linear-gradient(135deg, rgba(5, 7, 10, .16), rgba(49, 137, 255, .18)) border-box;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    box-shadow: 0 24px 70px rgba(42, 59, 88, .1);
+    margin-top: 0;
+    max-width: none;
+    overflow: hidden;
+    padding: 10px;
+  }
+  .brief-source-video video {
+    aspect-ratio: 680 / 382;
+    background: #05070a;
+    border-radius: 5px;
+    display: block;
+    filter: grayscale(1) contrast(.92) brightness(.86);
+    object-fit: cover;
+    width: 100%;
+  }
+  .brief-source-video figcaption {
+    background: transparent;
+    color: rgba(5, 7, 10, .56);
+    padding: 14px 8px 4px;
+  }
+  .brief-grid {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: 44px;
+  }
+  .brief-grid article,
+  .source-grid article,
+  .immersion-grid article {
+    border-radius: var(--radius);
+    min-width: 0;
+  }
+  .brief-grid article {
+    background: var(--cloud);
+    border: 1px solid rgba(49, 137, 255, .16);
+    min-height: 250px;
+    padding: 24px;
+  }
+  .brief-grid h3,
+  .source-grid h3,
+  .immersion-grid h3 {
+    font-size: 21px;
+    line-height: 1.12;
+  }
+  .brief-grid p,
+  .source-grid p,
+  .immersion-grid p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.58;
+    margin-top: 18px;
+  }
+  .product-render-section {
+    background:
+      radial-gradient(circle at 82% 12%, rgba(49, 137, 255, .12), transparent 28%),
+      linear-gradient(180deg, #fff 0%, #eef4fb 100%);
+  }
+  .asset-method-section {
+    background: #fff;
+  }
+  .rescue-showcase {
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: 0 26px 80px rgba(42, 59, 88, .12);
+    margin-top: 48px;
+    overflow: hidden;
+    padding: clamp(14px, 2vw, 24px);
+  }
+  .rescue-artifact-grid {
+    background: #fff;
+    display: grid;
+    gap: clamp(10px, 1.5vw, 18px);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .rescue-artifact-grid img {
+    aspect-ratio: 4 / 3;
+    background: #f5f7fb;
+    border: 1px solid rgba(42, 59, 88, .12);
+    border-radius: 6px;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+    object-position: center;
+    padding: clamp(10px, 1.6vw, 22px);
+    width: 100%;
+  }
+  .rescue-showcase figcaption {
+    background: #fff;
+    color: rgba(5, 7, 10, .68);
+    padding: 18px 4px 0;
+  }
+  .render-gallery {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: minmax(0, 1.35fr) minmax(280px, .65fr);
+    margin-top: 48px;
+  }
+  .render-gallery figure {
+    background: #05070a;
+    border: 1px solid rgba(5, 7, 10, .12);
+    border-radius: var(--radius);
+    box-shadow: 0 26px 80px rgba(42, 59, 88, .16);
+    overflow: hidden;
+  }
+  .render-gallery figure:not(.render-main) img {
+    aspect-ratio: 4 / 3;
+  }
+  .render-main {
+    grid-row: span 2;
+  }
+  .render-main img {
+    aspect-ratio: 4 / 3;
+  }
+  .render-gallery img {
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    width: 100%;
+  }
+  .render-main img {
+    object-position: 72% center;
+  }
+  .product-proof {
+    margin-top: 18px;
+  }
+  .motor-system-section {
+    background:
+      radial-gradient(circle at 18% 18%, rgba(159, 92, 255, .18), transparent 28%),
+      radial-gradient(circle at 82% 22%, rgba(80, 237, 220, .18), transparent 30%),
+      linear-gradient(145deg, #05070a 0%, #0b111b 52%, #05070a 100%);
+    color: #fff;
+  }
+  .motor-system-section .section-copy > p:last-child {
+    color: rgba(255, 255, 255, .68);
+  }
+  .motor-system-stage {
+    align-items: stretch;
+    display: grid;
+    gap: 18px;
+    grid-template-columns: minmax(0, 1.28fr) minmax(260px, .72fr);
+    margin-top: 48px;
+  }
+  .motor-video-frame {
+    background:
+      linear-gradient(#071018, #05070a) padding-box,
+      linear-gradient(135deg, rgba(80, 237, 220, .6), rgba(159, 92, 255, .42), rgba(49, 137, 255, .5)) border-box;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    box-shadow: 0 34px 120px rgba(0, 0, 0, .34);
+    margin: 0;
+    overflow: hidden;
+    padding: 10px;
+  }
+  .motor-video-frame video {
+    aspect-ratio: 680 / 382;
+    background: #05070a;
+    border-radius: 5px;
+    display: block;
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+  }
+  .motor-video-frame figcaption {
+    background:
+      linear-gradient(90deg, rgba(5, 7, 10, .96), rgba(5, 7, 10, .68)),
+      radial-gradient(circle at 12% 50%, rgba(80, 237, 220, .18), transparent 28%);
+    border-radius: 0 0 5px 5px;
+    margin-top: 10px;
+  }
+  .motor-product-shell {
+    aspect-ratio: 16 / 9;
+    background:
+      radial-gradient(ellipse at 30% 82%, rgba(159, 92, 255, .24), transparent 32%),
+      radial-gradient(ellipse at 72% 82%, rgba(80, 237, 220, .28), transparent 34%),
+      linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .015));
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: var(--radius);
+    box-shadow: 0 34px 120px rgba(0, 0, 0, .34);
+    min-height: 420px;
+    overflow: hidden;
+    position: relative;
+  }
+  .motor-product-shell::before {
+    background:
+      linear-gradient(90deg, transparent, rgba(255, 255, 255, .16), transparent),
+      linear-gradient(180deg, rgba(255, 255, 255, .06), transparent 42%);
+    content: "";
+    inset: 0;
+    opacity: .62;
+    pointer-events: none;
+    position: absolute;
+  }
+  .motor-product-shell::after {
+    background: linear-gradient(180deg, transparent, rgba(0, 0, 0, .72));
+    bottom: 0;
+    content: "";
+    height: 34%;
+    left: 0;
+    position: absolute;
+    right: 0;
+  }
+  .motor-frame-upright,
+  .motor-console,
+  .motor-tower,
+  .motor-base,
+  .motor-bench {
+    position: absolute;
+    z-index: 2;
+  }
+  .motor-frame-upright {
+    border: 10px solid rgba(200, 236, 236, .28);
+    border-bottom: 0;
+    border-radius: 38px 38px 0 0;
+    height: 49%;
+    left: 27%;
+    top: 14%;
+    width: 30%;
+  }
+  .motor-console {
+    background:
+      linear-gradient(145deg, rgba(178, 255, 248, .22), rgba(5, 7, 10, .92)),
+      radial-gradient(circle at 24% 20%, rgba(255, 255, 255, .58), transparent 20%);
+    border: 1px solid rgba(190, 255, 248, .24);
+    border-radius: 8px;
+    box-shadow: 0 0 36px rgba(80, 237, 220, .18);
+    height: 21%;
+    left: 36%;
+    top: 18%;
+    transform: skewY(-2deg);
+    width: 15%;
+  }
+  .motor-tower {
+    background: linear-gradient(90deg, rgba(236, 248, 252, .16), rgba(236, 248, 252, .34), rgba(5, 7, 10, .08));
+    border: 1px solid rgba(255, 255, 255, .2);
+    border-radius: 8px 8px 18px 18px;
+    bottom: 25%;
+    height: 43%;
+    left: 31%;
+    width: 21%;
+  }
+  .motor-base {
+    background:
+      linear-gradient(100deg, rgba(198, 233, 240, .18), rgba(198, 233, 240, .05)),
+      linear-gradient(180deg, rgba(8, 16, 22, .16), rgba(8, 16, 22, .56));
+    border: 1px solid rgba(190, 255, 248, .28);
+    border-radius: 18px;
+    bottom: 19%;
+    box-shadow:
+      inset 0 0 42px rgba(190, 255, 248, .09),
+      0 0 70px rgba(49, 137, 255, .16);
+    height: 25%;
+    left: 22%;
+    overflow: hidden;
+    width: 53%;
+  }
+  .motor-glass-panel {
+    border: 1px solid rgba(255, 255, 255, .2);
+    border-radius: 14px;
+    inset: 10px;
+    position: absolute;
+  }
+  .motor-rail {
+    background: rgba(180, 225, 255, .3);
+    border-radius: 999px;
+    height: 2px;
+    left: 8%;
+    position: absolute;
+    right: 8%;
+  }
+  .motor-rail-top { top: 27%; }
+  .motor-rail-bottom { bottom: 23%; }
+  .motor-pulse {
+    animation: motorPulse 2.8s linear infinite;
+    background: linear-gradient(90deg, transparent, rgba(163, 244, 255, .98), transparent);
+    border-radius: 999px;
+    height: 3px;
+    left: 8%;
+    position: absolute;
+    width: 24%;
+  }
+  .motor-pulse-top { top: 26%; }
+  .motor-pulse-bottom {
+    animation-delay: -1.4s;
+    bottom: 22%;
+  }
+  .motor-wheel {
+    animation: motorSpin 1.8s linear infinite;
+    background:
+      radial-gradient(circle, rgba(5, 7, 10, .92) 0 16%, transparent 17%),
+      repeating-conic-gradient(from 0deg, rgba(255, 255, 255, .84) 0 12deg, rgba(86, 118, 132, .58) 12deg 26deg),
+      radial-gradient(circle at 35% 30%, #ffffff, #6f7c82 46%, #161d22 72%);
+    border: 1px solid rgba(255, 255, 255, .34);
+    border-radius: 50%;
+    bottom: 23%;
+    box-shadow: 0 0 28px rgba(190, 255, 248, .34);
+    height: 40%;
+    position: absolute;
+    width: 17%;
+  }
+  .motor-wheel span {
+    border: 2px solid rgba(5, 7, 10, .35);
+    border-radius: 50%;
+    inset: 20%;
+    position: absolute;
+  }
+  .motor-wheel-left { left: 29%; }
+  .motor-wheel-right { right: 30%; }
+  .motor-belt {
+    border: 4px solid rgba(190, 255, 248, .7);
+    border-bottom-color: rgba(190, 255, 248, .18);
+    border-radius: 999px;
+    bottom: 30%;
+    height: 34%;
+    left: 23%;
+    position: absolute;
+    width: 55%;
+  }
+  .motor-control-unit {
+    background: rgba(5, 7, 10, .74);
+    border: 1px solid rgba(190, 255, 248, .2);
+    border-radius: 10px;
+    display: flex;
+    gap: 5px;
+    height: 28%;
+    padding: 9px;
+    position: absolute;
+    right: 9%;
+    top: 18%;
+    width: 20%;
+  }
+  .motor-control-unit i {
+    animation: motorBars 1.4s ease-in-out infinite;
+    align-self: end;
+    background: linear-gradient(180deg, #befff8, #3189ff);
+    border-radius: 999px;
+    flex: 1;
+    height: 38%;
+  }
+  .motor-control-unit i:nth-child(2) { animation-delay: -.46s; }
+  .motor-control-unit i:nth-child(3) { animation-delay: -.92s; }
+  .motor-bench {
+    background: linear-gradient(90deg, rgba(220, 230, 232, .28), rgba(5, 7, 10, .55));
+    border: 1px solid rgba(255, 255, 255, .16);
+    border-radius: 10px;
+    bottom: 15%;
+    height: 8%;
+    left: 51%;
+    transform: skewX(-16deg);
+    width: 38%;
+  }
+  .motor-callouts {
+    display: grid;
+    gap: 14px;
+  }
+  .motor-callouts article {
+    background: rgba(255, 255, 255, .07);
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: var(--radius);
+    min-height: 0;
+    padding: 22px;
+  }
+  .motor-callouts span {
+    color: rgba(190, 255, 248, .76);
+    font-size: 11px;
+    font-weight: 950;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .motor-callouts h3 {
+    color: #fff;
+    font-size: 22px;
+    line-height: 1.1;
+    margin-top: 28px;
+  }
+  .motor-callouts p {
+    color: rgba(255, 255, 255, .64);
+    font-size: 14px;
+    line-height: 1.58;
+    margin-top: 14px;
+  }
+  .technical-infographic-section,
+  .technical-motion-section {
+    background:
+      radial-gradient(circle at 84% 16%, rgba(80, 237, 220, .12), transparent 28%),
+      linear-gradient(180deg, #05070a 0%, #0a1018 58%, #05070a 100%);
+    color: #fff;
+  }
+  .technical-motion-section {
+    background:
+      radial-gradient(circle at 16% 14%, rgba(159, 92, 255, .18), transparent 28%),
+      radial-gradient(circle at 84% 20%, rgba(80, 237, 220, .14), transparent 28%),
+      linear-gradient(180deg, #05070a 0%, #0a1018 58%, #05070a 100%);
+  }
+  .technical-infographic-section .section-copy > p:last-child,
+  .technical-motion-section .section-copy > p:last-child {
+    color: rgba(255, 255, 255, .68);
+  }
+  .technical-process-grid {
+    display: grid;
+    gap: 18px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    margin-top: 48px;
+  }
+  .technical-process-card {
+    background:
+      linear-gradient(#070d14, #05070a) padding-box,
+      linear-gradient(135deg, rgba(255, 255, 255, .16), rgba(80, 237, 220, .28), rgba(159, 92, 255, .2)) border-box;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    box-shadow: 0 30px 90px rgba(0, 0, 0, .28);
+    margin: 0;
+    min-width: 0;
+    overflow: hidden;
+    padding: 10px;
+  }
+  .technical-process-card img {
+    aspect-ratio: 16 / 10;
+    border-radius: 5px;
+    background: #000;
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+    width: 100%;
+  }
+  .technical-process-card-source img {
+    background: #fff;
+    padding: clamp(14px, 2vw, 26px);
+  }
+  .technical-process-card-infographic img {
+    background: #000;
+    padding: clamp(8px, 1.5vw, 18px);
+  }
+  .technical-process-card figcaption {
+    background: transparent;
+    display: grid;
+    gap: 8px;
+    padding: 16px 8px 6px;
+  }
+  .technical-process-card figcaption strong {
+    color: #fff;
+    display: block;
+    font-size: 13px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .technical-process-card figcaption span {
+    color: rgba(255, 255, 255, .62);
+    display: block;
+    font-size: 13px;
+    font-weight: 650;
+    letter-spacing: 0;
+    line-height: 1.5;
+    text-transform: none;
+  }
+  .technical-source-single,
+  .technical-static-layout {
+    margin-top: 48px;
+  }
+  .technical-source-single {
+    max-width: 1180px;
+  }
+  .technical-static-layout {
+    display: grid;
+  }
+  .technical-video-layout {
+    align-items: stretch;
+    display: grid;
+    gap: 18px;
+    grid-template-columns: minmax(0, 1.35fr) minmax(280px, .65fr);
+    margin-top: 18px;
+  }
+  .technical-video-frame {
+    background:
+      linear-gradient(#070d14, #05070a) padding-box,
+      linear-gradient(135deg, rgba(80, 237, 220, .48), rgba(159, 92, 255, .34), rgba(49, 137, 255, .38)) border-box;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    box-shadow: 0 34px 120px rgba(0, 0, 0, .34);
+    margin: 0;
+    overflow: hidden;
+    padding: 10px;
+  }
+  .technical-video-frame video {
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border-radius: 5px;
+    object-fit: cover;
+    width: 100%;
+  }
+  .technical-video-frame figcaption {
+    background:
+      linear-gradient(90deg, rgba(5, 7, 10, .96), rgba(5, 7, 10, .62)),
+      radial-gradient(circle at 12% 50%, rgba(80, 237, 220, .16), transparent 28%);
+    border-radius: 0 0 5px 5px;
+    margin-top: 10px;
+  }
+  .technical-format-notes {
+    display: grid;
+    gap: 14px;
+  }
+  .technical-format-notes article {
+    align-content: end;
+    background: rgba(255, 255, 255, .07);
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: var(--radius);
+    display: grid;
+    min-height: 230px;
+    padding: 24px;
+  }
+  .technical-format-notes span {
+    color: rgba(190, 255, 248, .76);
+    font-size: 11px;
+    font-weight: 950;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .technical-format-notes h3 {
+    color: #fff;
+    font-size: 24px;
+    line-height: 1.08;
+    margin-top: 42px;
+  }
+  .technical-format-notes p {
+    color: rgba(255, 255, 255, .64);
+    font-size: 14px;
+    line-height: 1.58;
+    margin-top: 14px;
+  }
+  .source-strategy-section {
+    background:
+      radial-gradient(circle at 12% 14%, rgba(159, 92, 255, .12), transparent 26%),
+      #fff;
+  }
+  .source-grid {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: 44px;
+  }
+  .source-grid article {
+    background: #05070a;
+    color: #fff;
+    min-height: 260px;
+    padding: 24px;
+  }
+  .source-grid span {
+    color: rgba(190, 255, 248, .76);
+    display: block;
+    font-size: 11px;
+    font-weight: 950;
+    letter-spacing: .08em;
+    margin-bottom: 58px;
+    text-transform: uppercase;
+  }
+  .source-grid p,
+  .immersion-grid p {
+    color: rgba(255, 255, 255, .68);
+  }
+  .proof-grid {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .proof-grid article {
+    background: rgba(255, 255, 255, .78);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    min-height: 230px;
+    padding: 24px;
+  }
+  .proof-grid span,
+  .flow-grid span {
+    color: var(--blue);
+    display: block;
+    font-size: 12px;
+    font-weight: 950;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .proof-grid h3,
+  .flow-grid h3 {
+    font-size: 21px;
+    line-height: 1.12;
+    margin-top: 48px;
+  }
+  .proof-grid p,
+  .flow-grid p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.58;
+    margin-top: 14px;
+  }
+  .reel-section .eyebrow,
+  .reel-section .section-copy > p:last-child {
+    color: rgba(255, 255, 255, .74);
+  }
+  .reel-frame {
+    background:
+      linear-gradient(#151c29, #05070a) padding-box,
+      linear-gradient(135deg, rgba(80, 161, 250, .7), rgba(152, 255, 68, .34), rgba(159, 92, 255, .56)) border-box;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    box-shadow: 0 30px 90px rgba(5, 7, 10, .26);
+    margin-top: 48px;
+    overflow: hidden;
+    padding: 10px;
+  }
+  .reel-frame video {
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border-radius: 5px;
+    object-fit: cover;
+    width: 100%;
+  }
+  .reel-frame span {
+    color: rgba(255, 255, 255, .78);
+    display: block;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: .08em;
+    padding: 16px 18px;
+    text-transform: uppercase;
+  }
+  .immersion-grid {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 18px;
+  }
+  .immersion-grid article {
+    background: rgba(255, 255, 255, .07);
+    border: 1px solid rgba(255, 255, 255, .12);
+    min-height: 210px;
+    padding: 24px;
+  }
+  .immersion-grid h3 {
+    color: #fff;
+  }
+
+  .quick-read {
+    background: #fff;
+    display: grid;
+    gap: 36px;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  }
+  .media-break {
+    background: #05070a;
+    min-height: min(88vh, 860px);
+    overflow: hidden;
+    padding: 0 !important;
+    position: relative;
+  }
+  .media-break::after {
+    background:
+      linear-gradient(0deg, rgba(5, 7, 10, .38), rgba(5, 7, 10, .08) 42%, rgba(5, 7, 10, 0) 72%),
+      radial-gradient(circle at 50% 44%, rgba(255, 255, 255, .05), transparent 46%);
+    content: "";
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+    z-index: 1;
+  }
+  .media-break > img {
+    height: 100%;
+    inset: 0;
+    object-fit: cover;
+    object-position: center;
+    position: absolute;
+    width: 100%;
+  }
+  .media-break video {
+    background: #000;
+    border: 1px solid rgba(255, 255, 255, .22);
+    border-radius: var(--radius);
+    bottom: clamp(18px, 3vw, 38px);
+    box-shadow: 0 28px 90px rgba(5, 7, 10, .42);
+    position: absolute;
+    right: clamp(18px, 4vw, 56px);
+    width: min(32vw, 380px);
+    z-index: 3;
+  }
+  .late-interlude-section {
+    min-height: min(84vh, 820px);
+  }
+  .media-break-rowing::before {
+    background: radial-gradient(ellipse at 82% 78%, rgba(5, 7, 10, .64), rgba(5, 7, 10, .34) 18%, transparent 42%);
+    content: "";
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+    z-index: 2;
+  }
+  .media-break-rowing::after {
+    background: none;
+  }
+  .figma-system-section {
+    background:
+      radial-gradient(circle at 16% 8%, rgba(159, 92, 255, .12), transparent 26%),
+      radial-gradient(circle at 86% 20%, rgba(49, 137, 255, .1), transparent 26%),
+      #f7faff;
+    overflow: hidden;
+    position: relative;
+  }
+  .figma-system-section > * {
+    position: relative;
+    z-index: 1;
+  }
+  .homepage-scroll-frame {
+    background: #05070a;
+    border: 1px solid rgba(5, 7, 10, .14);
+    border-radius: var(--radius);
+    box-shadow: 0 26px 80px rgba(42, 59, 88, .16);
+    margin-top: 28px;
+    overflow: hidden;
+  }
+  .homepage-scroll-window {
+    aspect-ratio: 16 / 9;
+    background: #fff;
+    overflow: hidden;
+    position: relative;
+  }
+  .homepage-scroll-window img {
+    animation: homepageScroll 22s linear infinite;
+    height: auto;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%;
+  }
+  .figma-screen-grid {
+    display: grid;
+    gap: 28px;
+    grid-template-columns: 1fr;
+    margin-top: 28px;
+  }
+  .figma-screen-grid figure {
+    background: #05070a;
+    border: 1px solid rgba(5, 7, 10, .14);
+    border-radius: var(--radius);
+    box-shadow: 0 18px 60px rgba(42, 59, 88, .12);
+    overflow: hidden;
+  }
+  .figma-screen-grid img {
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: var(--screen-position, center);
+    width: 100%;
+  }
+  .figma-screen-grid figcaption {
+    background: #05070a;
+    display: grid;
+    gap: 8px;
+    min-height: 0;
+  }
+  .figma-screen-grid figcaption strong {
+    color: #fff;
+    display: block;
+    font-size: 14px;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .figma-screen-grid figcaption span {
+    color: rgba(255, 255, 255, .62);
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1.45;
+    text-transform: none;
+  }
+  .product-stage-frame {
+    margin-top: 18px;
+  }
+  .brand-map-section {
+    background: #05070a;
+    color: #fff;
+  }
+  .brand-map-section .section-copy > p:last-child {
+    color: rgba(255, 255, 255, .72);
+  }
+  .brand-color-stage {
+    background:
+      radial-gradient(circle at 86% 10%, rgba(80, 161, 244, .2), transparent 30%),
+      radial-gradient(circle at 18% 82%, rgba(229, 90, 242, .14), transparent 30%),
+      linear-gradient(180deg, #07090b 0%, #05070a 100%);
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: var(--radius);
+    display: grid;
+    gap: 22px;
+    margin-top: 46px;
+    padding: clamp(18px, 4vw, 46px);
+  }
+  .brand-color-heading {
+    display: grid;
+    gap: 14px;
+    max-width: 840px;
+  }
+  .brand-color-heading h3 {
+    color: #fff;
+    font-size: clamp(30px, 4.2vw, 56px);
+    line-height: .98;
+    max-width: 720px;
+  }
+  .brand-color-heading .eyebrow {
+    color: rgba(90, 242, 216, .82);
+  }
+  .brand-color-grid,
+  .brand-gradient-grid {
+    display: grid;
+    gap: 12px;
+  }
+  .brand-color-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .brand-gradient-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .brand-color-card,
+  .brand-gradient-card {
+    background: rgba(255, 255, 255, .075);
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 8px;
+    display: grid;
+    gap: 16px;
+    min-height: 230px;
+    min-width: 0;
+    padding: 12px;
+  }
+  .brand-color-swatch,
+  .brand-gradient-swatch {
+    align-items: end;
+    border-radius: 6px;
+    display: flex;
+    min-height: 124px;
+    overflow: hidden;
+    padding: 12px;
+  }
+  .brand-color-swatch {
+    background: var(--swatch);
+  }
+  .brand-gradient-swatch {
+    background: linear-gradient(135deg, var(--from), var(--to));
+    justify-content: space-between;
+  }
+  .brand-color-swatch span,
+  .brand-gradient-swatch span {
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 950;
+    letter-spacing: 0;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  .brand-color-card.is-dark .brand-color-swatch span,
+  .brand-gradient-swatch span {
+    background: rgba(0, 0, 0, .32);
+    color: #fff;
+    padding: 8px 9px;
+  }
+  .brand-color-card.is-light .brand-color-swatch {
+    border: 1px solid rgba(255, 255, 255, .22);
+  }
+  .brand-color-card.is-light .brand-color-swatch span {
+    background: rgba(60, 60, 60, .1);
+    color: #3c3c3c;
+    padding: 8px 9px;
+  }
+  .brand-color-card h4,
+  .brand-gradient-card h4 {
+    color: #fff;
+    font-size: 20px;
+    line-height: 1.08;
+  }
+  .brand-color-card p,
+  .brand-gradient-card p {
+    color: rgba(255, 255, 255, .62);
+    font-size: 13px;
+    line-height: 1.48;
+    margin-top: 8px;
+  }
+  .brand-type-card {
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 255, 255, .14);
+    border-radius: var(--radius);
+    color: #fff;
+    margin-top: 2px;
+    overflow: hidden;
+    padding: 0;
+  }
+  .brand-type-card img {
+    background: #05070a;
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+    padding: clamp(14px, 2vw, 24px);
+    width: 100%;
+  }
+  .brand-color-heading p,
+  .usage-stage-copy p {
+    color: rgba(255, 255, 255, .68);
+    font-size: 14px;
+    line-height: 1.6;
+    max-width: 760px;
+  }
+  .brand-story-grid {
+    align-items: stretch;
+    display: grid;
+    gap: 28px;
+    grid-template-columns: minmax(260px, .72fr) minmax(0, 1.28fr);
+    margin-top: 28px;
+  }
+  .brand-artifact {
+    background: #05070a;
+    border: 0;
+    border-radius: var(--radius);
+    display: grid;
+    min-height: min(74vh, 720px);
+    overflow: hidden;
+  }
+  .brand-artifact img {
+    align-self: center;
+    background: transparent;
+    border-radius: 0;
+    height: 100%;
+    justify-self: center;
+    max-height: min(74vh, 720px);
+    object-fit: contain;
+    padding: 0;
+    width: 100%;
+  }
+  .value-artifact {
+    position: sticky;
+    top: 112px;
+  }
+  .value-artifact img {
+    aspect-ratio: 661 / 731;
+  }
+  .history-artifact img {
+    aspect-ratio: 4617 / 2828;
+    max-height: min(74vh, 720px);
+    width: 100%;
+  }
+  .sitemap-graph-frame {
+    background:
+      radial-gradient(circle at 70% 22%, rgba(80, 161, 244, .16), transparent 32%),
+      radial-gradient(circle at 24% 72%, rgba(229, 90, 242, .14), transparent 32%),
+      #05070a;
+    border: 1px solid rgba(255, 255, 255, .16);
+    border-radius: var(--radius);
+    box-shadow: 0 30px 90px rgba(0, 0, 0, .28);
+    margin-top: 28px;
+    overflow: hidden;
+    position: relative;
+  }
+  .sitemap-graph-logo {
+    filter: invert(1);
+    left: 50%;
+    opacity: .055;
+    pointer-events: none;
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: min(82%, 980px);
+    z-index: 0;
+  }
+  .sitemap-graph {
+    aspect-ratio: 16 / 9;
+    min-height: min(72vh, 720px);
+    position: relative;
+    width: 100%;
+  }
+  .sitemap-lines {
+    height: 100%;
+    inset: 0;
+    position: absolute;
+    width: 100%;
+    z-index: 1;
+  }
+  .sitemap-lines path {
+    fill: none;
+    stroke: rgba(90, 242, 216, .2);
+    stroke-linecap: round;
+    stroke-width: .28;
+  }
+  .sitemap-lines path:nth-child(2) {
+    stroke: rgba(80, 161, 244, .22);
+  }
+  .sitemap-lines path:nth-child(3) {
+    stroke: rgba(229, 90, 242, .18);
+    stroke-dasharray: 1.8 1.6;
+  }
+  .graph-node {
+    background: rgba(8, 13, 20, .74);
+    border: 1px solid rgba(255, 255, 255, .16);
+    border-radius: 999px;
+    box-shadow: 0 18px 56px rgba(0, 0, 0, .24);
+    color: #fff;
+    display: grid;
+    gap: 3px;
+    left: var(--x);
+    min-width: 138px;
+    padding: 12px 16px;
+    position: absolute;
+    text-align: center;
+    top: var(--y);
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    backdrop-filter: blur(14px);
+  }
+  .graph-node::before {
+    background: #5af2d8;
+    border-radius: 50%;
+    box-shadow: 0 0 28px rgba(90, 242, 216, .68);
+    content: "";
+    height: 7px;
+    left: 50%;
+    position: absolute;
+    top: -4px;
+    transform: translateX(-50%);
+    width: 7px;
+  }
+  .graph-node span {
+    color: rgba(255, 255, 255, .48);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .graph-node strong {
+    font-size: 13px;
+    line-height: 1.1;
+  }
+  .graph-node-core {
+    background:
+      linear-gradient(135deg, rgba(80, 161, 244, .42), rgba(229, 90, 242, .32)),
+      rgba(8, 13, 20, .82);
+    border-color: rgba(255, 255, 255, .28);
+    min-width: 170px;
+    padding: 18px 22px;
+  }
+  .graph-node-core strong {
+    font-size: 22px;
+  }
+  .graph-node-small {
+    min-width: 126px;
+    padding: 10px 14px;
+  }
+  .sitemap-graph-frame figcaption {
+    background: rgba(5, 7, 10, .92);
+  }
+  .interlude-section {
+    background: #05070a;
+    display: grid;
+    gap: clamp(32px, 5vw, 72px);
+  }
+  .interlude-poster {
+    border-radius: var(--radius);
+    margin: 0;
+    min-height: min(82vh, 820px);
+    overflow: hidden;
+    position: relative;
+  }
+  .interlude-poster img {
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    width: 100%;
+  }
+  .interlude-poster-main img {
+    object-position: center 38%;
+  }
+  .interlude-poster video {
+    background: #000;
+    border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: var(--radius);
+    bottom: clamp(18px, 3vw, 36px);
+    box-shadow: 0 24px 80px rgba(0, 0, 0, .44);
+    height: auto;
+    object-fit: cover;
+    position: absolute;
+    right: clamp(18px, 3vw, 36px);
+    width: min(32vw, 360px);
+    z-index: 2;
+  }
+  .interlude-poster figcaption {
+    background: linear-gradient(90deg, rgba(5, 7, 10, .88), rgba(5, 7, 10, .12));
+    bottom: 0;
+    left: 0;
+    position: absolute;
+    right: auto;
+    width: min(100%, 760px);
+    z-index: 3;
+  }
+  .feature-bridge-stage {
+    background: #05070a;
+    border-radius: var(--radius);
+    margin: 0;
+    overflow: hidden;
+  }
+  .feature-bridge-slider {
+    aspect-ratio: 1920 / 766;
+  }
+  .feature-bridge-slider img {
+    animation-duration: 6s;
+    animation-name: instantThree;
+    object-fit: cover;
+  }
+  .usage-comparison-section {
+    background:
+      radial-gradient(circle at 84% 16%, rgba(152, 255, 68, .11), transparent 26%),
+      #fff;
+  }
+  .usage-comparison-stage {
+    aspect-ratio: 16 / 9;
+    background: #05070a;
+    border-radius: var(--radius);
+    box-shadow: 0 30px 90px rgba(42, 59, 88, .2);
+    margin-top: 46px;
+    overflow: hidden;
+    position: relative;
+  }
+  .usage-stage-copy {
+    bottom: clamp(18px, 3vw, 42px);
+    left: clamp(18px, 3vw, 42px);
+    max-width: 360px;
+    position: absolute;
+    z-index: 5;
+  }
+  .usage-stage-copy-dark {
+    animation: usageCopySwap 24s infinite;
+    opacity: 0;
+  }
+  .usage-stage-copy-dark span,
+  .usage-stage-copy-dark strong,
+  .usage-stage-copy-dark p {
+    color: #fff;
+    text-shadow: 0 18px 42px rgba(0, 0, 0, .7);
+  }
+  .usage-stage-copy span {
+    color: var(--accent);
+    display: block;
+    font-size: 11px;
+    font-weight: 950;
+    letter-spacing: .1em;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .usage-stage-copy strong {
+    color: #05070a;
+    display: block;
+    font-size: clamp(24px, 3.6vw, 46px);
+    line-height: .96;
+  }
+  .usage-stage-copy p {
+    color: rgba(5, 7, 10, .66);
+    margin-top: 12px;
+  }
+  .usage-stage-copy-dark span,
+  .usage-stage-copy-dark strong,
+  .usage-stage-copy-dark p {
+    color: #fff;
+  }
+  .auto-slider {
+    display: grid;
+    overflow: hidden;
+    place-items: stretch;
+    position: relative;
+  }
+  .auto-slider img {
+    animation: sliderReveal 20s infinite;
+    box-sizing: border-box;
+    grid-area: 1 / 1;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+    opacity: 0;
+    transform: none;
+    width: 100%;
+  }
+  .usage-slider {
+    height: 100%;
+    inset: 0;
+    position: absolute;
+    width: 100%;
+    background: #05070a;
+  }
+  .usage-slider-dark {
+    animation: usageDarkWipe 24s infinite;
+    clip-path: inset(0 100% 0 0);
+    z-index: 3;
+  }
+  .usage-slider-dark img {
+    animation-duration: 12s;
+  }
+  .usage-slider img {
+    animation-name: stillFade;
+  }
+  .usage-before-after-line {
+    animation: usageLine 24s infinite;
+    background: rgba(255, 255, 255, .86);
+    bottom: 0;
+    box-shadow: 0 0 42px rgba(255, 255, 255, .62);
+    left: 0;
+    opacity: 0;
+    position: absolute;
+    top: 0;
+    width: 2px;
+    z-index: 4;
+  }
+  .coverage-showroom-stage {
+    background:
+      radial-gradient(ellipse at 50% 78%, rgba(49, 137, 255, .12), transparent 48%),
+      transparent;
+    border-radius: var(--radius);
+    box-shadow: none;
+    margin-top: 46px;
+    overflow: visible;
+    padding: clamp(28px, 4vw, 58px) clamp(12px, 3vw, 34px) clamp(28px, 4vw, 58px);
+  }
+  .laptop-mockup {
+    background:
+      linear-gradient(135deg, rgba(255, 255, 255, .98), rgba(227, 235, 245, .92)),
+      #f9fbff;
+    border: 1px solid rgba(5, 7, 10, .1);
+    border-radius: 22px;
+    box-shadow:
+      0 34px 100px rgba(42, 59, 88, .22),
+      0 12px 32px rgba(42, 59, 88, .12),
+      inset 0 1px 0 rgba(255, 255, 255, .9);
+    margin: 0 auto;
+    max-width: 1180px;
+    padding: 13px;
+    position: relative;
+  }
+  .laptop-mockup::before {
+    background: linear-gradient(180deg, rgba(255, 255, 255, .9), rgba(255, 255, 255, 0));
+    border-radius: inherit;
+    content: "";
+    height: 46%;
+    left: 0;
+    pointer-events: none;
+    position: absolute;
+    right: 0;
+    top: 0;
+    z-index: 2;
+  }
+  .laptop-topbar {
+    align-items: center;
+    display: flex;
+    gap: 6px;
+    min-height: 18px;
+    padding: 0 4px 10px;
+  }
+  .laptop-topbar span {
+    background: rgba(5, 7, 10, .22);
+    border-radius: 50%;
+    height: 7px;
+    width: 7px;
+  }
+  .laptop-screen {
+    background:
+      radial-gradient(circle at 18% 8%, rgba(80, 161, 244, .2), transparent 38%),
+      linear-gradient(180deg, #dceeff, #cfe4fa);
+    border: 1px solid rgba(5, 7, 10, .14);
+    border-radius: 10px;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .8);
+    overflow: hidden;
+    padding: clamp(14px, 2.4vw, 28px);
+    position: relative;
+    z-index: 1;
+  }
+  .coverage-slider {
+    aspect-ratio: 16 / 9;
+    background: transparent;
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+  }
+  .coverage-slider img {
+    animation-duration: 5s;
+    animation-name: instantFive;
+    object-fit: contain;
+    object-position: left center;
+    padding: 0;
+  }
+  .auto-slider img:nth-child(1) { animation-delay: 0s; }
+  .auto-slider img:nth-child(2) { animation-delay: 2s; }
+  .auto-slider img:nth-child(3) { animation-delay: 4s; }
+  .auto-slider img:nth-child(4) { animation-delay: 6s; }
+  .auto-slider img:nth-child(5) { animation-delay: 8s; }
+  .auto-slider img:nth-child(6) { animation-delay: 10s; }
+  .feature-bridge-slider img:nth-child(1) { animation-delay: 0s; }
+  .feature-bridge-slider img:nth-child(2) { animation-delay: 3s; }
+  .feature-bridge-slider img:nth-child(3) { animation-delay: 6s; }
+  .coverage-slider img:nth-child(1) { animation-delay: 0s; }
+  .coverage-slider img:nth-child(2) { animation-delay: 1s; }
+  .coverage-slider img:nth-child(3) { animation-delay: 2s; }
+  .coverage-slider img:nth-child(4) { animation-delay: 3s; }
+  .coverage-slider img:nth-child(5) { animation-delay: 4s; }
+  .usage-slider-light img { animation-duration: 16s; }
+  .usage-slider-light img:nth-child(1) { animation-delay: 0s; }
+  .usage-slider-light img:nth-child(2) { animation-delay: 4s; }
+  .usage-slider-light img:nth-child(3) { animation-delay: 8s; }
+  .usage-slider-light img:nth-child(4) { animation-delay: 12s; }
+  .coverage-section {
+    background: transparent;
+  }
+  .render-background-section {
+    background:
+      linear-gradient(90deg, rgba(5, 7, 10, .8), rgba(5, 7, 10, .16) 42%, rgba(5, 7, 10, .82)),
+      linear-gradient(180deg, rgba(5, 7, 10, .1), rgba(5, 7, 10, .64)),
+      var(--render-bg);
+    background-position: center;
+    background-size: cover;
+    min-height: min(78vh, 760px);
+  }
+  .einsatz-layout {
+    display: grid;
+    gap: 28px;
+    grid-template-columns: minmax(0, 1.35fr) minmax(280px, .65fr);
+    margin-top: 46px;
+  }
+  .einsatz-slider {
+    aspect-ratio: 1920 / 1057;
+    background: #05070a;
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .einsatz-slider img {
+    animation-duration: 10s;
+    animation-name: instantFive;
+    object-fit: cover;
+  }
+  .einsatz-copy {
+    align-content: center;
+    background: var(--cloud);
+    border: 1px solid rgba(49, 137, 255, .16);
+    border-radius: var(--radius);
+    display: grid;
+    padding: clamp(22px, 3vw, 36px);
+  }
+  .einsatz-copy span {
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 950;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+  .einsatz-copy h3 {
+    font-size: clamp(24px, 3vw, 38px);
+    line-height: 1;
+    margin-top: 14px;
+  }
+  .einsatz-copy p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.65;
+    margin-top: 18px;
+  }
+  @keyframes sliderReveal {
+    0% { opacity: 0; clip-path: inset(0 100% 0 0); }
+    7% { opacity: 1; clip-path: inset(0 0 0 0); }
+    24% { opacity: 1; clip-path: inset(0 0 0 0); }
+    31% { opacity: 0; clip-path: inset(0 0 0 100%); }
+    100% { opacity: 0; clip-path: inset(0 100% 0 0); }
+  }
+  @keyframes instantThree {
+    0%, 32.99% { opacity: 1; clip-path: none; }
+    33%, 100% { opacity: 0; clip-path: none; }
+  }
+  @keyframes instantFive {
+    0%, 19.99% { opacity: 1; clip-path: none; }
+    20%, 100% { opacity: 0; clip-path: none; }
+  }
+  @keyframes instantSix {
+    0%, 16.65% { opacity: 1; clip-path: none; }
+    16.66%, 100% { opacity: 0; clip-path: none; }
+  }
+  @keyframes motorSpin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  @keyframes motorPulse {
+    0% { opacity: 0; transform: translateX(-34%); }
+    12%, 72% { opacity: 1; }
+    100% { opacity: 0; transform: translateX(300%); }
+  }
+  @keyframes motorBars {
+    0%, 100% { height: 34%; opacity: .62; }
+    50% { height: 92%; opacity: 1; }
+  }
+  @keyframes homepageScroll {
+    0%, 8% { transform: translateY(0); }
+    88%, 96% { transform: translateY(-88%); }
+    100% { transform: translateY(0); }
+  }
+  @keyframes stillFade {
+    0%, 100% { opacity: 0; }
+    8%, 24% { opacity: 1; }
+    32% { opacity: 0; }
+  }
+  @keyframes mapPan {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(calc(var(--map-slide-width) * -1)); }
+  }
+  @keyframes usageDarkWipe {
+    0%, 48% { clip-path: inset(0 100% 0 0); }
+    58%, 88% { clip-path: inset(0 0 0 0); }
+    96%, 100% { clip-path: inset(0 100% 0 0); }
+  }
+  @keyframes usageLine {
+    0%, 47%, 96%, 100% { left: 0; opacity: 0; }
+    50% { left: 0; opacity: 1; }
+    58%, 88% { left: 100%; opacity: 1; }
+    92% { left: 100%; opacity: 0; }
+  }
+  @keyframes usageCopySwap {
+    0%, 52%, 94%, 100% { opacity: 0; }
+    58%, 88% { opacity: 1; }
+  }
+  .flow-grid {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: 44px;
+  }
+  .flow-grid article {
+    background: var(--cloud);
+    border: 1px solid rgba(49, 137, 255, .16);
+    border-radius: var(--radius);
+    min-height: 250px;
+    padding: 24px;
+  }
+  .quick-read h2 {
+    font-size: clamp(30px, 3.6vw, 54px);
+  }
+  .quick-grid {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: 1fr 1fr;
+  }
+  .quick-grid article {
+    background: var(--cloud);
+    border: 1px solid rgba(49, 137, 255, .16);
+    border-radius: var(--radius);
+    min-height: 174px;
+    padding: 22px;
+  }
+  .quick-grid span {
+    color: var(--blue);
+    display: block;
+    font-size: 11px;
+    font-weight: 950;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .quick-grid p {
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 750;
+    line-height: 1.45;
+    margin-top: 28px;
+  }
+
+  .contribution-section {
+    background:
+      radial-gradient(circle at 84% 16%, rgba(159, 92, 255, .14), transparent 24%),
+      #f7faff;
+    display: grid;
+    gap: 36px;
+    grid-template-columns: 70px minmax(0, 1fr);
+  }
+  .contribution-grid {
+    display: grid;
+    gap: 14px;
+    grid-column: 2;
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: 18px;
+  }
+  .contribution-grid article {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    min-height: 250px;
+    padding: 24px;
+  }
+  .contribution-grid span {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 950;
+  }
+  .contribution-grid h3 {
+    font-size: 21px;
+    line-height: 1.12;
+    margin-top: 58px;
+  }
+  .contribution-grid p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.58;
+    margin-top: 14px;
+  }
+
+  .product-section { background: #fff; }
+  .section-copy { max-width: 880px; }
+  .segment-grid { display: grid; gap: 14px; grid-template-columns: repeat(5, 1fr); margin-top: 44px; }
+  .segment-grid article {
+    background: var(--cloud);
+    border: 1px solid rgba(49, 137, 255, .15);
+    border-radius: var(--radius);
+    min-height: 190px;
+    padding: 22px;
+  }
+  .segment-grid h3 { font-size: 18px; line-height: 1.18; }
+  .segment-grid p { color: var(--muted); font-size: 14px; line-height: 1.55; margin-top: 14px; }
+  .wide-frame {
+    background: #fff;
+    margin-top: 44px;
+  }
+  .wide-frame img {
+    aspect-ratio: 16 / 9;
+    background: #fff;
+    object-fit: contain;
+    object-position: center;
+    width: 100%;
+  }
+
+  .metrics-section {
+    background:
+      radial-gradient(circle at 80% 10%, rgba(152, 255, 68, .18), transparent 28%),
+      linear-gradient(135deg, #05070a, #111b2b);
+    color: #fff;
+  }
+  .metric-grid { display: grid; gap: 18px; grid-template-columns: repeat(4, 1fr); }
+  .metric-grid article { border: 1px solid rgba(255, 255, 255, .14); border-radius: var(--radius); min-width: 0; overflow: hidden; padding: 28px; }
+  .metric-grid strong { color: var(--signal); display: block; font-size: clamp(34px, 4vw, 64px); line-height: 1; overflow-wrap: anywhere; }
+  .metric-grid span { color: rgba(255, 255, 255, .72); display: block; font-size: 14px; font-weight: 800; margin-top: 14px; text-transform: uppercase; }
+
+  .app-section {
+    background:
+      linear-gradient(180deg, #edf5ff 0%, #fff 100%);
+  }
+  .interface-stage {
+    align-items: stretch;
+    display: grid;
+    gap: 28px;
+    grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr);
+    margin-top: 48px;
+  }
+  .trainer-dashboard-video {
+    background: #020509;
+    border: 1px solid rgba(80, 161, 244, .3);
+    border-radius: 28px;
+    box-shadow: 0 34px 110px rgba(5, 18, 38, .2);
+    color: #fff;
+    margin: 0;
+    overflow: hidden;
+    padding: 10px;
+  }
+  .trainer-dashboard-video video {
+    aspect-ratio: 16 / 9;
+    background: #071326;
+    border-radius: 20px;
+    display: block;
+    object-fit: cover;
+    width: 100%;
+  }
+  .trainer-dashboard-video figcaption {
+    color: rgba(255, 255, 255, .55);
+    padding: 12px 8px 4px;
+  }
+  .trainer-dashboard-detail {
+    align-content: center;
+    background: #fff;
+    border: 1px solid rgba(5, 7, 10, .08);
+    border-radius: 28px;
+    box-shadow: 0 26px 80px rgba(5, 18, 38, .08);
+    display: grid;
+    padding: clamp(28px, 4vw, 52px);
+  }
+  .trainer-dashboard-detail span {
+    color: var(--blue);
+    display: block;
+    font-size: 11px;
+    font-weight: 950;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+  .trainer-dashboard-detail h3 {
+    color: var(--ink);
+    font-size: clamp(38px, 4.2vw, 62px);
+    line-height: .95;
+    margin-top: 14px;
+  }
+  .trainer-dashboard-detail p {
+    color: var(--muted);
+    font-size: clamp(16px, 1.35vw, 19px);
+    line-height: 1.65;
+    margin-top: 22px;
+  }
+  .trainer-dashboard-detail ul {
+    display: grid;
+    gap: 14px;
+    list-style: none;
+    margin-top: 32px;
+    padding: 0;
+  }
+  .trainer-dashboard-detail li {
+    border-top: 1px solid rgba(5, 7, 10, .1);
+    color: #3e4c5d;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.45;
+    padding-top: 14px;
+  }
+  .dashboard-mock {
+    background: #05070a;
+    border-radius: 18px;
+    box-shadow: 0 30px 90px rgba(5, 7, 10, .22);
+    color: #fff;
+    overflow: hidden;
+    padding: 26px;
+  }
+  .dashboard-top { align-items: center; display: flex; gap: 20px; justify-content: space-between; margin-bottom: 24px; }
+  .dashboard-top span, .panel-label { color: #8fa0b8; font-size: 11px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+  .dashboard-top h3 { font-size: 32px; margin-top: 6px; }
+  .dashboard-prototype-label {
+    border: 1px solid rgba(255, 255, 255, .14);
+    border-radius: 999px;
+    color: rgba(255, 255, 255, .72) !important;
+    flex: 0 0 auto;
+    padding: 10px 12px;
+  }
+  .dashboard-video-frame {
+    background: #08101a;
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 12px;
+    margin: 0;
+    overflow: hidden;
+    padding: 8px;
+  }
+  .dashboard-video-frame video {
+    aspect-ratio: 16 / 9;
+    background: #05070a;
+    border-radius: 7px;
+    display: block;
+    object-fit: cover;
+    width: 100%;
+  }
+  .dashboard-video-frame figcaption {
+    background: transparent;
+    color: rgba(255, 255, 255, .54);
+    padding: 12px 4px 2px;
+  }
+  .dashboard-top button, .component-card button {
+    background: var(--accent);
+    border: 0;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 900;
+    min-height: 44px;
+    padding: 0 18px;
+  }
+  .dashboard-layout { display: grid; gap: 14px; grid-template-columns: 1.2fr 1fr; }
+  .panel {
+    background: #0d1420;
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 10px;
+    min-height: 190px;
+    padding: 20px;
+  }
+  .panel h4 { font-size: 23px; margin-top: 10px; }
+  .panel p:last-child, .feed-panel li { color: #b7c4d7; font-size: 13px; line-height: 1.55; }
+  .progress-ring {
+    align-items: center;
+    background: conic-gradient(var(--signal) 0 86%, rgba(255, 255, 255, .12) 86% 100%);
+    border-radius: 50%;
+    display: flex;
+    height: 128px;
+    justify-content: center;
+    margin: 22px 0;
+    width: 128px;
+  }
+  .progress-ring span {
+    align-items: center;
+    background: #0d1420;
+    border-radius: 50%;
+    color: var(--signal);
+    display: flex;
+    font-size: 34px;
+    font-weight: 950;
+    height: 92px;
+    justify-content: center;
+    width: 92px;
+  }
+  .bars { align-items: end; display: flex; gap: 10px; height: 148px; margin-top: 24px; }
+  .bars span { background: linear-gradient(180deg, var(--blue), var(--accent)); border-radius: 999px 999px 4px 4px; flex: 1; min-height: 28px; }
+  .feed-panel ul { display: grid; gap: 12px; margin-top: 22px; }
+  .feed-panel li { border-bottom: 1px solid rgba(255, 255, 255, .08); padding-bottom: 12px; }
+  .device-lines { display: grid; gap: 16px; margin-top: 28px; }
+  .device-lines span { background: linear-gradient(90deg, var(--blue), transparent); border-radius: 999px; height: 8px; }
+  .device-lines span:nth-child(2) { width: 72%; }
+  .device-lines span:nth-child(3) { width: 48%; }
+
+  .highlights { display: grid; gap: 36px; grid-template-columns: 70px minmax(0, 1fr); }
+  .section-number { color: var(--muted); font-size: 13px; font-weight: 900; padding-top: 4px; }
+  .highlight-grid { display: grid; gap: 18px; grid-column: 2; grid-template-columns: repeat(3, 1fr); margin-top: 24px; }
+  .highlight-grid article { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); min-height: 260px; padding: 26px; }
+  .highlight-grid span { color: var(--blue); font-size: 12px; font-weight: 900; }
+  .highlight-grid h3 { font-size: 20px; line-height: 1.2; margin-top: 54px; }
+  .highlight-grid p { color: var(--muted); font-size: 14px; line-height: 1.6; margin-top: 14px; }
+
+  .kit-section { background: #fff; }
+  .kit-grid { display: grid; gap: 18px; grid-template-columns: 1fr 1fr; margin-top: 46px; }
+  .kit-grid article { border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+  .kit-grid h3 { font-size: 22px; margin-bottom: 24px; }
+  .token-list { display: grid; gap: 12px; }
+  .token-list div { align-items: center; display: grid; gap: 10px; grid-template-columns: 34px 1fr auto; }
+  .token-list span { border: 1px solid rgba(5, 7, 10, .12); border-radius: 50%; height: 34px; width: 34px; }
+  code { color: var(--muted); font-size: 12px; }
+  .component-card { display: grid; gap: 12px; align-content: start; }
+  .component-card .secondary { background: #eef4fb; color: var(--ink); }
+  .mini-card { background: #05070a; border-radius: 8px; color: #fff; margin-top: 8px; padding: 18px; }
+  .mini-card span { color: var(--signal); font-size: 11px; font-weight: 900; text-transform: uppercase; }
+  .mini-card strong { display: block; font-size: 19px; margin-top: 12px; }
+  .mini-card p { color: rgba(255, 255, 255, .68); font-size: 13px; line-height: 1.45; margin-top: 8px; }
+  .display { font-size: clamp(38px, 4vw, 56px); font-weight: 950; letter-spacing: 0; line-height: .95; }
+  .body-copy { color: var(--muted); font-size: 16px; line-height: 1.7; margin-top: 24px; }
+
+  .result {
+    background:
+      radial-gradient(circle at 80% 18%, rgba(152, 255, 68, .16), transparent 28%),
+      linear-gradient(135deg, #05070a, #121b2b);
+    color: #fff;
+    display: grid;
+    gap: 36px;
+    grid-template-columns: 70px minmax(0, 1fr);
+  }
+  .result .eyebrow, .result-copy > p { color: rgba(255, 255, 255, .74); }
+  .result-copy { max-width: 920px; }
+
+  @media (max-width: 1180px) {
+    .site-header { grid-template-columns: 1fr auto; }
+    .back-link { display: none; }
+    main { grid-template-columns: 1fr; }
+    .case-sidebar { height: auto; position: static; }
+    .case-sidebar nav { display: none; }
+    .hero { min-height: auto; }
+    .segment-grid { grid-template-columns: repeat(2, 1fr); }
+    .quick-read { grid-template-columns: 1fr; }
+    .contribution-grid { grid-template-columns: repeat(2, 1fr); }
+    .render-gallery { grid-template-columns: 1fr; }
+    .render-main { grid-row: auto; }
+    .proof-grid, .flow-grid, .brand-map-grid, .usage-compare-grid, .coverage-layout, .brief-grid, .source-grid, .immersion-grid, .brand-story-grid, .motor-system-stage, .technical-process-grid { grid-template-columns: repeat(2, 1fr); }
+    .brand-color-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .brief-section, .motor-system-stage, .technical-video-layout, .rescue-artifact-grid { grid-template-columns: 1fr; }
+    .figma-screen-grid { grid-template-columns: 1fr; }
+    .sitemap-graph { min-height: min(62vh, 620px); }
+    .interlude-poster { min-height: min(76vh, 720px); }
+    .interface-stage, .kit-grid, .einsatz-layout { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 720px) {
+    .site-header { padding: 14px 18px; }
+    .brand { font-size: 20px; }
+    .button.small { font-size: 11px; min-height: 38px; padding: 0 10px; }
+    main, .case-sidebar, .case-content { max-width: 100vw; min-width: 0; width: 100%; }
+    .case-sidebar { overflow: hidden; padding: 36px 18px; }
+    .case-content { overflow: hidden; }
+    .case-content > section { max-width: 100vw; padding-left: 18px; padding-right: 18px; width: 100%; }
+    .case-content > section.hero { padding-left: 0; padding-right: 0; }
+    .hero-sequence {
+      --hero-mobile-copy-height: 560px;
+      min-height: 1120px;
+    }
+    .hero-sequence::before {
+      top: var(--hero-mobile-copy-height);
+    }
+    .hero-sequence-bg,
+    .hero-media .hero-sequence-video,
+    .hero-media .hero-sequence-frame {
+      bottom: 0;
+      height: calc(100% - var(--hero-mobile-copy-height));
+      top: var(--hero-mobile-copy-height);
+    }
+    .hero-media .hero-sequence-video,
+    .hero-media .hero-sequence-frame {
+      object-fit: contain;
+      object-position: center top;
+    }
+    .hero-media .hero-sequence-logo {
+      opacity: .08;
+      top: calc(var(--hero-mobile-copy-height) + 190px);
+      width: 94%;
+    }
+    .hero-sequence-copy {
+      background: linear-gradient(180deg, #000 0%, #000 88%, rgba(0, 0, 0, 0) 100%);
+      left: 0;
+      max-width: none;
+      padding: 30px 22px 42px;
+      right: 0;
+      text-shadow: none;
+      top: 0;
+    }
+    .hero-sequence-copy h2 {
+      font-size: clamp(42px, 12vw, 52px);
+      line-height: .92;
+      max-width: 100%;
+    }
+    .hero-sequence-copy p {
+      font-size: 15px;
+      line-height: 1.55;
+      max-width: 100%;
+    }
+    .hero-copy, .contribution-section, .highlights, .result { grid-template-columns: minmax(0, 1fr); }
+    .hero-copy > *, .section-copy > *, .result-copy > * { min-width: 0; max-width: 100%; }
+    .hero-copy .eyebrow, .contribution-grid, .highlight-grid { grid-column: 1; }
+    .quick-grid, .contribution-grid, .segment-grid, .metric-grid, .dashboard-layout, .highlight-grid, .proof-grid, .flow-grid, .figma-screen-grid, .brand-map-grid, .usage-compare-grid, .coverage-layout, .interlude-section, .brief-grid, .source-grid, .immersion-grid, .brand-story-grid, .einsatz-layout, .motor-system-stage, .technical-process-grid, .technical-video-layout, .brand-color-grid, .brand-gradient-grid { grid-template-columns: 1fr; }
+    .brief-grid {
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .brief-grid article {
+      min-height: 0;
+      padding: 20px;
+    }
+    .brief-grid h3 {
+      font-size: 23px;
+    }
+    .brief-grid p {
+      font-size: 15px;
+      line-height: 1.48;
+      margin-top: 14px;
+    }
+    .section-number { display: none; }
+    .hero-media img, .wide-frame img { aspect-ratio: 4 / 3; }
+    .figma-screen-grid img { aspect-ratio: 4 / 3; }
+    .figma-screen-grid figcaption { min-height: 0; }
+    .brand-color-stage { padding: 14px; }
+    .brand-color-card,
+    .brand-gradient-card {
+      min-height: 0;
+    }
+    .brand-color-swatch,
+    .brand-gradient-swatch {
+      min-height: 112px;
+    }
+    .media-break {
+      min-height: 560px;
+    }
+    .media-break video {
+      bottom: 14px;
+      right: 14px;
+      width: min(58vw, 260px);
+    }
+    .sitemap-graph {
+      aspect-ratio: auto;
+      min-height: 620px;
+    }
+    .graph-node {
+      min-width: 104px;
+      padding: 8px 10px;
+    }
+    .graph-node strong { font-size: 11px; }
+    .graph-node span { font-size: 8px; }
+    .graph-node-core {
+      min-width: 128px;
+      padding: 12px 14px;
+    }
+    .graph-node-core strong { font-size: 17px; }
+    .interlude-section { gap: 28px; }
+    .interlude-poster { min-height: 520px; }
+    .interlude-poster video {
+      bottom: 14px;
+      right: 14px;
+      width: min(56vw, 240px);
+    }
+    .usage-comparison-stage { aspect-ratio: auto; min-height: 520px; }
+    .usage-stage-copy { max-width: calc(100% - 36px); }
+    .usage-stage-copy strong { font-size: 28px; }
+    .coverage-slider { aspect-ratio: 4 / 3; }
+    .motor-product-shell { min-height: 360px; }
+    .motor-callouts { grid-template-columns: 1fr; }
+    .technical-format-notes article { min-height: 190px; }
+    .hero-3d { min-height: 560px; }
+    #gymera-hero-canvas { height: 560px; min-height: 560px; }
+    .hero-3d-copy { bottom: 48px; }
+    .hero-sequence { aspect-ratio: auto; min-height: 1120px; }
+    .hero-media .hero-sequence-video,
+    .hero-media .hero-sequence-frame {
+      bottom: 0;
+      height: calc(100% - var(--hero-mobile-copy-height));
+      object-fit: contain;
+      object-position: center top;
+      top: var(--hero-mobile-copy-height);
+      width: 100%;
+    }
+    .hero-sequence-copy {
+      left: 0;
+      max-width: none;
+      top: 0;
+    }
+    .hero-sequence-copy h2 {
+      font-size: clamp(42px, 12vw, 52px);
+      max-width: 100%;
+    }
+    .hero-sequence-copy p {
+      font-size: 15px;
+      max-width: 100%;
+    }
+    .trainer-dashboard-video,
+    .trainer-dashboard-detail {
+      border-radius: 22px;
+    }
+    .trainer-dashboard-video {
+      padding: 6px;
+    }
+    .trainer-dashboard-video video {
+      border-radius: 16px;
+    }
+    .trainer-dashboard-detail {
+      padding: 26px;
+    }
+    .trainer-dashboard-detail h3 {
+      font-size: 38px;
+    }
+    .brief-section { gap: 24px; }
+    .brief-source-video { margin-top: 0; }
+    .render-gallery figure img,
+    .render-main img {
+      aspect-ratio: 4 / 3;
+    }
+    h2 { font-size: clamp(32px, 12vw, 48px); }
+  }
+
+  /* PROKHA · shared outer case shell. Product-specific colors, media, UI and scenes above are retained. */
+  :root{--portfolio-bg:#fafafa;--surface:#fff;--case-ink:#09090b;--case-muted:#5b5b63;--case-line:#d9d9df;--case-pale:#f1f1f3;--prokha-blue:#2457f5;--display:Archivo,Arial,sans-serif;--body:"Space Grotesk",Arial,sans-serif}
+  :root[data-theme="dark"]{color-scheme:dark;--portfolio-bg:#18191c;--surface:#202125;--case-ink:#f4f3f0;--case-muted:#bcbec6;--case-line:#45464c;--case-pale:#202125}
+  body{background:var(--portfolio-bg);color:var(--ink);font-family:var(--body)}
+  main{max-width:1800px;margin:auto;grid-template-columns:clamp(210px,19.5vw,280px) minmax(0,1fr);transition:none}
+  .case-sidebar{position:sticky;top:var(--case-header-height,73px);display:flex;flex-direction:column;justify-content:flex-start;align-content:initial;height:auto;min-height:calc(100vh - var(--case-header-height,73px));max-height:calc(100vh - var(--case-header-height,73px));padding:40px 24px;gap:28px;overflow:auto;background:var(--portfolio-bg);color:var(--case-ink);border-color:var(--case-line)}
+  .case-sidebar nav{display:grid;gap:14px}
+  .case-sidebar nav a{font:400 14px/1.35 var(--body);text-transform:none;color:var(--case-muted)}
+  .case-sidebar nav a[aria-current="location"],.case-sidebar nav a:hover{color:var(--prokha-blue);font-weight:600}
+  .sidebar-title{font:600 28px/1.04 var(--display);letter-spacing:-.05em;margin:0}
+  .sidebar-subtitle{margin-top:8px;color:var(--case-muted);font:400 14px/1.45 var(--body)}
+  .case-back{display:inline-block;margin-bottom:24px;color:var(--case-ink);font:600 15px/1.35 var(--body);text-decoration:none}
+  .case-back:hover{color:var(--prokha-blue);text-decoration:underline}
+  .case-content>section{padding:clamp(48px,6vw,96px) clamp(24px,4vw,70px);border-bottom-color:var(--case-line)}
+  .case-content section[id],#figma-viewer{scroll-margin-top:calc(var(--case-header-height,73px) + var(--case-chapter-height,0px) + 8px)}
+  .case-content>section.case-introduction{background:var(--portfolio-bg);color:var(--case-ink);border-bottom:1px solid var(--case-line)}
+  .case-introduction h1{font:600 clamp(48px,7vw,100px)/.96 var(--display);letter-spacing:-.055em;hyphens:none;max-width:none;margin:0 0 28px;overflow-wrap:anywhere}
+  .case-introduction h1 span{display:block;color:var(--prokha-blue);font-weight:500;overflow-wrap:anywhere}
+  .case-intro-text{font:400 clamp(18px,1.55vw,22px)/1.55 var(--body);color:var(--case-muted);max-width:760px;margin:0 0 36px}
+  .case-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--case-line)}
+  .case-facts div{display:block;border-top:0;border-bottom:1px solid var(--case-line);padding:16px 16px 16px 0}
+  .case-facts dt{color:var(--case-muted);font:600 14px/1.35 var(--body);letter-spacing:.05em}
+  .case-facts dd{font:400 16px/1.55 var(--body);text-align:left;margin-top:6px;overflow-wrap:anywhere}
+  .case-intro-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+  .case-action{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding-inline:18px;border:1px solid var(--case-ink);font:600 15px/1.35 var(--body);border-radius:0;text-decoration:none;color:var(--case-ink)}
+  .case-action.dark{background:var(--case-ink);color:var(--portfolio-bg)}
+  .case-action:hover{background:var(--prokha-blue);border-color:var(--prokha-blue);color:white}
+  .case-content>section.hero{padding:0!important}
+  .hero,.hero-sequence{min-height:calc(100svh - var(--case-header-height,73px))}
+  .case-content>section>.section-copy,.case-content>section>.result-copy{max-width:none}
+  .case-content>section>.section-copy>h2,.case-content>section>.section-copy .prokha-chapter-row>h2,.case-content>section>.result-copy>h2,.case-content>section>.result-copy .prokha-chapter-row>h2{font:600 clamp(34px,4vw,56px)/1.04 var(--display);letter-spacing:-.05em}
+  .section-copy>p:last-child,.result-copy>p:last-child{max-width:760px;font:400 18px/1.55 var(--body);margin-top:18px}
+  .brief-section,.quick-read,.contribution-section,.highlights,.result{display:block}
+  .brief-source-video,.quick-grid,.contribution-grid,.highlight-grid{margin-top:32px}
+  .contribution-grid,.highlight-grid{grid-column:1/-1}
+  .coverage-section,.highlights{background:var(--portfolio-bg)}
+  .coverage-section>.section-copy,.highlights>.section-copy{color:var(--case-ink)}
+  .coverage-section>.section-copy>p:last-child,.highlights>.section-copy>p:last-child{color:var(--case-muted)}
+  .gymera-figma-viewer{margin-top:42px}
+  .gymera-figma-viewer h3{font:600 clamp(24px,3vw,34px)/1.12 var(--display);letter-spacing:-.035em;margin:0 0 18px}
+  .gymera-figma-viewer iframe{display:block;width:100%;height:clamp(420px,68vh,720px);border:1px solid var(--case-line);border-radius:4px;background:#fff}
+  .gymera-figma-viewer p{text-align:right;margin:14px 0 0;font:400 13px/1.35 var(--body)}
+  .gymera-figma-viewer p a{text-decoration:underline;text-underline-offset:3px}
+  .next-project{padding-top:22px;padding-bottom:70px;background:var(--portfolio-bg);color:var(--case-ink)}
+  .next-project a{display:block;text-decoration:none;color:inherit}
+  .next-project-copy{display:flex;gap:20px;align-items:flex-end;justify-content:space-between;border-top:1px solid var(--case-line);padding:24px 0}
+  .next-project-copy p{font-size:15px;margin:0 0 12px;color:var(--case-muted)}
+  .next-project-copy h2{font:600 clamp(36px,5vw,70px)/1.03 var(--display);letter-spacing:-.05em;margin:0}
+  .next-project-copy>span{font-size:clamp(36px,5vw,68px);color:var(--prokha-blue)}
+  .next-project-cover{overflow:hidden;aspect-ratio:16/8;background:var(--surface)}
+  .next-project-cover img{display:block;object-fit:cover;object-position:center;width:100%;height:100%;transition:transform .65s cubic-bezier(.22,.7,.2,1)}
+  .next-project a:hover .next-project-cover img{transform:scale(1.035)}
+  .next-project a:hover h2{color:var(--prokha-blue)}
+  .case-chapter-nav,.mobile-back{display:none}
+  @media(max-width:1180px){
+    main{grid-template-columns:1fr}
+    .case-sidebar{display:none}
+    .mobile-back{display:inline-block}
+    .case-chapter-nav{display:block;position:sticky;top:var(--case-header-height,73px);z-index:35;background:var(--portfolio-bg);border-bottom:1px solid var(--case-line);width:100%;min-width:0}
+    .case-chapter-track{display:flex;align-items:stretch;gap:clamp(20px,4vw,36px);padding:0 clamp(20px,6vw,80px);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;white-space:nowrap;touch-action:pan-x pan-y;min-height:48px}
+    .case-chapter-track::-webkit-scrollbar{display:none}
+    .case-chapter-track a{display:flex;align-items:center;position:relative;min-height:48px;flex:none;color:var(--case-muted);font:500 15px/1.2 var(--body);text-decoration:none;text-transform:none}
+    .case-chapter-track a[aria-current="location"]{color:var(--prokha-blue);font-weight:600}
+    .case-chapter-track a[aria-current="location"]::after{content:"";position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--prokha-blue)}
+  }
+  @media(max-width:760px){
+    .case-content>section{padding:48px 20px}
+    .case-introduction h1{font-size:clamp(40px,10.5vw,66px)}
+    .case-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .case-facts div{padding:12px 10px 12px 0}
+    .case-intro-actions .case-action{min-height:50px}
+    .case-chapter-track{padding-inline:20px;gap:24px}
+    .case-chapter-track a{font-size:14px}
+    .case-content>section>.section-copy>h2,.case-content>section>.section-copy .prokha-chapter-row>h2,.case-content>section>.result-copy>h2,.case-content>section>.result-copy .prokha-chapter-row>h2{font-size:clamp(30px,8vw,42px)}
+    .section-copy>p:last-child,.result-copy>p:last-child{font-size:16px}
+    .hero-sequence{min-height:1120px}
+    .gymera-figma-viewer iframe{height:60svh;min-height:320px}
+    .next-project{padding-bottom:45px}
+  }
+  @media(prefers-reduced-motion:reduce){.next-project-cover img{transition:none!important}}
+
+
+  .case-global-header{position:sticky;top:0;z-index:40;min-height:73px;padding:0 clamp(20px,4vw,64px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:28px;background:rgba(250,250,250,.96);color:#09090b;border-bottom:1px solid #d9d9df;backdrop-filter:blur(16px);font-family:"Space Grotesk",Arial,sans-serif;transition:background .3s,color .3s}
+  .case-global-header .portfolio-wordmark{justify-self:start}
+  .case-global-header nav{display:flex;align-items:stretch;align-self:stretch;gap:48px;justify-self:center}
+  .case-global-header nav a,.case-mail-link{font-size:15px;font-weight:600;display:flex;align-items:center;position:relative;text-decoration:none;color:inherit;white-space:nowrap}
+  .case-mail-link{gap:6px;justify-self:end}
+  .case-global-header nav a:hover,.case-mail-link:hover,.case-global-header nav a[aria-current="location"]{color:#2457f5}
+  .case-global-header nav a[aria-current="location"]::after{content:"";position:absolute;bottom:-1px;height:1px;left:0;right:0;background:#2457f5}
+  :root[data-theme="dark"] .case-global-header{background:#18191c;color:#f4f3f0;border-color:#45464c}
+  .case-global-header[data-zone="contact"]{background:#09090b;color:white;border-bottom-color:rgba(255,255,255,.16)}
+  .case-mobile-tabbar{display:none}
+  @media(max-width:1050px){.case-global-header nav{gap:32px}}
+  @media(max-width:760px){
+    .case-global-header{min-height:64px;grid-template-columns:1fr auto;padding-inline:20px;gap:12px}
+    .case-global-header nav{display:none}
+    .case-mail-link{font-size:14px;min-height:44px}
+    .case-mobile-tabbar{display:grid;position:fixed;inset:auto 0 0;z-index:50;grid-template-columns:repeat(3,minmax(0,1fr));min-height:68px;padding:4px 12px calc(4px + env(safe-area-inset-bottom,0px));border-top:1px solid #d9d9df;background:#fafafa;color:#09090b;font-family:"Space Grotesk",Arial,sans-serif}
+    :root[data-theme="dark"] .case-mobile-tabbar{background:#18191c;color:#f4f3f0;border-color:#45464c}
+    .case-mobile-tabbar[data-zone="contact"]{background:#09090b;color:white;border-top-color:rgba(255,255,255,.16)}
+    .case-mobile-tabbar a{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;min-height:58px;font-size:12px;line-height:1.2;font-weight:600;text-decoration:none;color:inherit}
+    .case-mobile-tabbar a svg{width:24px;height:24px}
+    .case-mobile-tabbar a[aria-current="location"]{color:#2457f5}
+    :root[data-theme="dark"] .case-mobile-tabbar a[aria-current="location"],.case-mobile-tabbar[data-zone="contact"] a[aria-current="location"]{color:#fff}
+    :root[data-theme="dark"] .case-mobile-tabbar a[aria-current="location"] svg,.case-mobile-tabbar[data-zone="contact"] a[aria-current="location"] svg{color:#2457f5}
+    body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+    html{scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  }
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+  .case-global-header .logo-shuffle-glyph{display:inline-block;text-align:center;vertical-align:baseline;line-height:1;letter-spacing:inherit;color:inherit}
+
+.prokha-chapter-row{display:flex;align-items:flex-start;justify-content:space-between;gap:clamp(12px,3vw,40px);width:100%;min-width:0;box-sizing:border-box}.prokha-chapter-row>h2{min-width:0;margin-block-start:0;flex:0 1 auto}.prokha-chapter-meta{font:600 13px/1.35 "Space Grotesk",Arial,sans-serif!important;letter-spacing:.045em;text-transform:uppercase;text-align:right;color:#2457f5;display:block;box-sizing:border-box;overflow-wrap:anywhere;white-space:normal;padding-top:.42em;flex:0 0 auto;max-width:31%;margin-left:auto}.section-dark .prokha-chapter-meta,.technical-motion-section .prokha-chapter-meta,.result .prokha-chapter-meta{color:#8ba4ff}.prokha-chapter-context{display:block;color:inherit;font:inherit;opacity:.72;font-size:11px;letter-spacing:.02em;margin-top:3px}@media(max-width:760px){.prokha-chapter-row{flex-direction:column;gap:7px}.prokha-chapter-row>h2{max-width:100%;width:auto}.prokha-chapter-meta{order:-1;max-width:100%;padding-top:0;align-self:flex-end;font-size:11px!important}}
+.portfolio-wordmark{font:900 28px/1 Archivo,Arial,sans-serif;color:#2457f5!important;letter-spacing:-.05em;text-decoration:none}.preview-contact{padding:clamp(42px,8vw,110px) clamp(20px,5vw,72px) 28px;background:#2457f5;color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:32px}.preview-contact h2{color:#fff;font:600 clamp(32px,5vw,68px)/1.04 Archivo,Arial,sans-serif;letter-spacing:-.05em}.preview-contact>a{align-self:center;justify-self:end;text-decoration:underline;font:500 clamp(15px,2vw,24px)/1.4 "Space Grotesk",sans-serif}.preview-contact footer{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #fff5;padding-top:24px}.preview-contact footer p{font-size:12px}.preview-contact footer div{display:flex;gap:24px;align-items:center}.preview-theme{width:44px;height:44px;border:0;background:transparent;color:#fff;font-size:24px;cursor:pointer}@media(max-width:760px){.preview-contact{grid-template-columns:1fr}.preview-contact>a{justify-self:start}.preview-contact footer p{display:none}.preview-contact footer div{justify-content:space-between;width:100%}}</style></head>
+  <body>
+    <header class="case-global-header" data-local-case-nav="true">
+  <a class="portfolio-wordmark" href="https://a-prokhorovych.github.io/portfolio/" aria-label="PROKHA · Portfolio Startseite">PROKHA</a>
+  <nav aria-label="Hauptnavigation">
+    <a href="https://a-prokhorovych.github.io/portfolio/#work" aria-current="location">Arbeiten</a>
+    <a href="https://a-prokhorovych.github.io/portfolio/#profile">Profil</a>
+    <a href="#contact">Kontakt</a>
+  </nav>
+  <a class="case-mail-link" href="mailto:prohorovichandrey@gmail.com">E-Mail schreiben <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
+</header>
+<nav class="case-mobile-tabbar" aria-label="Mobile Hauptnavigation"><a href="https://a-prokhorovych.github.io/portfolio/#work" aria-current="location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/></svg><span>Arbeiten</span></a><a href="https://a-prokhorovych.github.io/portfolio/#profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="7.5" r="3.75"/><path d="M4.5 21v-2a7.5 7.5 0 0 1 15 0v2"/></svg><span>Profil</span></a><a href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.7 6.5 8.3 6.6 8.3-6.6"/></svg><span>Kontakt</span></a></nav>
+
+    <main>
+      <aside class="case-sidebar" id="case-sidebar">
+        <div>
+          <a class="case-back" href="https://a-prokhorovych.github.io/portfolio/#work">← Zurück zu den Arbeiten</a>
+          <h2 class="sidebar-title">Gymera.</h2>
+          <p class="sidebar-subtitle">Product Design · Fitness Tech · 2025</p>
+        </div>
+        <nav aria-label="Abschnitte der Fallstudie"><a href="#brief">Konzept</a><a href="#technical-story">Motion &amp; Visuals</a><a href="#figma-system">Website-System</a><a href="#beitrag">Arbeitsweise</a><a href="#produkt">Produkt</a><a href="#app">App UI</a><a href="#kit">Designsystem</a><a href="#result">Ergebnis</a></nav>
+      </aside>
+
+      <article class="case-content">
+        <section class="case-introduction" id="start">
+          <a class="case-back mobile-back" href="https://a-prokhorovych.github.io/portfolio/#work">← Zurück zu den Arbeiten</a>
+          <h1>Gymera.<span>Fitness-Technologie.</span></h1>
+          <p class="case-intro-text">Ein KI-Fitnessgerät für den europäischen Markt: vom vorhandenen Produktmaterial zur eigenständigen visuellen Welt, Website, App und zum modularen Designsystem.</p>
+          <dl class="case-facts"><div><dt>Projekt</dt><dd>Gymera</dd></div><div><dt>Bereich</dt><dd>Fitness Tech</dd></div><div><dt>Jahr</dt><dd>2025</dd></div><div><dt>Rolle</dt><dd>Product Story, Website System, Visual Direction</dd></div><div><dt>Technologien</dt><dd>Figma · Blender · After Effects · KI-Bildgenerierung</dd></div></dl>
+          <div class="case-intro-actions">
+            <a class="case-action dark" href="#figma-viewer">Figma ansehen ↓</a>
+            <a class="case-action" data-owner-only data-edit-only hidden href="https://a-prokhorovych.github.io/portfolio/editor/?project=gymera">Редактировать</a>
+          </div>
+        </section>
+        <nav class="case-chapter-nav" data-case-chapter-nav aria-label="Abschnitte der Fallstudie"><div class="case-chapter-track"><a href="#brief">Konzept</a><a href="#technical-story">Motion &amp; Visuals</a><a href="#figma-system">Website-System</a><a href="#beitrag">Arbeitsweise</a><a href="#produkt">Produkt</a><a href="#app">App UI</a><a href="#kit">Designsystem</a><a href="#result">Ergebnis</a></div></nav>
+
+        <section id="ueberblick" class="hero">
+          <div
+            class="hero-media hero-sequence"
+            data-gymera-sequence
+          >
+            <div class="hero-sequence-bg" aria-hidden="true"></div>
+            <img class="hero-sequence-logo" src="https://a-prokhorovych.github.io/portfolio/projects/gymera/logo.svg" alt="" loading="eager" aria-hidden="true" />
+            <video class="hero-sequence-video" autoplay muted loop playsinline preload="auto" poster="https://a-prokhorovych.github.io/portfolio/projects/gymera/blender-renders/gymera-turntable-transparent-frames/frame_0001.png">
+              <source src="https://a-prokhorovych.github.io/portfolio/projects/gymera/blender-renders/gymera-turntable-transparent-alpha.webm" type="video/webm" />
+            </video>
+            <img
+              class="hero-sequence-frame"
+              src="https://a-prokhorovych.github.io/portfolio/projects/gymera/blender-renders/gymera-turntable-transparent-frames/frame_0001.png"
+              alt="Gymera 3D Produktsequenz mit rotierendem Trainingsgeraet"
+              loading="eager"
+              decoding="async"
+            />
+            <div class="hero-sequence-copy">
+              <span class="hero-sequence-kicker">Fitness Tech · Product Experience</span>
+              <h2>Aus einem chinesischen Trainingsgeraet wird eine europaeische Produktstory</h2>
+              <p>
+                Der Kunde wollte ein AI-Fitnessgeraet aus China in Europa verkaufen. Das Problem:
+                kein physisches Produkt, kein eigenes Shooting, nur ein wenig praesentabler Originalauftritt.
+                Meine Aufgabe war, daraus eine glaubwuerdige Marke, Website-Struktur und visuelle Welt
+                fuer europaeische Kunden zu bauen.
+              </p>
+            </div>
+            <span class="hero-sequence-caption">Ein Render-Ergebnis fuer dieses Projekt</span>
+          </div>
+        </section>
+
+        <section id="brief" class="brief-section" aria-labelledby="brief-title">
+          <div class="section-copy">
+            <div class="prokha-chapter-row"><h2 id="brief-title">Was war die eigentliche Aufgabe?</h2><span class="prokha-chapter-meta">01 / Konzept<span class="prokha-chapter-context">Real brief</span></span></div>
+            <p>
+              Gymera war zu diesem Zeitpunkt weniger ein fertiger europaeischer Brand als eine
+              Business-Idee: ein bestehendes AI-Trainingsgeraet sollte in Europa vertrieben werden.
+              Ich musste also nicht nur eine Oberflaeche gestalten, sondern erst einmal zeigen,
+              warum dieses Produkt fuer europaeische Nutzer, Hotels, Offices, Trainer und Reha-Zentren
+              interessant sein koennte.
+            </p>
+          </div>
+          <figure class="brief-source-video">
+            <video autoplay muted loop playsinline preload="metadata" poster="https://a-prokhorovych.github.io/portfolio/projects/gymera/motor-demo/gymera-brief-source-poster.jpg">
+              <source src="https://a-prokhorovych.github.io/portfolio/projects/gymera/motor-demo/gymera-brief-source.mp4" type="video/mp4" />
+            </video>
+            <figcaption>Original source material · funktional, aber noch nicht europaeisch inszeniert</figcaption>
+          </figure>
+        </section>
+
+        <section class="brief-constraints-section" aria-labelledby="brief-constraints-title">
+          <div class="section-copy">
+            <p class="eyebrow">Constraints</p>
+            <h2 id="brief-constraints-title">Welche Bedingungen haben den Designprozess bestimmt?</h2>
+          </div>
+          <div class="brief-grid">
+            
+              <article>
+                <h3>Business context</h3>
+                <p>Der Kunde wollte ein bestehendes chinesisches AI-Fitnessgeraet nach Europa bringen und als lokaler Partner, Distributor oder Dealer auftreten.</p>
+              </article>
+            
+              <article>
+                <h3>Main constraint</h3>
+                <p>Das Geraet war nicht verfuegbar. Es gab kein eigenes Fotoshooting, keine europaeischen Lifestyle-Bilder und nur begrenzt belastbare Produktassets.</p>
+              </article>
+            
+              <article>
+                <h3>Design challenge</h3>
+                <p>Meine Aufgabe war, aus offenen Quellen, 3D/AI-Visuals und Figma-Frames eine praesentable europaeische Produktwelt zu bauen.</p>
+              </article>
+            
+              <article>
+                <h3>Design scope</h3>
+                <p>Der Case fuehrt durch Recherche, visuelle Richtung, Seitenlogik und Entscheidungen, die aus sehr begrenztem Material entstanden sind.</p>
+              </article>
+            
+          </div>
+        </section>
+
+        <section class="product-render-section" aria-labelledby="product-render-title">
+          <div class="section-copy">
+            <p class="eyebrow">Asset rescue</p>
+            <h2 id="product-render-title">Welches Ausgangsmaterial konnte gerettet werden?</h2>
+            <p>
+              Weil kein eigenes Produkt fuer Foto oder Video verfuegbar war, musste ich zuerst klaeren,
+              welche Quellen ueberhaupt tragfaehig waren: 3D-nahe Produktansichten, einzelne Hero-Motive
+              und Rohmaterial aus der chinesischen Kommunikation.
+            </p>
+          </div>
+
+          <figure class="rescue-showcase">
+            <div class="rescue-artifact-grid">
+              
+                <img src="https://a-prokhorovych.github.io/portfolio/projects/gymera/source-material-photo-01.jpeg" alt="Gymera visual reconstruction: Client source photo" loading="lazy" />
+              
+                <img src="https://a-prokhorovych.github.io/portfolio/projects/gymera/source-material-photo-02.jpeg" alt="Gymera visual reconstruction: Client source detail" loading="lazy" />
+              
+                <img src="https://a-prokhorovych.github.io/portfolio/projects/gymera/blender-renders/gymera-main-blender.png" alt="Gymera visual reconstruction: Raw 3D preview" loading="lazy" />
+              
+                <img src="https://a-prokhorovych.github.io/portfolio/projects/gymera/technical-data-first-concept.png" alt="Gymera visual reconstruction: Original feature overview" loading="lazy" />
+              
+            </div>
+            <figcaption>Asset rescue · rohe Kundenmaterialien und unfertige 3D-Previews als Ausgangspunkt</figcaption>
+          </figure>
+        </section>
+
+        <section class="asset-method-section" aria-labelledby="asset-method-title">
+          <div class="section-copy">
+            <p class="eyebrow">Reconstruction method</p>
+            <h2 id="asset-method-title">Wie wurde daraus eine hochwertigere Produktwelt?</h2>
+            <p>
+              Erst danach begann die eigentliche Uebersetzung: vorhandene Assets wurden sortiert,
+              mit 3D und Retusche stabilisiert und in eine europaeische Fitness-Tech-Bildsprache
+              ueberfuehrt. So entstand ein visuelles System, das fuer Hero, Motion, Website und
+              Praesentationsmaterial funktionieren konnte.
+            </p>
+          </div>
+          <div class="proof-grid product-proof">
+            
+              <article>
+                <span>01</span>
+                <h3>Kein Produkt vor Ort</h3>
+                <p>Es gab kein physisches Geraet fuer ein eigenes Shooting. Die Produktwirkung musste aus vorhandenen Referenzen rekonstruiert werden.</p>
+              </article>
+            
+              <article>
+                <span>02</span>
+                <h3>Visuelle Uebersetzung</h3>
+                <p>Graphit, schwarzer Screen, aqua Glas und kontrollierte Studio-Lichter bilden die Bruecke zwischen chinesischer Quelle, 3D und europaeischer Website.</p>
+              </article>
+            
+              <article>
+                <span>03</span>
+                <h3>Website-ready story</h3>
+                <p>Die Produktinszenierung funktioniert als Hero, Motion-Clip, WebGL/canvas Szene und als Beweis fuer eine hochwertigere Markenrichtung.</p>
+              </article>
+            
+          </div>
+        </section>
+
+        <section id="technical-story" class="technical-motion-section" aria-labelledby="technical-motion-title">
+          <div class="section-copy">
+            <div class="prokha-chapter-row"><h2 id="technical-motion-title">Wie wurde daraus ein 3D-Motion-Modul?</h2><span class="prokha-chapter-meta">02 / Motion &amp; Visuals<span class="prokha-chapter-context">Motion format</span></span></div>
+            <p>
+              Fuer die Website habe ich dieselben Feature-Punkte als Makrokamera-Flug gedacht.
+              Dafuer musste ich mich in Blender einarbeiten, die vorhandenen unfertigen 3D-Modelle
+              neu ausleuchten, Render und Animation bauen und die Stops spaeter mit Texten und
+              Markierungen in After Effects ergaenzen.
+            </p>
+          </div>
+
+          <div class="technical-video-layout">
+            <figure class="technical-video-frame">
+              <video autoplay muted loop playsinline preload="metadata" poster="https://a-prokhorovych.github.io/portfolio/projects/gymera/blender-renders/macro-drone-open/storyboard-preview-scene2/contact-points.jpg">
+                <source src="https://a-prokhorovych.github.io/portfolio/projects/gymera/blender-renders/macro-drone-open/storyboard-preview-scene2/gymera-macro-drone-scene2-points.mp4" type="video/mp4" />
+              </video>
+              <figcaption>03 · 3D macro drone video · feature points as motion module</figcaption>
+            </figure>
+
+            <div class="technical-format-notes">
+              <article>
+                <span>Website</span>
+                <h3>Motion erklaert Details im Produktkontext</h3>
+                <p>
+                  Das Video wurde als Website-Modul integriert, damit technische Features nicht
+                  wie eine Liste wirken, sondern wie ein gefuehrter Blick auf das Produkt.
+                </p>
+              </article>
+              <article>
+                <span>System</span>
+                <h3>Ein Inhalt, zwei Formate</h3>
+                <p>
+                  Die statische Infografik und das Motion-Video nutzen dieselbe Logik, aber jeweils
+                  in dem Format, das fuer den Kanal besser funktioniert.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="technical-infographic-section" aria-labelledby="technical-infographic-title">
+          <div class="section-copy">
+            <p class="eyebrow">Static format</p>
+            <h2 id="technical-infographic-title">Wie wurde daraus ein ruhiges Infografik-Modul?</h2>
+            <p>
+              Nach Kundenwunsch wurde aus der bewegten 3D-Idee ein statischer Block entwickelt:
+              ein klares Standbild mit kurzer Feature-Erklaerung, das auf der Website, in Booklets
+              und in gedruckten Unterlagen funktionieren kann.
+            </p>
+          </div>
+
+          <div class="technical-static-layout">
+            <figure class="technical-process-card technical-process-card-infographic">
+              <img
+                src="https://a-prokhorovych.github.io/portfolio/projects/gymera/technical-data-infographic.jpg"
+                alt="Gymera Technische Daten Infografik fuer Website und Booklet"
+                loading="lazy"
+              />
+              <figcaption>
+                <strong>Infografik fuer Web und Print</strong>
+                <span>Die Infografik funktioniert als statischer Abschnitt auf der Website und als wiederverwendbares Motiv fuer Booklets.</span>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="source-strategy-section" aria-labelledby="source-strategy-title">
+          <div class="section-copy">
+            <p class="eyebrow">Process</p>
+            <h2 id="source-strategy-title">Wie ich aus offenen Quellen ein verkaufbares System gebaut habe</h2>
+            <p>
+              Die wichtigste Designleistung lag im Kuratieren und Uebersetzen: Was aus China kam,
+              musste nicht nur schoener werden, sondern fuer den europaeischen Markt anders argumentieren.
+              Deshalb wurde aus einem Produkt eine modulare Website mit Use Cases, AI-Vorteilen,
+              Brand Story, Service-Logik und Dealer-Kontakt.
+            </p>
+          </div>
+          <div class="source-grid">
+            
+              <article>
+                <span>01 Audit</span>
+                <h3>Ich habe vorhandene chinesische Website- und Produktmaterialien geprueft: Was ist brauchbar, was wirkt billig, was muss neu erzaehlt werden?</h3>
+                <p></p>
+              </article>
+            
+              <article>
+                <span>02 Rebuild</span>
+                <h3>Produkt, Details und Raumsituationen wurden mit 3D, Retusche, Photobashing und AI-generierten Erweiterungen in bessere Kompositionen gebracht.</h3>
+                <p></p>
+              </article>
+            
+              <article>
+                <span>03 Europeanize</span>
+                <h3>Die Bildwelt wurde auf europaeische Zielgruppen, helle Wohnraeume, Offices, Hotels, Reha-Kontexte und Premium-Fitness ausgerichtet.</h3>
+                <p></p>
+              </article>
+            
+              <article>
+                <span>04 Sell</span>
+                <h3>Jede Seite fuehrt auf ein Geschaeftsziel: Interesse wecken, Segment erklaeren, Vertrauen schaffen und zum Dealer-Kontakt fuehren.</h3>
+                <p></p>
+              </article>
+            
+          </div>
+        </section>
+
+        <section class="media-break late-interlude-section media-break-rowing" aria-label="Immersive rowing visual">
+          <img src="https://a-prokhorovych.github.io/portfolio/projects/gymera/rowing-interlude.jpg" alt="Gymera Ruderszene auf dem Wasser als immersive Trainingswelt" loading="lazy" />
+          <video autoplay muted loop playsinline preload="metadata">
+            <source src="https://a-prokhorovych.github.io/portfolio/projects/gymera/rowing-interlude-small.mp4" type="video/mp4" />
+          </video>
+        </section>
+
+        <section class="reel-section" aria-labelledby="reel-title">
+          <div class="section-copy">
+            <p class="eyebrow">Visual concept</p>
+            <h2 id="reel-title">Training sollte sich wie Eintauchen anfuehlen, nicht wie Pflichtprogramm</h2>
+            <p>
+              Ein Teil der Bildwelt war bewusst weniger dokumentarisch und mehr atmosphaerisch:
+              Wasser, Licht, Yoga, Rudern, konzentrierte Koerperhaltung. Die Idee dahinter:
+              Gymera verkauft nicht nur Bewegung, sondern den Moment, in dem man den Raum vergisst
+              und in den Trainingsprozess eintaucht.
+            </p>
+          </div>
+          <div class="reel-frame">
+            <video controls preload="metadata" poster="https://a-prokhorovych.github.io/portfolio/projects/gymera/customer-overview.png">
+              <source src="https://a-prokhorovych.github.io/portfolio/projects/gymera/reel-preview.mp4" type="video/mp4" />
+            </video>
+            <span>Remotion Preview · Gymera Product Story Reel</span>
+          </div>
+          <div class="immersion-grid">
+            
+              <article>
+                <h3>Immersion statt Pflichttraining</h3>
+                <p>Gymera sollte sich nicht wie ein weiterer Fitnessapparat anfuehlen, sondern wie ein Einstieg in einen Trainingszustand.</p>
+              </article>
+            
+              <article>
+                <h3>Surreale Trainingswelten</h3>
+                <p>Yoga in einer Wasserlilien-Landschaft oder Rudern wie in einem Kajak-Setting waren bewusste Bildcodes fuer Fokus, Flow und mentale Flucht aus dem Raum.</p>
+              </article>
+            
+              <article>
+                <h3>AI als Begleiter</h3>
+                <p>Der Nutzer trainiert nicht allein: Analyse, Korrektur, Programmvorschlaege und Fortschritt werden als digitaler Coach inszeniert.</p>
+              </article>
+            
+          </div>
+        </section>
+
+        <section class="media-break website-motion-break" aria-label="Gymera immersive yoga visual">
+          <img src="https://a-prokhorovych.github.io/portfolio/projects/gymera/interlude-1.jpg" alt="Atmosphaerische Gymera Yoga-Visualisierung" loading="lazy" />
+          <video autoplay muted loop playsinline preload="metadata">
+            <source src="https://a-prokhorovych.github.io/portfolio/projects/gymera/interlude-video-small.mp4" type="video/mp4" />
+          </video>
+        </section>
+
+        <section id="figma-system" class="figma-system-section" aria-labelledby="figma-system-title">
+          <div class="section-copy">
+            <div class="prokha-chapter-row"><h2 id="figma-system-title">Aus der Produktidee wurde eine Website-Architektur</h2><span class="prokha-chapter-meta">03 / Website-System<span class="prokha-chapter-context">Website system</span></span></div>
+            <p>
+              Die Website war nicht als einfache Landingpage gedacht. Sie sollte Home, Produkt,
+              KI-Funktionen, Training Control, Use Cases, Brand Story, Service, Kaufen und Showrooms
+              verbinden. So wird aus einem importierten Geraet ein europaeisches Vertriebsprodukt
+              mit mehreren Einstiegen fuer unterschiedliche Zielgruppen.
+            </p>
+          </div>
+
+          <figure class="homepage-scroll-frame">
+            <div class="homepage-scroll-window">
+              <img src="https://a-prokhorovych.github.io/portfolio/projects/gymera/figma-home.jpg" alt="Gymera homepage system scrolling from hero to footer" loading="eager" />
+            </div>
+            <figcaption>Homepage system · automatischer Scroll vom Einstieg bis zum Seitenende</figcaption>
+          </figure>
+          <div id="figma-viewer" class="gymera-figma-viewer">
+            <h3>Prototyp in Figma.</h3>
+            <iframe src="https://embed.figma.com/proto/IE6PZUH0dMzRWi7p2RdpuB/Gymera?node-id=1215-11788&amp;starting-point-node-id=1215%3A11788&amp;embed-host=prokha&amp;theme=system" title="Gymera – Interaktiver Figma-Prototyp" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
+            <p><a href="https://www.figma.com/proto/IE6PZUH0dMzRWi7p2RdpuB/Gymera?node-id=1215-11788&amp;starting-point-node-id=1215%3A11788" target="_blank" rel="noreferrer">In Figma öffnen ↗</a></p>
+          </div>
+        </section>
+
+        <section class="brand-map-section" aria-labelledby="brand-map-title">
+          <div class="section-copy">
+            <p class="eyebrow">Brand and IA</p>
+            <h2 id="brand-map-title">Nicht nur Gymera, sondern auch der Brand des Distributors</h2>
+            <p>
+              Neben dem Produkt brauchte die Seite auch Vertrauen in den europaeischen Anbieter:
+              Wer verkauft das Geraet, warum ist er Partner, wie kam das Produkt vom Prototyp zur
+              Umsetzung und wo kann man Beratung bekommen? Logo, Farben und Sitemap zeigen diese
+              zweite Ebene: Produktmarke plus Anbieter-Story.
+            </p>
+          </div>
+
+          <div class="brand-color-stage">
+            <div class="brand-color-heading">
+              <p class="eyebrow">Brand color system</p>
+              <h3>Welche Farben tragen Produkt, Interface und Conversion?</h3>
+              <p>
+                Die Farbpalette trennt klare Aufgaben: Graphit und Weiss bilden die ruhige Basis,
+                Blau traegt Vertrauen und Bedienung, Aqua und Magenta markieren AI, Premium-Motion
+                und digitale Tiefe, Lime steht fuer Training und Fortschritt.
+              </p>
+            </div>
+
+            <div class="brand-color-grid" aria-label="Gymera brand color roles">
+              
+                <article class="brand-color-card is-dark" style="--swatch:#3C3C3C">
+                  <div class="brand-color-swatch">
+                    <span>#3C3C3C</span>
+                  </div>
+                  <div>
+                    <h4>Graphite</h4>
+                    <p>Base surface / technical product frame</p>
+                  </div>
+                </article>
+              
+                <article class="brand-color-card is-light" style="--swatch:#FFFFFF">
+                  <div class="brand-color-swatch">
+                    <span>#FFFFFF</span>
+                  </div>
+                  <div>
+                    <h4>White</h4>
+                    <p>Clean content surface and contrast text</p>
+                  </div>
+                </article>
+              
+                <article class="brand-color-card is-dark" style="--swatch:#0066FF">
+                  <div class="brand-color-swatch">
+                    <span>#0066FF</span>
+                  </div>
+                  <div>
+                    <h4>Dealer Blue</h4>
+                    <p>Primary CTA and dealer contact action</p>
+                  </div>
+                </article>
+              
+                <article class="brand-color-card is-dark" style="--swatch:#3692F5">
+                  <div class="brand-color-swatch">
+                    <span>#3692F5</span>
+                  </div>
+                  <div>
+                    <h4>Interface Blue</h4>
+                    <p>Navigation, highlights and UI feedback</p>
+                  </div>
+                </article>
+              
+                <article class="brand-color-card is-dark" style="--swatch:#50A1F4">
+                  <div class="brand-color-swatch">
+                    <span>#50A1F4</span>
+                  </div>
+                  <div>
+                    <h4>Render Blue</h4>
+                    <p>Product light, links and active states</p>
+                  </div>
+                </article>
+              
+                <article class="brand-color-card is-dark" style="--swatch:#5AF2D8">
+                  <div class="brand-color-swatch">
+                    <span>#5AF2D8</span>
+                  </div>
+                  <div>
+                    <h4>Aqua Glass</h4>
+                    <p>AI, motion and glass reflections</p>
+                  </div>
+                </article>
+              
+                <article class="brand-color-card is-dark" style="--swatch:#E55AF2">
+                  <div class="brand-color-swatch">
+                    <span>#E55AF2</span>
+                  </div>
+                  <div>
+                    <h4>Magenta Pulse</h4>
+                    <p>Premium accent and conversion moments</p>
+                  </div>
+                </article>
+              
+                <article class="brand-color-card is-dark" style="--swatch:#AFDA6C">
+                  <div class="brand-color-swatch">
+                    <span>#AFDA6C</span>
+                  </div>
+                  <div>
+                    <h4>Wellness Lime</h4>
+                    <p>Training, health and positive progress</p>
+                  </div>
+                </article>
+              
+            </div>
+
+            <div class="brand-gradient-grid" aria-label="Gymera brand gradients">
+              
+                <article class="brand-gradient-card" style="--from:#50A1F4; --to:#E55AF2">
+                  <div class="brand-gradient-swatch">
+                    <span>#50A1F4</span>
+                    <span>#E55AF2</span>
+                  </div>
+                  <div>
+                    <h4>CTA Gradient</h4>
+                    <p>Used for high-attention actions, campaign moments and premium glow.</p>
+                  </div>
+                </article>
+              
+                <article class="brand-gradient-card" style="--from:#50A1F4; --to:#5AF2D8">
+                  <div class="brand-gradient-swatch">
+                    <span>#50A1F4</span>
+                    <span>#5AF2D8</span>
+                  </div>
+                  <div>
+                    <h4>AI Gradient</h4>
+                    <p>Used for AI assistance, interface depth and technical confidence.</p>
+                  </div>
+                </article>
+              
+            </div>
+
+            <article class="type-card brand-type-card">
+              <img src="https://a-prokhorovych.github.io/portfolio/projects/gymera/fonts-w.svg" alt="Gymera typography system with font examples" loading="lazy" />
+            </article>
+          </div>
+
+          <div class="brand-story-grid">
+            <figure class="brand-artifact value-artifact">
+              <img src="https://a-prokhorovych.github.io/portfolio/projects/gymera/value-infographic.svg" alt="Gymera values infographic developed for brand communication" loading="eager" />
+            </figure>
+            <figure class="brand-artifact history-artifact">
+              <img src="https://a-prokhorovych.github.io/portfolio/projects/gymera/brand-history.svg" alt="Gymera brand history and product evolution visual" loading="eager" />
+            </figure>
+          </div>
+
+          <figure class="sitemap-graph-frame">
+            <img class="sitemap-graph-logo" src="https://a-prokhorovych.github.io/portfolio/projects/gymera/logo.svg" alt="" loading="lazy" aria-hidden="true" />
+            <div class="sitemap-graph" aria-label="Gymera sitemap graph">
+              <svg class="sitemap-lines" viewBox="0 0 100 62" aria-hidden="true" preserveAspectRatio="none">
+                <path d="M50 31 L24 12 M50 31 L48 10 M50 31 L73 13 M50 31 L20 31 M50 31 L80 30 M50 31 L30 50 M50 31 L52 53 M50 31 L76 50" />
+                <path d="M24 12 L48 10 L73 13 M20 31 L30 50 L52 53 L76 50 L80 30" />
+                <path d="M48 10 L80 30 M73 13 L76 50 M20 31 L24 12" />
+              </svg>
+              <div class="graph-node graph-node-core" style="--x:50%; --y:50%;">
+                <span>Core</span>
+                <strong>Gymera</strong>
+              </div>
+              <div class="graph-node" style="--x:24%; --y:16%;">
+                <span>Entry</span>
+                <strong>Homepage</strong>
+              </div>
+              <div class="graph-node" style="--x:48%; --y:12%;">
+                <span>Product</span>
+                <strong>Funktionen</strong>
+              </div>
+              <div class="graph-node" style="--x:73%; --y:17%;">
+                <span>AI layer</span>
+                <strong>KI-Funktionen</strong>
+              </div>
+              <div class="graph-node" style="--x:20%; --y:50%;">
+                <span>Control</span>
+                <strong>Training Dashboard</strong>
+              </div>
+              <div class="graph-node" style="--x:80%; --y:48%;">
+                <span>Conversion</span>
+                <strong>Kaufen</strong>
+              </div>
+              <div class="graph-node" style="--x:30%; --y:80%;">
+                <span>Segments</span>
+                <strong>Einsatzbereiche</strong>
+              </div>
+              <div class="graph-node" style="--x:52%; --y:84%;">
+                <span>Trust</span>
+                <strong>Showrooms</strong>
+              </div>
+              <div class="graph-node" style="--x:76%; --y:78%;">
+                <span>Support</span>
+                <strong>Service</strong>
+              </div>
+              <div class="graph-node graph-node-small" style="--x:13%; --y:68%;">
+                <strong>Technische Daten</strong>
+              </div>
+              <div class="graph-node graph-node-small" style="--x:88%; --y:66%;">
+                <strong>Ueber uns</strong>
+              </div>
+              <div class="graph-node graph-node-small" style="--x:62%; --y:32%;">
+                <strong>Brand Story</strong>
+              </div>
+            </div>
+            <figcaption>Sitemap graph · Seitenlogik als Obsidian-artige Struktur auf Gymera Brand-Hintergrund</figcaption>
+          </figure>
+        </section>
+
+        <section class="interlude-section" aria-label="Visuelle Trennbilder">
+          <figure class="feature-bridge-stage">
+            <div class="auto-slider feature-bridge-slider instant-three-slider">
+              
+                <img src="https://a-prokhorovych.github.io/portfolio/projects/gymera/feature-bridge/bridge-1.jpg" alt="Gymera feature bridge: Feature bridge 1" loading="lazy" />
+              
+                <img src="https://a-prokhorovych.github.io/portfolio/projects/gymera/feature-bridge/bridge-2.jpg" alt="Gymera feature bridge: Feature bridge 2" loading="lazy" />
+              
+                <img src="https://a-prokhorovych.github.io/portfolio/projects/gymera/feature-bridge/bridge-3.jpg" alt="Gymera feature bridge: Feature bridge 3" loading="lazy" />
+              
+            </div>
+            <figcaption>Feature bridge · drei kompakte Uebergangsvarianten fuer Produktvorteile</figcaption>
+          </figure>
+        </section>
+
+        <section class="usage-comparison-section" aria-labelledby="usage-comparison-title">
+          <div class="section-copy">
+            <p class="eyebrow">Segment strategy</p>
+            <h2 id="usage-comparison-title">Use Cases als Einstieg in innere Landingpages</h2>
+            <p>
+              Ein wichtiger Teil der Website war die Frage: Wo kann man diesen Trainer ueberhaupt
+              einsetzen? Deshalb plante ich innere Seiten fuer Home, Hotels, Offices, Fitnessclubs,
+              Trainer, Reha und weitere Premium-Kontexte. Der Block sollte Besucher nicht nur
+              inspirieren, sondern sie in den passenden Zielgruppenpfad fuehren.
+            </p>
+          </div>
+
+          <div class="einsatz-layout">
+            <div class="auto-slider einsatz-slider instant-five-slider">
+              
+                <img src="https://a-prokhorovych.github.io/portfolio/projects/gymera/einsatzbereiche/house-fitness.jpg" alt="Gymera Einsatzbereiche page: House Fitness" loading="eager" />
+              
+                <img src="https://a-prokhorovych.github.io/portfolio/projects/gymera/einsatzbereiche/hotel-fitness.jpg" alt="Gymera Einsatzbereiche page: Hotel Fitness" loading="eager" />
+              
+                <img src="https://a-prokhorovych.github.io/portfolio/projects/gymera/einsatzbereiche/office-fitness.jpg" alt="Gymera Einsatzbereiche page: Office Fitness" loading="eager" />
+              
+                <img src="https://a-prokhorovych.github.io/portfolio/projects/gymera/einsatzbereiche/personal-trainer.jpg" alt="Gymera Einsatzbereiche page: Personal Trainer" loading="eager" />
+              
+                <img src="https://a-prokhorovych.github.io/portfolio/projects/gymera/einsatzbereiche/rehabilitation.jpg" alt="Gymera Einsatzbereiche page: Rehabilitation" loading="eager" />
+              
+            </div>
+            <div class="einsatz-copy">
+              <span>Final direction</span>
+              <h3>Fuenf Segmentseiten statt einer allgemeinen Produktseite</h3>
+              <p>
+                Am Ende fuehrte die Website in fuenf klare Zielgruppenpfade:
+                House Fitness, Hotel Fitness, Office Fitness, Personal Trainer und Rehabilitation.
+                Diese Seiten und ihr visueller Stil wurden als eigene, von mir entwickelte
+                Einsatzbereiche aufgebaut.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="coverage-section" aria-labelledby="coverage-title">
+          <div class="section-copy">
+            <p class="eyebrow">Sales coverage</p>
+            <h2 id="coverage-title">Sales Coverage als Vertrauenslayer</h2>
+            <p>
+              Der Coverage-Slider zeigt, dass Gymera nicht nur als einzelnes Geraet gedacht ist,
+              sondern als europaeisches Vertriebs- und Showroom-System. Die Karten koennen im
+              Produktcase erklaeren, wo Beratung, Testtraining und regionale Praesenz stattfinden.
+            </p>
+          </div>
+          <div class="coverage-showroom-stage">
+            <div class="laptop-mockup" aria-label="Gymera sales coverage laptop mockup">
+              <div class="laptop-topbar">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <div class="laptop-screen">
+                <div class="auto-slider coverage-slider">
+                  
+                    <img src="https://a-prokhorovych.github.io/portfolio/projects/gymera/coverage-new/01.svg" alt="Gymera sales coverage: Coverage overview" loading="eager" />
+                  
+                    <img src="https://a-prokhorovych.github.io/portfolio/projects/gymera/coverage-new/02.svg" alt="Gymera sales coverage: Coverage Belgium" loading="eager" />
+                  
+                    <img src="https://a-prokhorovych.github.io/portfolio/projects/gymera/coverage-new/03.svg" alt="Gymera sales coverage: Coverage Germany" loading="eager" />
+                  
+                    <img src="https://a-prokhorovych.github.io/portfolio/projects/gymera/coverage-new/04.svg" alt="Gymera sales coverage: Coverage France" loading="eager" />
+                  
+                    <img src="https://a-prokhorovych.github.io/portfolio/projects/gymera/coverage-new/05.svg" alt="Gymera sales coverage: Coverage Italy" loading="eager" />
+                  
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="quick-read" aria-label="5-second portfolio read">
+          <div class="section-copy">
+            <p class="eyebrow">5-second read</p>
+            <h2>Was man sofort verstehen soll</h2>
+          </div>
+          <div class="quick-grid">
+            
+              <article>
+                <span>Aufgabe</span>
+                <p>Ein chinesisches KI-Fitnessgeraet ohne physisches Muster fuer den europaeischen Markt glaubwuerdig positionieren.</p>
+              </article>
+            
+              <article>
+                <span>Mein Beitrag</span>
+                <p>Research, visuelle Rekonstruktion, europaeische Bildsprache, Website-Architektur, Segment-Landingpages, AI-Story und Service-Map.</p>
+              </article>
+            
+              <article>
+                <span>Ergebnis</span>
+                <p>Aus verstreuten Quellen wurde eine verkaufbare Produktwelt: Marke, Use Cases, App-Logik, Dealer-CTA und europaeische Vertriebsstruktur.</p>
+              </article>
+            
+              <article>
+                <span>Warum relevant</span>
+                <p>Der Case zeigt, dass ich nicht nur Oberflaechen gestalte, sondern ein unklares Produkt in eine nachvollziehbare Marktstory uebersetze.</p>
+              </article>
+            
+          </div>
+        </section>
+
+        <section id="beitrag" class="contribution-section">
+          <div class="section-copy">
+            <div class="prokha-chapter-row"><h2>Ich zeige nicht nur Screens, sondern meine Design-Entscheidungen</h2><span class="prokha-chapter-meta">04 / Arbeitsweise<span class="prokha-chapter-context">Mein Beitrag</span></span></div>
+            <p>
+              Der Case ist bewusst wie ein Hiring-Review aufgebaut: erst Kontext und Rolle,
+              dann die wichtigsten Produktentscheidungen, danach Screens und System. So wird
+              sichtbar, welche Probleme ich geloest habe und nicht nur, wie die Oberflaeche aussieht.
+            </p>
+          </div>
+          <div class="contribution-grid">
+            
+              <article>
+                <span>01</span>
+                <h3>Research</h3>
+                <p>Ich habe oeffentlich verfuegbares Material gesammelt, sortiert und als Basis fuer eine neue europaeische Produktkommunikation genutzt.</p>
+              </article>
+            
+              <article>
+                <span>02</span>
+                <h3>Visual Direction</h3>
+                <p>Ich habe das Geraet mit 3D, Photobashing und AI-generierten Szenen in hochwertigere Kontexte uebersetzt.</p>
+              </article>
+            
+              <article>
+                <span>03</span>
+                <h3>Website-System</h3>
+                <p>Ich habe aus einem einzelnen Produkt mehrere Zielgruppenpfade gebaut: Home, Office, Hotel, Club, Trainer und Reha.</p>
+              </article>
+            
+              <article>
+                <span>04</span>
+                <h3>AI &amp; Service</h3>
+                <p>Ich habe AI-Funktionen, Brand Story, Dealer-CTA und europaeische Showroom-Logik als verkaufsrelevante Module gedacht.</p>
+              </article>
+            
+          </div>
+        </section>
+
+        <section id="produkt" class="product-section">
+          <div class="section-copy">
+            <div class="prokha-chapter-row"><h2>Eine Website, die verschiedene Fitness-Kontexte bedienen kann</h2><span class="prokha-chapter-meta">05 / Produkt<span class="prokha-chapter-context">Product Website</span></span></div>
+            <p>
+              Die Landingpages arbeiten mit derselben visuellen Grammatik, wechseln aber die
+              Tonalitaet je nach Einsatzbereich: privat, Hotel, Unternehmen, Training oder
+              Rehabilitation.
+            </p>
+          </div>
+          <div class="segment-grid">
+            
+              <article>
+                <h3>Home Fitness</h3>
+                <p>Privates Training mit platzsparendem Setup und persoenlicher Steuerung.</p>
+              </article>
+            
+              <article>
+                <h3>Hotel Fitness</h3>
+                <p>Premium-Fitness als Service fuer Gaeste ohne grossen Raumaufwand.</p>
+              </article>
+            
+              <article>
+                <h3>Corporate Fitness</h3>
+                <p>Gesundheit und Bewegung im Arbeitsalltag mit messbarem Nutzen.</p>
+              </article>
+            
+              <article>
+                <h3>Personal Trainer</h3>
+                <p>Ein System fuer individuelle Betreuung und skalierbare Trainingsplaene.</p>
+              </article>
+            
+              <article>
+                <h3>Rehabilitation</h3>
+                <p>Programme fuer Erholung, Aufbau und kontrollierte Bewegung.</p>
+              </article>
+            
+          </div>
+          <figure class="wide-frame">
+            <img src="https://a-prokhorovych.github.io/portfolio/projects/gymera/dashboard-overview.png" alt="Gymera Website-System mit langen Produktseiten und Service-Modulen" loading="lazy" />
+            <figcaption>Website-System · Produktseiten, Service Center, Showrooms und Vision</figcaption>
+          </figure>
+        </section>
+
+        <section class="render-background-section" aria-label="Gymera dark studio render background" style="--render-bg:url(&quot;https://a-prokhorovych.github.io/portfolio/projects/gymera/blender-renders/gymera-competitor-style-dark-studio.png&quot;)">
+        </section>
+
+        <section id="app" class="app-section">
+          <div class="section-copy">
+            <div class="prokha-chapter-row"><h2>Erste Screens fuer Training, Steuerung und Fortschritt</h2><span class="prokha-chapter-meta">06 / App UI<span class="prokha-chapter-context">App und Dashboard</span></span></div>
+            <p>
+              Die App-Ebene konzentriert sich auf das, was Nutzer sofort verstehen muessen:
+              aktueller Trainingsstatus, Programm, Bewegungskontrolle, KI-Feedback und
+              Fortschritt ueber Zeit.
+            </p>
+          </div>
+
+          <div class="interface-stage">
+            <figure class="trainer-dashboard-video" aria-label="Gymera Training Dashboard Video">
+              <video autoplay muted loop playsinline preload="metadata">
+                <source src="https://a-prokhorovych.github.io/portfolio/projects/gymera/gymera-control-training-dashboard.mp4" type="video/mp4" />
+              </video>
+              <figcaption>GYMERA Control · Training Dashboard prototype</figcaption>
+            </figure>
+
+            <article class="trainer-dashboard-detail">
+              <span>GYMERA Control</span>
+              <h3>Training Dashboard</h3>
+              <p>
+                Der Screen zeigt die zentrale Trainingslogik: Verbindung, Programmstart,
+                Bewegungsfeedback und Fortschritt werden in einem Interface gebuendelt, das direkt
+                am Geraet funktionieren muss.
+              </p>
+              <ul>
+                <li>Klare Statusfuehrung vor und waehrend des Trainings</li>
+                <li>Reduzierte UI fuer schnelle Entscheidungen am Spiegel</li>
+                <li>Produktionsnaher Prototyp fuer Motion und Handoff</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="highlights">
+          <div class="section-copy">
+            <p class="eyebrow">Highlights</p>
+            <h2>Was der Case sichtbar macht</h2>
+          </div>
+          <div class="highlight-grid">
+            
+              <article>
+                <span>01</span>
+                <h3>Vom schwachen Ausgangsmaterial zur Marke</h3>
+                <p>Ich habe ein nicht praesentables chinesisches Produktumfeld in eine europaeische Fitness-Tech-Story uebersetzt.</p>
+              </article>
+            
+              <article>
+                <span>02</span>
+                <h3>Segmentierte Produktstory</h3>
+                <p>Die Website zeigt Gymera nicht als einzelnes Geraet, sondern als System fuer Home, Hotels, Offices, Clubs, Trainer und Rehabilitation.</p>
+              </article>
+            
+              <article>
+                <span>03</span>
+                <h3>KI als Verkaufsargument</h3>
+                <p>AI Mirror, Training Control, Dashboard und App-Screens machen sichtbar, warum das Produkt mehr als ein klassischer Trainer ist.</p>
+              </article>
+            
+          </div>
+        </section>
+
+        <section id="kit" class="kit-section">
+          <div class="section-copy">
+            <div class="prokha-chapter-row"><h2>Komponentenlogik statt zweiter Farbtafel</h2><span class="prokha-chapter-meta">07 / Designsystem<span class="prokha-chapter-context">UI Kit</span></span></div>
+            <p>
+              Die Farben und Brand-Basis sind oben im Brand-Block gebuendelt. Hier zeige ich nur,
+              wie daraus konkrete Interface-Module fuer Training, AI-Feedback und mobile Nutzung werden.
+            </p>
+          </div>
+          <div class="kit-grid">
+            <article class="component-card">
+              <h3>Components</h3>
+              <div class="button-state-grid" aria-label="Button component states">
+                <button type="button">Default</button>
+                <button class="is-hover" type="button">Hover</button>
+                <button class="is-active" type="button">Active</button>
+              </div>
+              <div class="component-state-grid" aria-label="AI card component states">
+                <div class="mini-card">
+                  <span>AI recommendation</span>
+                  <strong>Reduce load by 8%</strong>
+                  <p>Detected asymmetry in the last set.</p>
+                </div>
+                <div class="mini-card is-card-hover">
+                  <span>Hover state</span>
+                  <strong>Form is stable</strong>
+                  <p>Card raises slightly and exposes the next action.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="result" class="result">
+          <div class="result-copy">
+            <div class="prokha-chapter-row"><h2>Gymera wird als skalierbares Fitness-Tech-Produkt erlebbar</h2><span class="prokha-chapter-meta">08 / Ergebnis</span></div>
+            <p>
+              Der Portfolio-Case zeigt nicht nur einzelne Screens, sondern eine Produktwelt:
+              Website-Story, App-Einstieg, Dashboard-Logik, mobile Nutzung und ein Styleguide,
+              der die visuelle Sprache fuer weitere Screens tragfaehig macht.
+            </p>
+          </div>
+        </section>
+        <section class="next-project">
+          <a href="https://a-prokhorovych.github.io/portfolio/projects/adhs-ulm/">
+            <div class="next-project-copy"><div><p>Nächstes Projekt</p><h2>Lerntherapie für ADHS.</h2></div><span aria-hidden="true">↗</span></div>
+            <div class="next-project-cover"><img src="https://a-prokhorovych.github.io/portfolio/projects/adhs-ulm/v7/adhs-second-slide.webp" alt="Website der Lerntherapie für ADHS" loading="lazy" /></div>
+          </a>
+        </section>
+      </article>
+    </main>
+    <section id="contact" class="preview-contact"><h2>Lassen Sie uns über Ihr nächstes digitales Projekt sprechen.</h2><a href="mailto:prohorovichandrey@gmail.com">prohorovichandrey@gmail.com ↗</a><footer><p>Andrii Prokhorovych · Webdesign &amp; UI/UX · Ulm</p><div><a href="https://a-prokhorovych.github.io/portfolio/archive/">Alle Arbeiten</a><button type="button" class="preview-theme" aria-label="Farbschema wechseln">☾</button></div></footer></section>
+    
+  <script>
+  const params = new URLSearchParams(location.search);
+  const ownerParam = params.get("owner");
+  const editParam = params.get("edit");
+  if (ownerParam === "1") localStorage.setItem("prokha-owner-mode", "1");
+  if (ownerParam === "0") localStorage.removeItem("prokha-owner-mode");
+  localStorage.removeItem("prokha-edit-links");
+
+  let editLinksVisible = editParam === "1";
+  const revealOwnerControls = () => {
+    const isOwner = localStorage.getItem("prokha-owner-mode") === "1";
+    const showEditLinks = isOwner && editLinksVisible;
+    document.querySelectorAll("[data-owner-only]").forEach((element) => {
+      element.hidden = !isOwner;
+    });
+    document.querySelectorAll("[data-edit-only]").forEach((element) => {
+      element.hidden = !showEditLinks;
+    });
+  };
+
+  revealOwnerControls();
+
+  let editCommand = "";
+  document.addEventListener("keydown", (event) => {
+    if (event.metaKey || event.ctrlKey || event.altKey || event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) return;
+    editCommand = (editCommand + event.key.toLowerCase()).slice(-4);
+    if (editCommand === "edit") {
+      editLinksVisible = true;
+      revealOwnerControls();
+    }
+  });
+
+  const initGymeraSequence = () => {
+    const stage = document.querySelector("[data-gymera-sequence]");
+    const frame = stage?.querySelector(".hero-sequence-frame");
+    const video = stage?.querySelector(".hero-sequence-video");
+    if (!stage || !(frame instanceof HTMLImageElement)) return;
+
+    if (video instanceof HTMLVideoElement) {
+      const markReady = () => stage.classList.add("is-video-ready");
+      video.addEventListener("loadeddata", markReady, { once: true });
+      video.addEventListener("canplay", markReady, { once: true });
+      video.play?.().catch(() => {});
+      return;
+    }
+
+    const frameBase = stage.getAttribute("data-frame-base") || "";
+    const frameCount = Number(stage.getAttribute("data-frame-count") || "0");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const formatFrame = (index) => `${frameBase}${String(index).padStart(4, "0")}.png`;
+    const cache = new Map();
+    let current = 1;
+    let lastTick = 0;
+    let isVisible = true;
+
+    const preload = (index) => {
+      if (!frameBase || index < 1 || index > frameCount || cache.has(index)) return;
+      const image = new Image();
+      image.decoding = "async";
+      image.src = formatFrame(index);
+      cache.set(index, image);
+    };
+
+    const warmup = (from) => {
+      for (let offset = 1; offset <= 18; offset += 1) {
+        preload(((from + offset - 1) % frameCount) + 1);
+      }
+    };
+
+    const step = (time) => {
+      if (!reduceMotion && isVisible && frameCount > 1 && time - lastTick > 1000 / 24) {
+        current = (current % frameCount) + 1;
+        frame.src = formatFrame(current);
+        warmup(current);
+        lastTick = time;
+      }
+      requestAnimationFrame(step);
+    };
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          isVisible = entry.isIntersecting;
+        });
+      }, { threshold: 0.05 });
+      observer.observe(stage);
+    }
+
+    preload(1);
+    warmup(1);
+    requestAnimationFrame(step);
+  };
+
+  const initCaseNavigation = () => {
+    const header = document.querySelector(".case-global-header");
+    const nav = document.querySelector("[data-case-chapter-nav]");
+    const track = nav?.querySelector(".case-chapter-track");
+    if (!header || !track) return;
+    const compact = matchMedia("(max-width:1180px)");
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const mobileLinks = [...track.querySelectorAll("a")];
+    const desktopLinks = [...document.querySelectorAll(".case-sidebar nav a")];
+    const sections = mobileLinks.map(a => document.querySelector(a.getAttribute("href") || ""));
+    let previous = -1, raf = 0;
+    const sync = () => {
+      raf = 0;
+      const boundary = header.getBoundingClientRect().bottom + (compact.matches ? nav.getBoundingClientRect().height : 0) + 18;
+      let active = 0;
+      sections.forEach((section,index)=>{if(section && section.getBoundingClientRect().top <= boundary) active = index;});
+      for (const links of [mobileLinks,desktopLinks]) links.forEach((link,index)=>index===active?link.setAttribute("aria-current","location"):link.removeAttribute("aria-current"));
+      if (compact.matches && active!==previous) {
+        const a=mobileLinks[active],box=a.getBoundingClientRect(),rail=track.getBoundingClientRect();
+        if(box.left<rail.left+8||box.right>rail.right-8)track.scrollTo({left:track.scrollLeft+box.left-rail.left-(track.clientWidth-box.width)/2,behavior:reduced.matches?"auto":"smooth"});
+      }
+      previous=active;
+    };
+    const queue=()=>{if(!raf)raf=requestAnimationFrame(sync)};
+    const measure=()=>{document.documentElement.style.setProperty("--case-header-height",Math.round(header.getBoundingClientRect().height)+"px");document.documentElement.style.setProperty("--case-chapter-height",compact.matches?Math.round(nav.getBoundingClientRect().height)+"px":"0px");previous=-1;queue()};
+    if ("ResizeObserver" in window) {const ro=new ResizeObserver(measure);ro.observe(header);ro.observe(nav);}
+    compact.addEventListener("change",measure);addEventListener("resize",measure,{passive:true});addEventListener("scroll",queue,{passive:true});measure();
+  };
+
+  const initGymeraHero = () => {
+    const stage = document.querySelector("[data-gymera-hero]");
+    const canvas = document.getElementById("gymera-hero-canvas");
+    const mesh = window.GYMERA_HERO_MESH;
+    document.documentElement.dataset.gymeraHeroMesh = String(mesh?.points?.length || 0);
+    if (!stage || !(canvas instanceof HTMLCanvasElement) || !mesh?.points?.length) {
+      stage?.classList.add("is-fallback");
+      document.documentElement.dataset.gymeraHeroMode = "fallback";
+      return;
+    }
+
+    const context = canvas.getContext("2d", { alpha: true });
+    if (!context) {
+      stage.classList.add("is-fallback");
+      document.documentElement.dataset.gymeraHeroMode = "fallback";
+      return;
+    }
+    document.documentElement.dataset.gymeraHeroMode = "canvas";
+
+    const fills = [[34, 39, 46], [116, 214, 205], [15, 17, 21], [24, 27, 32], [92, 101, 112], [38, 43, 51]];
+    const strokes = [[142, 156, 169], [190, 255, 248], [82, 86, 94], [82, 90, 99], [214, 220, 222], [154, 166, 178]];
+    let camera = { p: [-0.08, -0.03, 0.04], d: 1.78, yaw: -0.72, pitch: 0.12 };
+    let points2d = [];
+
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const mix3 = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
+    const rgba = (rgb, alpha) => `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${alpha})`;
+
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      context.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    const project = (point, time) => {
+      const target = { p: [-0.08, -0.03, 0.04], d: 1.78, yaw: -0.72 + Math.sin(time * .0002) * .05, pitch: .12 + Math.cos(time * .00016) * .035 };
+      camera.p = mix3(camera.p, target.p, .035);
+      camera.d = lerp(camera.d, target.d, .035);
+      camera.yaw = lerp(camera.yaw, target.yaw, .035);
+      camera.pitch = lerp(camera.pitch, target.pitch, .035);
+
+      const cy = Math.cos(camera.yaw);
+      const sy = Math.sin(camera.yaw);
+      const cp = Math.cos(camera.pitch);
+      const sp = Math.sin(camera.pitch);
+      const x = point[0] - camera.p[0];
+      const y = point[1] - camera.p[1];
+      const z = point[2] - camera.p[2];
+      const x1 = x * cy - z * sy;
+      const z1 = x * sy + z * cy;
+      const y1 = y * cp - z1 * sp;
+      const z2 = y * sp + z1 * cp;
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+      const scale = Math.min(width, height) * camera.d;
+      const depth = 2.66 + z2;
+
+      return {
+        x: width * .66 + (x1 / depth) * scale,
+        y: height * .59 - (y1 / depth) * scale,
+        z: z2,
+        depth,
+      };
+    };
+
+    const normal = (a, b, c) => {
+      const ux = b[0] - a[0];
+      const uy = b[1] - a[1];
+      const uz = b[2] - a[2];
+      const vx = c[0] - a[0];
+      const vy = c[1] - a[1];
+      const vz = c[2] - a[2];
+      const nx = uy * vz - uz * vy;
+      const ny = uz * vx - ux * vz;
+      const nz = ux * vy - uy * vx;
+      const length = Math.hypot(nx, ny, nz) || 1;
+      return [nx / length, ny / length, nz / length];
+    };
+
+    const drawPath = (poly) => {
+      context.beginPath();
+      context.moveTo(points2d[poly[0]].x, points2d[poly[0]].y);
+      for (let index = 1; index < poly.length; index += 1) {
+        context.lineTo(points2d[poly[index]].x, points2d[poly[index]].y);
+      }
+      context.closePath();
+    };
+
+    const draw = (time) => {
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+      context.clearRect(0, 0, width, height);
+
+      const glow = context.createRadialGradient(width * .62, height * .34, 0, width * .62, height * .34, Math.max(width, height) * .65);
+      glow.addColorStop(0, "rgba(218,238,242,.16)");
+      glow.addColorStop(.34, "rgba(70,91,98,.07)");
+      glow.addColorStop(1, "rgba(0,0,0,0)");
+      context.fillStyle = glow;
+      context.fillRect(0, 0, width, height);
+
+      points2d = mesh.points.map((point) => project(point, time));
+      const polys = mesh.polys
+        .map((entry) => [entry, entry[0].reduce((sum, index) => sum + points2d[index].z, 0) / entry[0].length])
+        .sort((a, b) => a[1] - b[1]);
+
+      for (const [entry] of polys) {
+        const poly = entry[0];
+        const tag = entry[1];
+        if (poly.some((index) => points2d[index].depth <= .2 || !Number.isFinite(points2d[index].x + points2d[index].y))) continue;
+        const n = normal(mesh.points[poly[0]], mesh.points[poly[1]], mesh.points[poly[2]]);
+        const key = Math.max(0, n[0] * -.34 + n[1] * .5 + n[2] * .76);
+        const rim = Math.pow(Math.max(0, 1 - Math.abs(n[2])), 2.4);
+        const base = fills[tag] || fills[0];
+        const red = Math.min(255, base[0] + key * 64 + rim * 44);
+        const green = Math.min(255, base[1] + key * 64 + rim * 44);
+        const blue = Math.min(255, base[2] + key * 68 + rim * 50);
+        drawPath(poly);
+        context.fillStyle = `rgba(${red | 0},${green | 0},${blue | 0},${tag === 1 ? .7 : .84})`;
+        context.fill();
+      }
+
+      context.save();
+      context.globalCompositeOperation = "lighter";
+      context.lineCap = "round";
+      for (const edge of mesh.edges) {
+        const a = points2d[edge[0]];
+        const b = points2d[edge[1]];
+        if (a.depth <= .2 || b.depth <= .2) continue;
+        const tag = edge[2];
+        const depth = Math.max(0, Math.min(1, (a.z + b.z) * .18 + .5));
+        context.strokeStyle = rgba(strokes[tag] || strokes[0], tag === 1 ? .34 : .13 + depth * .18);
+        context.lineWidth = tag === 1 ? 1.05 : .45;
+        context.beginPath();
+        context.moveTo(a.x, a.y);
+        context.lineTo(b.x, b.y);
+        context.stroke();
+      }
+      context.restore();
+
+      const floor = context.createLinearGradient(0, height * .62, 0, height);
+      floor.addColorStop(0, "rgba(122,222,214,0)");
+      floor.addColorStop(.72, "rgba(122,222,214,.1)");
+      floor.addColorStop(1, "rgba(122,222,214,.18)");
+      context.fillStyle = floor;
+      context.fillRect(0, height * .62, width, height * .38);
+
+      requestAnimationFrame(draw);
+    };
+
+    resize();
+    window.addEventListener("resize", resize);
+    requestAnimationFrame(draw);
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initGymeraSequence, { once: true });
+    document.addEventListener("DOMContentLoaded", initCaseNavigation, { once: true });
+  } else {
+    initGymeraSequence();
+    initCaseNavigation();
+  }
+</script><script>(()=>{const q=document.querySelector(".preview-theme"),r=document.documentElement;function set(t){r.dataset.theme=t;q.textContent=t==="dark"?"☀":"☾";q.setAttribute("aria-label",t==="dark"?"Helles Farbschema":"Dunkles Farbschema")}set(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");q.addEventListener("click",()=>{set(r.dataset.theme==="dark"?"light":"dark");window.scrollTo({top:0,behavior:"smooth"})});})();</script></body>
+</html>

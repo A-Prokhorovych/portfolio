@@ -4,9 +4,9 @@ import MotionEnhance from "../../../components/MotionEnhance.astro";
 
 const base = import.meta.env.BASE_URL;
 const media = `${base}projects/gymera`;
-const chapters = [["brief","Konzept"],["technical-story","Motion & Visuals"],["figma-system","Website-System"],["beitrag","Arbeitsweise"],["produkt","Produkt"],["app","App UI"],["kit","Designsystem"],["result","Ergebnis"]];
-const figmaUrl = "https://www.figma.com/proto/IE6PZUH0dMzRWi7p2RdpuB/Gymera?node-id=1215-11788&starting-point-node-id=1215%3A11788";
-const figmaEmbed = figmaUrl.replace("www.figma.com","embed.figma.com")+"&embed-host=prokha&theme=system";
+const chapters = [["brief","Kontext"],["bildwelt","Bildwelt"],["technical-story","Motion & Infografik"],["figma-system","Website"],["app","App & Designsystem"],["result","Ergebnis"]];
+const figmaUrl = "https://www.figma.com/design/IE6PZUH0dMzRWi7p2RdpuB/Gymera?node-id=1215-11788";
+const figmaEmbed = "https://embed.figma.com/design/IE6PZUH0dMzRWi7p2RdpuB/Gymera?node-id=1215-11790&embed-host=prokha&theme=system&viewport-controls=true&page-selector=true";
 
 const facts = [
   ["Projekt", "Gymera"],
@@ -167,16 +167,15 @@ const coverageSlides = [
         <section class="case-introduction" id="start">
           <a class="case-back mobile-back" href={`${base}#work`}>← Zurück zu den Arbeiten</a>
           <h1>Gymera.<span>Fitness-Technologie.</span></h1>
-          <p class="case-intro-text">Ein KI-Fitnessgerät für den europäischen Markt: vom vorhandenen Produktmaterial zur eigenständigen visuellen Welt, Website, App und zum modularen Designsystem.</p>
+          <p class="case-intro-text">Ein Konzept für die digitale Präsentation eines KI-Fitnessgeräts: Produktvisualisierung, Website und Trainingsoberfläche.</p>
           <dl class="case-facts">{facts.map(([label,value])=><div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
           <div class="case-intro-actions">
             <a class="case-action dark" href="#figma-viewer">Figma ansehen ↓</a>
             <a class="case-action" data-owner-only data-edit-only hidden href={`${base}editor/?project=gymera`}>Редактировать</a>
           </div>
         </section>
-        <nav class="case-chapter-nav" data-case-chapter-nav aria-label="Abschnitte der Fallstudie"><div class="case-chapter-track">{chapters.map(([id,label])=><a href={"#"+id}>{label}</a>)}</div></nav>
 
-        <section id="ueberblick" class="hero">
+<section id="ueberblick" class="hero">
           <div
             class="hero-media hero-sequence"
             data-gymera-sequence
@@ -194,274 +193,65 @@ const coverageSlides = [
               decoding="async"
             />
             <div class="hero-sequence-copy">
-              <span class="hero-sequence-kicker">Fitness Tech · Product Experience</span>
-              <h2>Aus einem chinesischen Trainingsgeraet wird eine europaeische Produktstory</h2>
-              <p>
-                Der Kunde wollte ein AI-Fitnessgeraet aus China in Europa verkaufen. Das Problem:
-                kein physisches Produkt, kein eigenes Shooting, nur ein wenig praesentabler Originalauftritt.
-                Meine Aufgabe war, daraus eine glaubwuerdige Marke, Website-Struktur und visuelle Welt
-                fuer europaeische Kunden zu bauen.
-              </p>
+              <h2>Training neu inszeniert.</h2>
             </div>
-            <span class="hero-sequence-caption">Ein Render-Ergebnis fuer dieses Projekt</span>
+            <span class="hero-sequence-caption">3D-Produktvisualisierung</span>
           </div>
         </section>
 
-        <section id="brief" class="brief-section" aria-labelledby="brief-title">
-          <div class="section-copy">
-            <p class="eyebrow">Real brief</p>
-            <h2 id="brief-title">Was war die eigentliche Aufgabe?</h2>
-            <p>
-              Gymera war zu diesem Zeitpunkt weniger ein fertiger europaeischer Brand als eine
-              Business-Idee: ein bestehendes AI-Trainingsgeraet sollte in Europa vertrieben werden.
-              Ich musste also nicht nur eine Oberflaeche gestalten, sondern erst einmal zeigen,
-              warum dieses Produkt fuer europaeische Nutzer, Hotels, Offices, Trainer und Reha-Zentren
-              interessant sein koennte.
-            </p>
-          </div>
-          <figure class="brief-source-video">
+<section id="brief" class="editorial-chapter brief-section"><div class="section-copy"><h2>Ein Produkt ohne eigenes Shooting</h2><p>Ein bestehendes KI-Fitnessgerät sollte in Europa vorgestellt werden. Ein Gerät für eigene Foto- oder Videoaufnahmen stand nicht zur Verfügung. Meine Aufgabe war es, aus dem vorhandenen Material eine konsistente Produktkommunikation zu entwickeln.</p></div><figure class="brief-source-video">
             <video autoplay muted loop playsinline preload="metadata" poster={`${media}/motor-demo/gymera-brief-source-poster.jpg`}>
               <source src={`${media}/motor-demo/gymera-brief-source.mp4`} type="video/mp4" />
             </video>
-            <figcaption>Original source material · funktional, aber noch nicht europaeisch inszeniert</figcaption>
-          </figure>
-        </section>
+            <figcaption>Originalmaterial als Ausgangspunkt</figcaption>
+          </figure></section>
 
-        <section class="brief-constraints-section" aria-labelledby="brief-constraints-title">
-          <div class="section-copy">
-            <p class="eyebrow">Constraints</p>
-            <h2 id="brief-constraints-title">Welche Bedingungen haben den Designprozess bestimmt?</h2>
-          </div>
-          <div class="brief-grid">
-            {briefCards.map(([title, text]) => (
-              <article>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section class="product-render-section" aria-labelledby="product-render-title">
-          <div class="section-copy">
-            <p class="eyebrow">Asset rescue</p>
-            <h2 id="product-render-title">Welches Ausgangsmaterial konnte gerettet werden?</h2>
-            <p>
-              Weil kein eigenes Produkt fuer Foto oder Video verfuegbar war, musste ich zuerst klaeren,
-              welche Quellen ueberhaupt tragfaehig waren: 3D-nahe Produktansichten, einzelne Hero-Motive
-              und Rohmaterial aus der chinesischen Kommunikation.
-            </p>
-          </div>
-
-          <figure class="rescue-showcase">
+<section id="bildwelt" class="editorial-chapter product-render-section"><div class="section-copy"><h2>Vom Rohmaterial zur Bildwelt</h2><p>Ich sichtete die verfügbaren Produktansichten und arbeitete vorhandene Modelle mit 3D, Retusche und KI-gestützten Bildverfahren aus. Wasser, Licht und konzentrierte Bewegung wurden zum visuellen Leitmotiv.</p></div><figure class="rescue-showcase">
             <div class="rescue-artifact-grid">
               {rescueSlides.map(([label, image]) => (
                 <img src={`${media}/${image}`} alt={`Gymera visual reconstruction: ${label}`} loading="lazy" />
               ))}
             </div>
-            <figcaption>Asset rescue · rohe Kundenmaterialien und unfertige 3D-Previews als Ausgangspunkt</figcaption>
-          </figure>
-        </section>
+            <figcaption>Materialsammlung und 3D-Studien</figcaption>
+          </figure><div class="chapter-detail"><h3>Training als visuelles Erlebnis</h3><p>Der Reel verbindet die Produktdarstellung mit atmosphärischen Trainingssituationen.</p><div class="reel-frame">
+            <video controls preload="metadata" poster={`${media}/customer-overview.png`}>
+              <source src={`${media}/reel-preview.mp4`} type="video/mp4" />
+            </video>
+            <span>Konzeptreel · Gymera</span>
+          </div></div></section>
 
-        <section class="asset-method-section" aria-labelledby="asset-method-title">
-          <div class="section-copy">
-            <p class="eyebrow">Reconstruction method</p>
-            <h2 id="asset-method-title">Wie wurde daraus eine hochwertigere Produktwelt?</h2>
-            <p>
-              Erst danach begann die eigentliche Uebersetzung: vorhandene Assets wurden sortiert,
-              mit 3D und Retusche stabilisiert und in eine europaeische Fitness-Tech-Bildsprache
-              ueberfuehrt. So entstand ein visuelles System, das fuer Hero, Motion, Website und
-              Praesentationsmaterial funktionieren konnte.
-            </p>
-          </div>
-          <div class="proof-grid product-proof">
-            {productProof.map(([title, text], index) => (
-              <article>
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section id="technical-story" class="technical-motion-section" aria-labelledby="technical-motion-title">
-          <div class="section-copy">
-            <p class="eyebrow">Motion format</p>
-            <h2 id="technical-motion-title">Wie wurde daraus ein 3D-Motion-Modul?</h2>
-            <p>
-              Fuer die Website habe ich dieselben Feature-Punkte als Makrokamera-Flug gedacht.
-              Dafuer musste ich mich in Blender einarbeiten, die vorhandenen unfertigen 3D-Modelle
-              neu ausleuchten, Render und Animation bauen und die Stops spaeter mit Texten und
-              Markierungen in After Effects ergaenzen.
-            </p>
-          </div>
-
-          <div class="technical-video-layout">
-            <figure class="technical-video-frame">
+<section id="technical-story" class="editorial-chapter technical-motion-section"><div class="section-copy"><h2>Technik sichtbar machen</h2><p>Für die animierte Produktdarstellung habe ich mich in Blender eingearbeitet, die vorhandenen 3D-Modelle neu ausgeleuchtet und eine Kamerafahrt entwickelt. Texte und Markierungen wurden in After Effects ergänzt.</p></div><figure class="technical-video-frame">
               <video autoplay muted loop playsinline preload="metadata" poster={`${media}/blender-renders/macro-drone-open/storyboard-preview-scene2/contact-points.jpg`}>
                 <source src={`${media}/blender-renders/macro-drone-open/storyboard-preview-scene2/gymera-macro-drone-scene2-points.mp4`} type="video/mp4" />
               </video>
-              <figcaption>03 · 3D macro drone video · feature points as motion module</figcaption>
-            </figure>
-
-            <div class="technical-format-notes">
-              <article>
-                <span>Website</span>
-                <h3>Motion erklaert Details im Produktkontext</h3>
-                <p>
-                  Das Video wurde als Website-Modul integriert, damit technische Features nicht
-                  wie eine Liste wirken, sondern wie ein gefuehrter Blick auf das Produkt.
-                </p>
-              </article>
-              <article>
-                <span>System</span>
-                <h3>Ein Inhalt, zwei Formate</h3>
-                <p>
-                  Die statische Infografik und das Motion-Video nutzen dieselbe Logik, aber jeweils
-                  in dem Format, das fuer den Kanal besser funktioniert.
-                </p>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <section class="technical-infographic-section" aria-labelledby="technical-infographic-title">
-          <div class="section-copy">
-            <p class="eyebrow">Static format</p>
-            <h2 id="technical-infographic-title">Wie wurde daraus ein ruhiges Infografik-Modul?</h2>
-            <p>
-              Nach Kundenwunsch wurde aus der bewegten 3D-Idee ein statischer Block entwickelt:
-              ein klares Standbild mit kurzer Feature-Erklaerung, das auf der Website, in Booklets
-              und in gedruckten Unterlagen funktionieren kann.
-            </p>
-          </div>
-
-          <div class="technical-static-layout">
-            <figure class="technical-process-card technical-process-card-infographic">
+              <figcaption>3D-Motion · technische Details</figcaption>
+            </figure><div class="chapter-detail"><h3>Ein Inhalt, zwei Formate</h3><p>Auf Kundenwunsch entstand zusätzlich eine statische Infografik für Website und Print.</p><figure class="technical-process-card technical-process-card-infographic">
               <img
                 src={`${media}/technical-data-infographic.jpg`}
                 alt="Gymera Technische Daten Infografik fuer Website und Booklet"
                 loading="lazy"
               />
-              <figcaption>
-                <strong>Infografik fuer Web und Print</strong>
-                <span>Die Infografik funktioniert als statischer Abschnitt auf der Website und als wiederverwendbares Motiv fuer Booklets.</span>
-              </figcaption>
-            </figure>
-          </div>
-        </section>
+              <figcaption>Infografik für Web und Print</figcaption>
+            </figure></div></section>
 
-        <section class="source-strategy-section" aria-labelledby="source-strategy-title">
-          <div class="section-copy">
-            <p class="eyebrow">Process</p>
-            <h2 id="source-strategy-title">Wie ich aus offenen Quellen ein verkaufbares System gebaut habe</h2>
-            <p>
-              Die wichtigste Designleistung lag im Kuratieren und Uebersetzen: Was aus China kam,
-              musste nicht nur schoener werden, sondern fuer den europaeischen Markt anders argumentieren.
-              Deshalb wurde aus einem Produkt eine modulare Website mit Use Cases, AI-Vorteilen,
-              Brand Story, Service-Logik und Dealer-Kontakt.
-            </p>
-          </div>
-          <div class="source-grid">
-            {sourceStrategy.map(([number, title, text]) => (
-              <article>
-                <span>{number}</span>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section class="media-break late-interlude-section media-break-rowing" aria-label="Immersive rowing visual">
-          <img src={`${media}/rowing-interlude.jpg`} alt="Gymera Ruderszene auf dem Wasser als immersive Trainingswelt" loading="lazy" />
-          <video autoplay muted loop playsinline preload="metadata">
-            <source src={`${media}/rowing-interlude-small.mp4`} type="video/mp4" />
-          </video>
-        </section>
-
-        <section class="reel-section" aria-labelledby="reel-title">
-          <div class="section-copy">
-            <p class="eyebrow">Visual concept</p>
-            <h2 id="reel-title">Training sollte sich wie Eintauchen anfuehlen, nicht wie Pflichtprogramm</h2>
-            <p>
-              Ein Teil der Bildwelt war bewusst weniger dokumentarisch und mehr atmosphaerisch:
-              Wasser, Licht, Yoga, Rudern, konzentrierte Koerperhaltung. Die Idee dahinter:
-              Gymera verkauft nicht nur Bewegung, sondern den Moment, in dem man den Raum vergisst
-              und in den Trainingsprozess eintaucht.
-            </p>
-          </div>
-          <div class="reel-frame">
-            <video controls preload="metadata" poster={`${media}/customer-overview.png`}>
-              <source src={`${media}/reel-preview.mp4`} type="video/mp4" />
-            </video>
-            <span>Remotion Preview · Gymera Product Story Reel</span>
-          </div>
-          <div class="immersion-grid">
-            {immersionIdeas.map(([title, text]) => (
-              <article>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section class="media-break website-motion-break" aria-label="Gymera immersive yoga visual">
-          <img src={`${media}/interlude-1.jpg`} alt="Atmosphaerische Gymera Yoga-Visualisierung" loading="lazy" />
-          <video autoplay muted loop playsinline preload="metadata">
-            <source src={`${media}/interlude-video-small.mp4`} type="video/mp4" />
-          </video>
-        </section>
-
-        <section id="figma-system" class="figma-system-section" aria-labelledby="figma-system-title">
-          <div class="section-copy">
-            <p class="eyebrow">Website system</p>
-            <h2 id="figma-system-title">Aus der Produktidee wurde eine Website-Architektur</h2>
-            <p>
-              Die Website war nicht als einfache Landingpage gedacht. Sie sollte Home, Produkt,
-              KI-Funktionen, Training Control, Use Cases, Brand Story, Service, Kaufen und Showrooms
-              verbinden. So wird aus einem importierten Geraet ein europaeisches Vertriebsprodukt
-              mit mehreren Einstiegen fuer unterschiedliche Zielgruppen.
-            </p>
-          </div>
-
-          <figure class="homepage-scroll-frame">
+<section id="figma-system" class="editorial-chapter figma-system-section"><div class="section-copy"><h2>Eine Website für verschiedene Trainingswelten</h2><p>Die Seitenarchitektur verbindet Produktfunktionen, KI-Unterstützung, Einsatzbereiche und Service. Fünf eigene Einstiegsseiten sprechen unterschiedliche Trainingsumgebungen an.</p></div><figure class="homepage-scroll-frame">
             <div class="homepage-scroll-window">
               <img src={`${media}/figma-home.jpg`} alt="Gymera homepage system scrolling from hero to footer" loading="eager" />
             </div>
-            <figcaption>Homepage system · automatischer Scroll vom Einstieg bis zum Seitenende</figcaption>
-          </figure>
-          <div id="figma-viewer" class="gymera-figma-viewer">
-            <h3>Prototyp in Figma.</h3>
-            <iframe src={figmaEmbed} title="Gymera – Interaktiver Figma-Prototyp" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
-            <p><a href={figmaUrl} target="_blank" rel="noreferrer">In Figma öffnen ↗</a></p>
-          </div>
-        </section>
+            <figcaption>Startseite · automatischer Scroll</figcaption>
+          </figure><div class="chapter-detail"><h3>Fünf Einsatzbereiche</h3><p>Privates Training, Hotel, Büro, Personal Training und Rehabilitation.</p><div class="auto-slider einsatz-slider instant-five-slider">
+              {einsatzSlides.map(([label, image]) => (
+                <img src={`${media}/${image}`} alt={`Gymera Einsatzbereiche page: ${label}`} loading="eager" />
+              ))}
+            </div></div><div id="figma-viewer" class="gymera-figma-viewer chapter-detail"><h3>Gestaltung in Figma</h3><iframe src={figmaEmbed} title="Gymera – Figma-Design" loading="lazy" allow="fullscreen" allowfullscreen></iframe><p><a href={figmaUrl} target="_blank" rel="noreferrer">In Figma öffnen ↗</a></p></div></section>
 
-        <section class="brand-map-section" aria-labelledby="brand-map-title">
-          <div class="section-copy">
-            <p class="eyebrow">Brand and IA</p>
-            <h2 id="brand-map-title">Nicht nur Gymera, sondern auch der Brand des Distributors</h2>
-            <p>
-              Neben dem Produkt brauchte die Seite auch Vertrauen in den europaeischen Anbieter:
-              Wer verkauft das Geraet, warum ist er Partner, wie kam das Produkt vom Prototyp zur
-              Umsetzung und wo kann man Beratung bekommen? Logo, Farben und Sitemap zeigen diese
-              zweite Ebene: Produktmarke plus Anbieter-Story.
-            </p>
-          </div>
-
-          <div class="brand-color-stage">
-            <div class="brand-color-heading">
-              <p class="eyebrow">Brand color system</p>
-              <h3>Welche Farben tragen Produkt, Interface und Conversion?</h3>
-              <p>
-                Die Farbpalette trennt klare Aufgaben: Graphit und Weiss bilden die ruhige Basis,
-                Blau traegt Vertrauen und Bedienung, Aqua und Magenta markieren AI, Premium-Motion
-                und digitale Tiefe, Lime steht fuer Training und Fortschritt.
-              </p>
-            </div>
+<section id="app" class="editorial-chapter app-section"><div class="section-copy"><h2>Training und Steuerung im Interface</h2><p>Der Dashboard-Prototyp bündelt Trainingsstatus, Programmstart, Bewegungsfeedback und Fortschritt. Die Gestaltung übersetzt die visuelle Sprache des Produkts in konkrete Bedienzustände.</p></div><figure class="trainer-dashboard-video" aria-label="Gymera Training Dashboard Video">
+              <video autoplay muted loop playsinline preload="metadata">
+                <source src={`${media}/gymera-control-training-dashboard.mp4`} type="video/mp4" />
+              </video>
+              <figcaption>GYMERA Control · Dashboard-Prototyp</figcaption>
+            </figure><div class="chapter-detail"><h3>Farben und Typografie</h3><p>Graphit und Weiß bilden die Basis, Blau trägt die Navigation; Aqua, Magenta und Lime setzen funktionale Akzente.</p><div class="brand-color-stage">
+            
 
             <div class="brand-color-grid" aria-label="Gymera brand color roles">
               {brandColors.map(([name, value, role, tone]) => (
@@ -497,268 +287,7 @@ const coverageSlides = [
             </article>
           </div>
 
-          <div class="brand-story-grid">
-            <figure class="brand-artifact value-artifact">
-              <img src={`${media}/value-infographic.svg`} alt="Gymera values infographic developed for brand communication" loading="eager" />
-            </figure>
-            <figure class="brand-artifact history-artifact">
-              <img src={`${media}/brand-history.svg`} alt="Gymera brand history and product evolution visual" loading="eager" />
-            </figure>
-          </div>
-
-          <figure class="sitemap-graph-frame">
-            <img class="sitemap-graph-logo" src={`${media}/logo.svg`} alt="" loading="lazy" aria-hidden="true" />
-            <div class="sitemap-graph" aria-label="Gymera sitemap graph">
-              <svg class="sitemap-lines" viewBox="0 0 100 62" aria-hidden="true" preserveAspectRatio="none">
-                <path d="M50 31 L24 12 M50 31 L48 10 M50 31 L73 13 M50 31 L20 31 M50 31 L80 30 M50 31 L30 50 M50 31 L52 53 M50 31 L76 50" />
-                <path d="M24 12 L48 10 L73 13 M20 31 L30 50 L52 53 L76 50 L80 30" />
-                <path d="M48 10 L80 30 M73 13 L76 50 M20 31 L24 12" />
-              </svg>
-              <div class="graph-node graph-node-core" style="--x:50%; --y:50%;">
-                <span>Core</span>
-                <strong>Gymera</strong>
-              </div>
-              <div class="graph-node" style="--x:24%; --y:16%;">
-                <span>Entry</span>
-                <strong>Homepage</strong>
-              </div>
-              <div class="graph-node" style="--x:48%; --y:12%;">
-                <span>Product</span>
-                <strong>Funktionen</strong>
-              </div>
-              <div class="graph-node" style="--x:73%; --y:17%;">
-                <span>AI layer</span>
-                <strong>KI-Funktionen</strong>
-              </div>
-              <div class="graph-node" style="--x:20%; --y:50%;">
-                <span>Control</span>
-                <strong>Training Dashboard</strong>
-              </div>
-              <div class="graph-node" style="--x:80%; --y:48%;">
-                <span>Conversion</span>
-                <strong>Kaufen</strong>
-              </div>
-              <div class="graph-node" style="--x:30%; --y:80%;">
-                <span>Segments</span>
-                <strong>Einsatzbereiche</strong>
-              </div>
-              <div class="graph-node" style="--x:52%; --y:84%;">
-                <span>Trust</span>
-                <strong>Showrooms</strong>
-              </div>
-              <div class="graph-node" style="--x:76%; --y:78%;">
-                <span>Support</span>
-                <strong>Service</strong>
-              </div>
-              <div class="graph-node graph-node-small" style="--x:13%; --y:68%;">
-                <strong>Technische Daten</strong>
-              </div>
-              <div class="graph-node graph-node-small" style="--x:88%; --y:66%;">
-                <strong>Ueber uns</strong>
-              </div>
-              <div class="graph-node graph-node-small" style="--x:62%; --y:32%;">
-                <strong>Brand Story</strong>
-              </div>
-            </div>
-            <figcaption>Sitemap graph · Seitenlogik als Obsidian-artige Struktur auf Gymera Brand-Hintergrund</figcaption>
-          </figure>
-        </section>
-
-        <section class="interlude-section" aria-label="Visuelle Trennbilder">
-          <figure class="feature-bridge-stage">
-            <div class="auto-slider feature-bridge-slider instant-three-slider">
-              {featureBridgeSlides.map(([label, image]) => (
-                <img src={`${media}/${image}`} alt={`Gymera feature bridge: ${label}`} loading="lazy" />
-              ))}
-            </div>
-            <figcaption>Feature bridge · drei kompakte Uebergangsvarianten fuer Produktvorteile</figcaption>
-          </figure>
-        </section>
-
-        <section class="usage-comparison-section" aria-labelledby="usage-comparison-title">
-          <div class="section-copy">
-            <p class="eyebrow">Segment strategy</p>
-            <h2 id="usage-comparison-title">Use Cases als Einstieg in innere Landingpages</h2>
-            <p>
-              Ein wichtiger Teil der Website war die Frage: Wo kann man diesen Trainer ueberhaupt
-              einsetzen? Deshalb plante ich innere Seiten fuer Home, Hotels, Offices, Fitnessclubs,
-              Trainer, Reha und weitere Premium-Kontexte. Der Block sollte Besucher nicht nur
-              inspirieren, sondern sie in den passenden Zielgruppenpfad fuehren.
-            </p>
-          </div>
-
-          <div class="einsatz-layout">
-            <div class="auto-slider einsatz-slider instant-five-slider">
-              {einsatzSlides.map(([label, image]) => (
-                <img src={`${media}/${image}`} alt={`Gymera Einsatzbereiche page: ${label}`} loading="eager" />
-              ))}
-            </div>
-            <div class="einsatz-copy">
-              <span>Final direction</span>
-              <h3>Fuenf Segmentseiten statt einer allgemeinen Produktseite</h3>
-              <p>
-                Am Ende fuehrte die Website in fuenf klare Zielgruppenpfade:
-                House Fitness, Hotel Fitness, Office Fitness, Personal Trainer und Rehabilitation.
-                Diese Seiten und ihr visueller Stil wurden als eigene, von mir entwickelte
-                Einsatzbereiche aufgebaut.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <section class="coverage-section" aria-labelledby="coverage-title">
-          <div class="section-copy">
-            <p class="eyebrow">Sales coverage</p>
-            <h2 id="coverage-title">Sales Coverage als Vertrauenslayer</h2>
-            <p>
-              Der Coverage-Slider zeigt, dass Gymera nicht nur als einzelnes Geraet gedacht ist,
-              sondern als europaeisches Vertriebs- und Showroom-System. Die Karten koennen im
-              Produktcase erklaeren, wo Beratung, Testtraining und regionale Praesenz stattfinden.
-            </p>
-          </div>
-          <div class="coverage-showroom-stage">
-            <div class="laptop-mockup" aria-label="Gymera sales coverage laptop mockup">
-              <div class="laptop-topbar">
-                <span></span>
-                <span></span>
-                <span></span>
-              </div>
-              <div class="laptop-screen">
-                <div class="auto-slider coverage-slider">
-                  {coverageSlides.map(([label, image]) => (
-                    <img src={`${media}/${image}`} alt={`Gymera sales coverage: ${label}`} loading="eager" />
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section class="quick-read" aria-label="5-second portfolio read">
-          <div class="section-copy">
-            <p class="eyebrow">5-second read</p>
-            <h2>Was man sofort verstehen soll</h2>
-          </div>
-          <div class="quick-grid">
-            {quickRead.map(([label, text]) => (
-              <article>
-                <span>{label}</span>
-                <p>{text}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section id="beitrag" class="contribution-section">
-          <div class="section-copy">
-            <p class="eyebrow">Mein Beitrag</p>
-            <h2>Ich zeige nicht nur Screens, sondern meine Design-Entscheidungen</h2>
-            <p>
-              Der Case ist bewusst wie ein Hiring-Review aufgebaut: erst Kontext und Rolle,
-              dann die wichtigsten Produktentscheidungen, danach Screens und System. So wird
-              sichtbar, welche Probleme ich geloest habe und nicht nur, wie die Oberflaeche aussieht.
-            </p>
-          </div>
-          <div class="contribution-grid">
-            {contribution.map(([number, title, text]) => (
-              <article>
-                <span>{number}</span>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section id="produkt" class="product-section">
-          <div class="section-copy">
-            <p class="eyebrow">Product Website</p>
-            <h2>Eine Website, die verschiedene Fitness-Kontexte bedienen kann</h2>
-            <p>
-              Die Landingpages arbeiten mit derselben visuellen Grammatik, wechseln aber die
-              Tonalitaet je nach Einsatzbereich: privat, Hotel, Unternehmen, Training oder
-              Rehabilitation.
-            </p>
-          </div>
-          <div class="segment-grid">
-            {productSections.map(([title, text]) => (
-              <article>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </article>
-            ))}
-          </div>
-          <figure class="wide-frame">
-            <img src={`${media}/dashboard-overview.png`} alt="Gymera Website-System mit langen Produktseiten und Service-Modulen" loading="lazy" />
-            <figcaption>Website-System · Produktseiten, Service Center, Showrooms und Vision</figcaption>
-          </figure>
-        </section>
-
-        <section class="render-background-section" aria-label="Gymera dark studio render background" style={`--render-bg:url("${media}/blender-renders/gymera-competitor-style-dark-studio.png")`}>
-        </section>
-
-        <section id="app" class="app-section">
-          <div class="section-copy">
-            <p class="eyebrow">App und Dashboard</p>
-            <h2>Erste Screens fuer Training, Steuerung und Fortschritt</h2>
-            <p>
-              Die App-Ebene konzentriert sich auf das, was Nutzer sofort verstehen muessen:
-              aktueller Trainingsstatus, Programm, Bewegungskontrolle, KI-Feedback und
-              Fortschritt ueber Zeit.
-            </p>
-          </div>
-
-          <div class="interface-stage">
-            <figure class="trainer-dashboard-video" aria-label="Gymera Training Dashboard Video">
-              <video autoplay muted loop playsinline preload="metadata">
-                <source src={`${media}/gymera-control-training-dashboard.mp4`} type="video/mp4" />
-              </video>
-              <figcaption>GYMERA Control · Training Dashboard prototype</figcaption>
-            </figure>
-
-            <article class="trainer-dashboard-detail">
-              <span>GYMERA Control</span>
-              <h3>Training Dashboard</h3>
-              <p>
-                Der Screen zeigt die zentrale Trainingslogik: Verbindung, Programmstart,
-                Bewegungsfeedback und Fortschritt werden in einem Interface gebuendelt, das direkt
-                am Geraet funktionieren muss.
-              </p>
-              <ul>
-                <li>Klare Statusfuehrung vor und waehrend des Trainings</li>
-                <li>Reduzierte UI fuer schnelle Entscheidungen am Spiegel</li>
-                <li>Produktionsnaher Prototyp fuer Motion und Handoff</li>
-              </ul>
-            </article>
-          </div>
-        </section>
-
-        <section class="highlights">
-          <div class="section-copy">
-            <p class="eyebrow">Highlights</p>
-            <h2>Was der Case sichtbar macht</h2>
-          </div>
-          <div class="highlight-grid">
-            {highlights.map(([title, text], index) => (
-              <article>
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section id="kit" class="kit-section">
-          <div class="section-copy">
-            <p class="eyebrow">UI Kit</p>
-            <h2>Komponentenlogik statt zweiter Farbtafel</h2>
-            <p>
-              Die Farben und Brand-Basis sind oben im Brand-Block gebuendelt. Hier zeige ich nur,
-              wie daraus konkrete Interface-Module fuer Training, AI-Feedback und mobile Nutzung werden.
-            </p>
-          </div>
-          <div class="kit-grid">
+          </div><div class="chapter-detail"><h3>Interaktionszustände</h3><p>Beispielhafte Komponenten für Trainingsfeedback und Bedienung.</p><div class="kit-grid">
             <article class="component-card">
               <h3>Components</h3>
               <div class="button-state-grid" aria-label="Button component states">
@@ -780,28 +309,18 @@ const coverageSlides = [
               </div>
             </article>
           </div>
-        </section>
+        </div></section>
 
-        <section id="result" class="result">
-          <div class="result-copy">
-            <p class="eyebrow">Ergebnis</p>
-            <h2>Gymera wird als skalierbares Fitness-Tech-Produkt erlebbar</h2>
-            <p>
-              Der Portfolio-Case zeigt nicht nur einzelne Screens, sondern eine Produktwelt:
-              Website-Story, App-Einstieg, Dashboard-Logik, mobile Nutzung und ein Styleguide,
-              der die visuelle Sprache fuer weitere Screens tragfaehig macht.
-            </p>
-          </div>
-        </section>
-        <section class="next-project">
+<section id="result" class="editorial-chapter result"><div class="section-copy"><h2>Vom einzelnen Gerät zum Gestaltungssystem</h2><p>Aus begrenztem Ausgangsmaterial entstand ein zusammenhängender Designentwurf für Produktvisualisierung, Website und Trainingsoberfläche. Mein Beitrag umfasste Recherche, visuelle Rekonstruktion, Motion Design, Seitenarchitektur und UI-Design.</p></div></section>
+
+<section class="next-project">
           <a href={`${base}projects/adhs-ulm/`}>
             <div class="next-project-copy"><div><p>Nächstes Projekt</p><h2>Lerntherapie für ADHS.</h2></div><span aria-hidden="true">↗</span></div>
             <div class="next-project-cover"><img src={`${base}projects/adhs-ulm/v7/adhs-second-slide.webp`} alt="Website der Lerntherapie für ADHS" loading="lazy" /></div>
           </a>
         </section>
-      </article>
-    </main>
-    <section class="case-contact" id="contact"><p>Lassen Sie uns über Ihr nächstes digitales Projekt sprechen.</p></section>
+
+<section class="case-contact" id="contact"><p>Lassen Sie uns über Ihr nächstes digitales Projekt sprechen.</p></section>
     <MotionEnhance />
   </body>
 </html>
@@ -3501,4 +3020,25 @@ const coverageSlides = [
     .next-project{padding-bottom:45px}
   }
   @media(prefers-reduced-motion:reduce){.next-project-cover img{transition:none!important}}
+
+  /* Editorial revision: one idea per chapter, first visual proof then supporting detail. */
+  .case-content>section.editorial-chapter{display:block;background:var(--portfolio-bg);color:var(--case-ink)}
+  .editorial-chapter .section-copy{max-width:none;margin-bottom:clamp(24px,4vw,48px)}
+  .editorial-chapter .section-copy>p{max-width:760px}
+  .editorial-chapter .chapter-detail{margin:clamp(38px,6vw,80px) 0 0}
+  .chapter-detail>h3{font-size:clamp(22px,2.4vw,32px);font-weight:600;letter-spacing:-.03em;color:var(--case-ink);margin:0 0 12px}
+  .chapter-detail>p{font-size:16px;line-height:1.55;max-width:720px;color:var(--case-muted);margin:0 0 24px}
+  .editorial-chapter .brief-source-video,.editorial-chapter .rescue-showcase,.editorial-chapter .technical-video-frame,.editorial-chapter .technical-process-card,.editorial-chapter .homepage-scroll-frame{width:100%;margin:0}
+  .editorial-chapter .technical-process-card img{width:100%;height:auto;object-fit:contain}
+  .editorial-chapter .technical-process-card figcaption{display:block}
+  .editorial-chapter .einsatz-slider{width:100%;max-width:none}
+  .editorial-chapter .brand-color-stage{margin-top:24px}
+  .editorial-chapter .brand-color-heading{display:none}
+  .editorial-chapter .interface-stage{display:block}
+  .editorial-chapter .trainer-dashboard-video{margin:0}
+  .editorial-chapter .gymera-figma-viewer h3{font-size:24px}
+  .editorial-chapter .gymera-figma-viewer iframe{width:100%}
+  .hero-sequence-copy h2{max-width:18ch}
+  @media(max-width:760px){.hero-sequence{min-height:720px}.editorial-chapter .chapter-detail{margin-top:36px}}
+
 </style>

@@ -1,9 +1,12 @@
 ---
-import PortfolioWordmark from "../../../components/PortfolioWordmark.astro";
+import CaseNavigation from "../../../components/CaseNavigation.astro";
 import MotionEnhance from "../../../components/MotionEnhance.astro";
 
 const base = import.meta.env.BASE_URL;
 const media = `${base}projects/gymera`;
+const chapters = [["brief","Konzept"],["technical-story","Motion & Visuals"],["figma-system","Website-System"],["beitrag","Arbeitsweise"],["produkt","Produkt"],["app","App UI"],["kit","Designsystem"],["result","Ergebnis"]];
+const figmaUrl = "https://www.figma.com/proto/IE6PZUH0dMzRWi7p2RdpuB/Gymera?node-id=1215-11788&starting-point-node-id=1215%3A11788";
+const figmaEmbed = figmaUrl.replace("www.figma.com","embed.figma.com")+"&embed-host=prokha&theme=system";
 
 const facts = [
   ["Projekt", "Gymera"],
@@ -149,51 +152,30 @@ const coverageSlides = [
     <title>Gymera Product Design - Andrii Prokhorovych</title>
   </head>
   <body>
-    <header class="site-header">
-      <PortfolioWordmark class="brand" href={base} data-case-nav-trigger aria-controls="case-sidebar" aria-expanded="false" />
-      <a class="back-link" href={`${base}#work`}>
-        <span aria-hidden="true">←</span>
-        Zurueck zu den Projekten
-      </a>
-      <div class="header-actions">
-        <a class="button light small edit-page" data-owner-only data-edit-only hidden href={`${base}editor/?project=gymera`}>Редактировать</a>
-      </div>
-    </header>
-
+    <CaseNavigation localCaseNav={true} />
     <main>
-      <aside class="case-sidebar" id="case-sidebar" data-case-sidebar>
+      <aside class="case-sidebar" id="case-sidebar">
         <div>
-          <p class="eyebrow">Case Study · 2025</p>
-          <div class="gymera-mark" aria-label="Gymera">
-            <img src={`${media}/logo.svg`} alt="Gymera logo" />
-          </div>
-          <h1>Fitness-Technologie als Produkt, App und Designsystem</h1>
-          <p class="intro">
-            Ein Portfolio-Case fuer Gymera: Produktwebsite, erste App-Screens, Dashboard,
-            mobile Experience und ein kompakter Styleguide in einer zusammenhaengenden Story.
-          </p>
+          <a class="case-back" href={`${base}#work`}>← Zurück zu den Arbeiten</a>
+          <h2 class="sidebar-title">Gymera.</h2>
+          <p class="sidebar-subtitle">Product Design · Fitness Tech · 2025</p>
         </div>
-
-        <dl>
-          {facts.map(([label, value]) => (
-            <div>
-              <dt>{label}</dt>
-              <dd>{value}</dd>
-            </div>
-          ))}
-        </dl>
-
-        <nav aria-label="Case-Study-Navigation">
-          <a href="#ueberblick">01 Website</a>
-          <a href="#beitrag">02 Beitrag</a>
-          <a href="#produkt">03 Produkt</a>
-          <a href="#technical-story">04 Motion Format</a>
-          <a href="#app">05 App UI</a>
-          <a href="#kit">06 Design Kit</a>
-        </nav>
+        <nav aria-label="Abschnitte der Fallstudie">{chapters.map(([id,label])=><a href={"#"+id}>{label}</a>)}</nav>
       </aside>
 
       <article class="case-content">
+        <section class="case-introduction" id="start">
+          <a class="case-back mobile-back" href={`${base}#work`}>← Zurück zu den Arbeiten</a>
+          <h1>Gymera.<span>Fitness-Technologie.</span></h1>
+          <p class="case-intro-text">Ein KI-Fitnessgerät für den europäischen Markt: vom vorhandenen Produktmaterial zur eigenständigen visuellen Welt, Website, App und zum modularen Designsystem.</p>
+          <dl class="case-facts">{facts.map(([label,value])=><div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+          <div class="case-intro-actions">
+            <a class="case-action dark" href="#figma-viewer">Figma ansehen ↓</a>
+            <a class="case-action" data-owner-only data-edit-only hidden href={`${base}editor/?project=gymera`}>Редактировать</a>
+          </div>
+        </section>
+        <nav class="case-chapter-nav" data-case-chapter-nav aria-label="Abschnitte der Fallstudie"><div class="case-chapter-track">{chapters.map(([id,label])=><a href={"#"+id}>{label}</a>)}</div></nav>
+
         <section id="ueberblick" class="hero">
           <div
             class="hero-media hero-sequence"
@@ -225,7 +207,7 @@ const coverageSlides = [
           </div>
         </section>
 
-        <section class="brief-section" aria-labelledby="brief-title">
+        <section id="brief" class="brief-section" aria-labelledby="brief-title">
           <div class="section-copy">
             <p class="eyebrow">Real brief</p>
             <h2 id="brief-title">Was war die eigentliche Aufgabe?</h2>
@@ -433,7 +415,7 @@ const coverageSlides = [
           </video>
         </section>
 
-        <section class="figma-system-section" aria-labelledby="figma-system-title">
+        <section id="figma-system" class="figma-system-section" aria-labelledby="figma-system-title">
           <div class="section-copy">
             <p class="eyebrow">Website system</p>
             <h2 id="figma-system-title">Aus der Produktidee wurde eine Website-Architektur</h2>
@@ -451,6 +433,11 @@ const coverageSlides = [
             </div>
             <figcaption>Homepage system · automatischer Scroll vom Einstieg bis zum Seitenende</figcaption>
           </figure>
+          <div id="figma-viewer" class="gymera-figma-viewer">
+            <h3>Prototyp in Figma.</h3>
+            <iframe src={figmaEmbed} title="Gymera – Interaktiver Figma-Prototyp" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
+            <p><a href={figmaUrl} target="_blank" rel="noreferrer">In Figma öffnen ↗</a></p>
+          </div>
         </section>
 
         <section class="brand-map-section" aria-labelledby="brand-map-title">
@@ -663,7 +650,6 @@ const coverageSlides = [
         </section>
 
         <section id="beitrag" class="contribution-section">
-          <div class="section-number">02</div>
           <div class="section-copy">
             <p class="eyebrow">Mein Beitrag</p>
             <h2>Ich zeige nicht nur Screens, sondern meine Design-Entscheidungen</h2>
@@ -748,7 +734,6 @@ const coverageSlides = [
         </section>
 
         <section class="highlights">
-          <div class="section-number">04</div>
           <div class="section-copy">
             <p class="eyebrow">Highlights</p>
             <h2>Was der Case sichtbar macht</h2>
@@ -797,8 +782,7 @@ const coverageSlides = [
           </div>
         </section>
 
-        <section class="result">
-          <div class="section-number">05</div>
+        <section id="result" class="result">
           <div class="result-copy">
             <p class="eyebrow">Ergebnis</p>
             <h2>Gymera wird als skalierbares Fitness-Tech-Produkt erlebbar</h2>
@@ -809,8 +793,15 @@ const coverageSlides = [
             </p>
           </div>
         </section>
+        <section class="next-project">
+          <a href={`${base}projects/adhs-ulm/`}>
+            <div class="next-project-copy"><div><p>Nächstes Projekt</p><h2>Lerntherapie für ADHS.</h2></div><span aria-hidden="true">↗</span></div>
+            <div class="next-project-cover"><img src={`${base}projects/adhs-ulm/v7/adhs-second-slide.webp`} alt="Website der Lerntherapie für ADHS" loading="lazy" /></div>
+          </a>
+        </section>
       </article>
     </main>
+    <section class="case-contact" id="contact"><p>Lassen Sie uns über Ihr nächstes digitales Projekt sprechen.</p></section>
     <MotionEnhance />
   </body>
 </html>
@@ -909,34 +900,32 @@ const coverageSlides = [
   };
 
   const initCaseNavigation = () => {
-    const trigger = document.querySelector("[data-case-nav-trigger]");
-    const sidebar = document.querySelector("[data-case-sidebar]");
-    if (!(trigger instanceof HTMLElement) || !(sidebar instanceof HTMLElement)) return;
-
-    let collapseTimer = 0;
-
-    const setCollapsed = (collapsed) => {
-      document.body.classList.toggle("case-nav-collapsed", collapsed);
-      trigger.setAttribute("aria-expanded", String(!collapsed));
+    const header = document.querySelector(".case-global-header");
+    const nav = document.querySelector("[data-case-chapter-nav]");
+    const track = nav?.querySelector(".case-chapter-track");
+    if (!header || !track) return;
+    const compact = matchMedia("(max-width:1180px)");
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const mobileLinks = [...track.querySelectorAll("a")];
+    const desktopLinks = [...document.querySelectorAll(".case-sidebar nav a")];
+    const sections = mobileLinks.map(a => document.querySelector(a.getAttribute("href") || ""));
+    let previous = -1, raf = 0;
+    const sync = () => {
+      raf = 0;
+      const boundary = header.getBoundingClientRect().bottom + (compact.matches ? nav.getBoundingClientRect().height : 0) + 18;
+      let active = 0;
+      sections.forEach((section,index)=>{if(section && section.getBoundingClientRect().top <= boundary) active = index;});
+      for (const links of [mobileLinks,desktopLinks]) links.forEach((link,index)=>index===active?link.setAttribute("aria-current","location"):link.removeAttribute("aria-current"));
+      if (compact.matches && active!==previous) {
+        const a=mobileLinks[active],box=a.getBoundingClientRect(),rail=track.getBoundingClientRect();
+        if(box.left<rail.left+8||box.right>rail.right-8)track.scrollTo({left:track.scrollLeft+box.left-rail.left-(track.clientWidth-box.width)/2,behavior:reduced.matches?"auto":"smooth"});
+      }
+      previous=active;
     };
-
-    const scheduleCollapse = (delay = 450) => {
-      window.clearTimeout(collapseTimer);
-      collapseTimer = window.setTimeout(() => setCollapsed(true), delay);
-    };
-
-    const keepOpen = () => {
-      window.clearTimeout(collapseTimer);
-      setCollapsed(false);
-    };
-
-    trigger.addEventListener("mouseenter", keepOpen);
-    sidebar.addEventListener("mouseenter", keepOpen);
-    trigger.addEventListener("focus", keepOpen);
-    trigger.addEventListener("mouseleave", () => scheduleCollapse());
-    trigger.addEventListener("blur", () => scheduleCollapse());
-    sidebar.addEventListener("mouseleave", () => scheduleCollapse());
-    scheduleCollapse(1800);
+    const queue=()=>{if(!raf)raf=requestAnimationFrame(sync)};
+    const measure=()=>{document.documentElement.style.setProperty("--case-header-height",Math.round(header.getBoundingClientRect().height)+"px");document.documentElement.style.setProperty("--case-chapter-height",compact.matches?Math.round(nav.getBoundingClientRect().height)+"px":"0px");previous=-1;queue()};
+    if ("ResizeObserver" in window) {const ro=new ResizeObserver(measure);ro.observe(header);ro.observe(nav);}
+    compact.addEventListener("change",measure);addEventListener("resize",measure,{passive:true});addEventListener("scroll",queue,{passive:true});measure();
   };
 
   const initGymeraHero = () => {
@@ -3431,4 +3420,85 @@ const coverageSlides = [
     }
     h2 { font-size: clamp(32px, 12vw, 48px); }
   }
+
+  /* PROKHA · shared outer case shell. Product-specific colors, media, UI and scenes above are retained. */
+  :root{--portfolio-bg:#fafafa;--surface:#fff;--case-ink:#09090b;--case-muted:#5b5b63;--case-line:#d9d9df;--case-pale:#f1f1f3;--prokha-blue:#2457f5;--display:Archivo,Arial,sans-serif;--body:"Space Grotesk",Arial,sans-serif}
+  :root[data-theme="dark"]{color-scheme:dark;--portfolio-bg:#18191c;--surface:#202125;--case-ink:#f4f3f0;--case-muted:#bcbec6;--case-line:#45464c;--case-pale:#202125}
+  body{background:var(--portfolio-bg);color:var(--ink);font-family:var(--body)}
+  main{max-width:1800px;margin:auto;grid-template-columns:clamp(210px,19.5vw,280px) minmax(0,1fr);transition:none}
+  .case-sidebar{position:sticky;top:var(--case-header-height,73px);display:flex;flex-direction:column;justify-content:flex-start;align-content:initial;height:auto;min-height:calc(100vh - var(--case-header-height,73px));max-height:calc(100vh - var(--case-header-height,73px));padding:40px 24px;gap:28px;overflow:auto;background:var(--portfolio-bg);color:var(--case-ink);border-color:var(--case-line)}
+  .case-sidebar nav{display:grid;gap:14px}
+  .case-sidebar nav a{font:400 14px/1.35 var(--body);text-transform:none;color:var(--case-muted)}
+  .case-sidebar nav a[aria-current="location"],.case-sidebar nav a:hover{color:var(--prokha-blue);font-weight:600}
+  .sidebar-title{font:600 28px/1.04 var(--display);letter-spacing:-.05em;margin:0}
+  .sidebar-subtitle{margin-top:8px;color:var(--case-muted);font:400 14px/1.45 var(--body)}
+  .case-back{display:inline-block;margin-bottom:24px;color:var(--case-ink);font:600 15px/1.35 var(--body);text-decoration:none}
+  .case-back:hover{color:var(--prokha-blue);text-decoration:underline}
+  .case-content>section{padding:clamp(48px,6vw,96px) clamp(24px,4vw,70px);border-bottom-color:var(--case-line)}
+  .case-content section[id],#figma-viewer{scroll-margin-top:calc(var(--case-header-height,73px) + var(--case-chapter-height,0px) + 8px)}
+  .case-content>section.case-introduction{background:var(--portfolio-bg);color:var(--case-ink);border-bottom:1px solid var(--case-line)}
+  .case-introduction h1{font:600 clamp(48px,7vw,100px)/.96 var(--display);letter-spacing:-.055em;hyphens:none;max-width:none;margin:0 0 28px;overflow-wrap:anywhere}
+  .case-introduction h1 span{display:block;color:var(--prokha-blue);font-weight:500;overflow-wrap:anywhere}
+  .case-intro-text{font:400 clamp(18px,1.55vw,22px)/1.55 var(--body);color:var(--case-muted);max-width:760px;margin:0 0 36px}
+  .case-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--case-line)}
+  .case-facts div{display:block;border-top:0;border-bottom:1px solid var(--case-line);padding:16px 16px 16px 0}
+  .case-facts dt{color:var(--case-muted);font:600 14px/1.35 var(--body);letter-spacing:.05em}
+  .case-facts dd{font:400 16px/1.55 var(--body);text-align:left;margin-top:6px;overflow-wrap:anywhere}
+  .case-intro-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+  .case-action{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding-inline:18px;border:1px solid var(--case-ink);font:600 15px/1.35 var(--body);border-radius:0;text-decoration:none;color:var(--case-ink)}
+  .case-action.dark{background:var(--case-ink);color:var(--portfolio-bg)}
+  .case-action:hover{background:var(--prokha-blue);border-color:var(--prokha-blue);color:white}
+  .case-content>section.hero{padding:0!important}
+  .hero,.hero-sequence{min-height:calc(100svh - var(--case-header-height,73px))}
+  .case-content>section>.section-copy,.case-content>section>.result-copy{max-width:none}
+  .case-content>section>.section-copy>h2,.case-content>section>.section-copy .prokha-chapter-row>h2,.case-content>section>.result-copy>h2,.case-content>section>.result-copy .prokha-chapter-row>h2{font:600 clamp(34px,4vw,56px)/1.04 var(--display);letter-spacing:-.05em}
+  .section-copy>p:last-child,.result-copy>p:last-child{max-width:760px;font:400 18px/1.55 var(--body);margin-top:18px}
+  .brief-section,.quick-read,.contribution-section,.highlights,.result{display:block}
+  .brief-source-video,.quick-grid,.contribution-grid,.highlight-grid{margin-top:32px}
+  .contribution-grid,.highlight-grid{grid-column:1/-1}
+  .coverage-section,.highlights{background:var(--portfolio-bg)}
+  .coverage-section>.section-copy,.highlights>.section-copy{color:var(--case-ink)}
+  .coverage-section>.section-copy>p:last-child,.highlights>.section-copy>p:last-child{color:var(--case-muted)}
+  .gymera-figma-viewer{margin-top:42px}
+  .gymera-figma-viewer h3{font:600 clamp(24px,3vw,34px)/1.12 var(--display);letter-spacing:-.035em;margin:0 0 18px}
+  .gymera-figma-viewer iframe{display:block;width:100%;height:clamp(420px,68vh,720px);border:1px solid var(--case-line);border-radius:4px;background:#fff}
+  .gymera-figma-viewer p{text-align:right;margin:14px 0 0;font:400 13px/1.35 var(--body)}
+  .gymera-figma-viewer p a{text-decoration:underline;text-underline-offset:3px}
+  .next-project{padding-top:22px;padding-bottom:70px;background:var(--portfolio-bg);color:var(--case-ink)}
+  .next-project a{display:block;text-decoration:none;color:inherit}
+  .next-project-copy{display:flex;gap:20px;align-items:flex-end;justify-content:space-between;border-top:1px solid var(--case-line);padding:24px 0}
+  .next-project-copy p{font-size:15px;margin:0 0 12px;color:var(--case-muted)}
+  .next-project-copy h2{font:600 clamp(36px,5vw,70px)/1.03 var(--display);letter-spacing:-.05em;margin:0}
+  .next-project-copy>span{font-size:clamp(36px,5vw,68px);color:var(--prokha-blue)}
+  .next-project-cover{overflow:hidden;aspect-ratio:16/8;background:var(--surface)}
+  .next-project-cover img{display:block;object-fit:cover;object-position:center;width:100%;height:100%;transition:transform .65s cubic-bezier(.22,.7,.2,1)}
+  .next-project a:hover .next-project-cover img{transform:scale(1.035)}
+  .next-project a:hover h2{color:var(--prokha-blue)}
+  .case-chapter-nav,.mobile-back{display:none}
+  @media(max-width:1180px){
+    main{grid-template-columns:1fr}
+    .case-sidebar{display:none}
+    .mobile-back{display:inline-block}
+    .case-chapter-nav{display:block;position:sticky;top:var(--case-header-height,73px);z-index:35;background:var(--portfolio-bg);border-bottom:1px solid var(--case-line);width:100%;min-width:0}
+    .case-chapter-track{display:flex;align-items:stretch;gap:clamp(20px,4vw,36px);padding:0 clamp(20px,6vw,80px);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;white-space:nowrap;touch-action:pan-x pan-y;min-height:48px}
+    .case-chapter-track::-webkit-scrollbar{display:none}
+    .case-chapter-track a{display:flex;align-items:center;position:relative;min-height:48px;flex:none;color:var(--case-muted);font:500 15px/1.2 var(--body);text-decoration:none;text-transform:none}
+    .case-chapter-track a[aria-current="location"]{color:var(--prokha-blue);font-weight:600}
+    .case-chapter-track a[aria-current="location"]::after{content:"";position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--prokha-blue)}
+  }
+  @media(max-width:760px){
+    .case-content>section{padding:48px 20px}
+    .case-introduction h1{font-size:clamp(40px,10.5vw,66px)}
+    .case-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .case-facts div{padding:12px 10px 12px 0}
+    .case-intro-actions .case-action{min-height:50px}
+    .case-chapter-track{padding-inline:20px;gap:24px}
+    .case-chapter-track a{font-size:14px}
+    .case-content>section>.section-copy>h2,.case-content>section>.section-copy .prokha-chapter-row>h2,.case-content>section>.result-copy>h2,.case-content>section>.result-copy .prokha-chapter-row>h2{font-size:clamp(30px,8vw,42px)}
+    .section-copy>p:last-child,.result-copy>p:last-child{font-size:16px}
+    .hero-sequence{min-height:1120px}
+    .gymera-figma-viewer iframe{height:60svh;min-height:320px}
+    .next-project{padding-bottom:45px}
+  }
+  @media(prefers-reduced-motion:reduce){.next-project-cover img{transition:none!important}}
 </style>

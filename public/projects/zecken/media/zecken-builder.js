@@ -139,7 +139,7 @@ class ZeckenBuilder extends HTMLElement {
    <div class="specimen"><span class="tag live">Dein Modell</span><canvas width="800" height="800" role="img" aria-label="Dein veränderbares Modell der Zecke"></canvas><canvas class="comparison" width="800" height="800" aria-hidden="true" hidden></canvas><strong class="score-overlay" aria-hidden="true" hidden></strong></div>
   </div>
   <div class="controls">
-   ${[['Beinlänge','kürzer','länger'],['Hinterleib','kleiner','größer'],['Kopf','kleiner','größer'],['Körpergröße','kleiner','größer']].map(([label,min,max],i)=>`<div class="control"><label for="zb-${i}">${label}</label><input id="zb-${i}" type="range" min="${limits[i][0]}" max="${limits[i][1]}" step="0.01" value="${initial[i]}" disabled><div class="ends" aria-hidden="true"><span>${min}</span><span>${max}</span></div></div>`).join('')}
+   ${[['Körpergröße','kleiner','größer',3],['Hinterleib','kleiner','größer',1],['Kopf','kleiner','größer',2],['Beinlänge','kürzer','länger',0]].map(([label,min,max,i])=>`<div class="control"><label for="zb-${i}">${label}</label><input id="zb-${i}" data-param="${i}" type="range" min="${limits[i][0]}" max="${limits[i][1]}" step="0.01" value="${initial[i]}" disabled><div class="ends" aria-hidden="true"><span>${min}</span><span>${max}</span></div></div>`).join('')}
   </div>
   <div class="bottom">
    <div class="feedback" aria-live="polite" aria-atomic="true">Das Modell wird geladen …</div>
@@ -147,7 +147,7 @@ class ZeckenBuilder extends HTMLElement {
   </div>
   <p class="hint">Spielerischer Vergleich der vier Proportionen, keine wissenschaftliche Messung.</p><div class="movement-actions" hidden role="group" aria-label="Bewegung steuern"><button type="button" data-motion="idle" aria-pressed="true">Ruhe</button><button type="button" data-motion="walk" aria-pressed="false">Gehen</button><button type="button" data-motion="react" aria-pressed="false">Schreckreaktion</button><button type="button" class="motion-slow" aria-pressed="false">Zeitlupe</button><button type="button" class="motion-restart">Neu starten</button><button type="button" class="motion-pause" aria-pressed="false" aria-label="Pause">Pause</button></div><p class="movement-note" hidden aria-live="polite">Dein Modell ist bereit. Lass es gehen oder beobachte seine Schreckreaktion.</p>
  </section>`;
- const [ref,model,overlay]=root.querySelectorAll('canvas'), scoreBadge=root.querySelector('.score-overlay'), inputs=[...root.querySelectorAll('input')],check=root.querySelector('.check'),retry=root.querySelector('.retry'),feedback=root.querySelector('.feedback');
+ const [ref,model,overlay]=root.querySelectorAll('canvas'), scoreBadge=root.querySelector('.score-overlay'), inputs=[...root.querySelectorAll('input')].sort((a,b)=>Number(a.dataset.param)-Number(b.dataset.param)),check=root.querySelector('.check'),retry=root.querySelector('.retry'),feedback=root.querySelector('.feedback');
  let p=initial.slice(), run=0, pending=0, imgs, scanAnimation=null, scanToken=0, checkedResult=null, hasCheckedOnce=false;
  const wrap=root.querySelector('.wrap'), fitStep=document.querySelector('#zecken-step-fit'), motionStep=document.querySelector('#zecken-step-motion'), nextMotion=root.querySelector('.next-motion'), stage=model.parentElement, field=stage.parentElement, controls=root.querySelector('.controls'), bottom=root.querySelector('.bottom'), hint=root.querySelector('.hint'), nextBox=root.querySelector('.motion-next'), motionActions=root.querySelector('.movement-actions'), motionNote=root.querySelector('.movement-note'), poseBtns=[...root.querySelectorAll('[data-motion]')], pauseBtn=root.querySelector('.motion-pause'), slowBtn=root.querySelector('.motion-slow'), restartBtn=root.querySelector('.motion-restart');
  let motionOpen=false, motionMode='idle', motionPaused=false, motionSlow=false, motionRAF=0,lastMotion=0,motionTime=0,motionDistance=0,walkPending=0,walkDrive='auto',motionInView=false,reaction=null,activePose=poseAt('idle',0),transition=null;
@@ -207,7 +207,7 @@ class ZeckenBuilder extends HTMLElement {
  });
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&scanAnimation)scanAnimation.finish()});
  retry.addEventListener('click',()=>{
-  hasCheckedOnce=false;p=randomRound();inputs.forEach((i,j)=>i.value=p[j]);updateLabels();redraw();neutral();retry.hidden=true;inputs[0].focus();
+  hasCheckedOnce=false;p=randomRound();inputs.forEach((i,j)=>i.value=p[j]);updateLabels();redraw();neutral();retry.hidden=true;root.querySelector('#zb-3').focus();
  });
  }
 }

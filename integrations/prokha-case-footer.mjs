@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "parse5";
 import postcss from "postcss";
+import { applyChapterLabels } from "./prokha-chapter-labels.mjs";
 
 const BASE = "/portfolio/";
 const ASSET = "shared/prokha-case-footer";
@@ -106,7 +107,7 @@ function normalizeCaseControls(html) {
     const prev=n.tagName==="button"&&(attr(n,"data-gallery-prev")!==undefined||attr(n,"data-archive-prev")!==undefined||/(?:^|\s)(?:c-prev|sk-prev)(?:\s|$)/.test(c));
     const next=n.tagName==="button"&&(attr(n,"data-gallery-next")!==undefined||attr(n,"data-archive-next")!==undefined||/(?:^|\s)(?:c-next|sk-next)(?:\s|$)/.test(c));
     if(prev||next){add(l.startTag.endOffset,l.endTag.startOffset,uiSvg(prev?"prev":"next","prokha-carousel-symbol"));continue;}
-    const close=n.tagName==="button"&&(/(?:schließ|schliess|close)/i.test(attr(n,"aria-label")||"")||/(?:^|\s)(?:close|modal-close|case-runner-close)(?:\s|$)/.test(c));
+    const close=n.tagName==="button"&&(/(?:schließ|schliess|close|entfernen)/i.test(attr(n,"aria-label")||"")||/(?:^|\s)(?:close|modal-close|case-runner-close)(?:\s|$)/.test(c));
     // Replace edge glyphs in action labels, not arrows used within sentences.
     for(const t of uiTextNodes(n)){
       const loc=location(t);if(!loc)continue;
@@ -125,6 +126,35 @@ function normalizeCaseControls(html) {
   let result=html,last=html.length;
   for(const e of edits){if(e.end>last)continue;result=result.slice(0,e.start)+e.replacement+result.slice(e.end);last=e.start;}
   return result;
+}
+
+
+/* Same public presentation links the case already provides; do not broaden access. */
+const FIGMA_CASES={
+  eichenberg:{key:"sRnGhdXNY2bPq60NpVl1MQ",anchor:"farben"},
+  "dr-langhammer":{key:"p9MAkSxXEAVutaAM55az8h",anchor:"typografie"},
+  "adhs-ulm":{key:"EyxmtEhr0BJEktvQXI1A1l",anchor:"typografie"},
+  schatzkiste:{key:"v2vHHnomaIUTED1ZQlgZtT",anchor:"archive"},
+  bukhta:{key:"BPTp7T8ScyCf3fn3TViDLK",anchor:"outro",single:true}
+};
+const htmlEsc=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+function appendCaseFigma(html,slug){
+  const cfg=FIGMA_CASES[slug];if(!cfg||html.includes('id="prokha-figma-design"'))return html;
+  const nodes=walk(parse(html,{sourceCodeLocationInfo:true}));
+  const main=nodes.find(n=>n.tagName==="main");
+  const link=nodes.find(n=>n.tagName==="a"&&(attr(n,"href")||"").startsWith("https://www.figma.com/design/"+cfg.key+"/"));
+  if(!main||!link)return html; // never guess a private or absent URL
+  const destination=new URL(attr(link,"href"));
+  const embed=new URL(destination.href);embed.hostname="embed.figma.com";embed.searchParams.set("embed-host","prokha");embed.searchParams.set("theme","system");embed.searchParams.set("viewport-controls","true");embed.searchParams.set("page-selector",cfg.single?"false":"true");
+  const viewer='<div class="prokha-figma-section" id="prokha-figma-design"><h3>Gestaltung in Figma</h3><div class="prokha-figma-frame"><iframe title="Interaktiver Figma-Entwurf" loading="lazy" src="'+htmlEsc(embed.href)+'" allow="fullscreen" allowfullscreen></iframe></div><p class="prokha-figma-link"><a href="'+htmlEsc(destination.href)+'" target="_blank" rel="noopener noreferrer">In Figma öffnen '+uiSvg("external")+'</a></p></div>';
+  if(slug==="schatzkiste"){
+    const bottom=nodes.find(n=>hasClass(n,"sk-archive-bottom"));if(bottom&&location(bottom)){const l=location(bottom);return html.slice(0,l.startOffset)+viewer+html.slice(l.endOffset);}
+  }
+  let target=nodes.find(n=>attr(n,"id")===cfg.anchor);
+  if(slug==="bukhta")target=nodes.find(n=>n.tagName==="section"&&hasClass(n,"outro"));
+  target=target||nodes.find(n=>attr(n,"id")==="typografie")||main;
+  const end=location(target)?.endTag?.startOffset;
+  return Number.isInteger(end)?html.slice(0,end)+viewer+html.slice(end):html;
 }
 
 export default function prokhaCaseFooter(){
@@ -181,6 +211,23 @@ export default function prokhaCaseFooter(){
 :root :is(.carousel-controls,.sk-archive-controls)>button[aria-pressed]>svg{width:15px!important;height:15px!important}
 :root :is(.carousel-controls,.sk-archive-controls) button[aria-pressed] svg path[fill="currentColor"],:root :is(.carousel-controls,.sk-archive-controls) button[aria-pressed] svg[fill="currentColor"] path{stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:650px),(pointer:coarse){:root :is(.gallery-arrows,.carousel-controls,.film-controls,.sk-archive-controls)>button{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important}}
+
+/* Media controls may update their text at runtime. Use the same SVG silhouettes
+   without interfering with their original handlers or aria labels. */
+:root :is(.mini-play,.mockup-play,.proto-toggle,.zecken-hero-motion,.c-pause,.sk-pause,.mood-pause){font-size:0!important;display:inline-grid!important;place-items:center!important;padding:0!important;box-sizing:border-box}
+:root button:is(.mini-play,.mockup-play,.proto-toggle,.zecken-hero-motion,.c-pause,.sk-pause,.mood-pause)>svg{display:none!important}
+:root :is(.mini-play,.mockup-play,.proto-toggle,.zecken-hero-motion,.mood-pause){width:38px!important;height:38px!important;min-width:38px;min-height:38px;border-radius:50%!important}
+:root :is(.mini-play,.mockup-play,.proto-toggle,.zecken-hero-motion,.c-pause,.sk-pause,.mood-pause)::before{content:"";display:block;width:15px;height:15px;background:currentColor;mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5.5 4 12.5 8 5.5 12Z' fill='black' stroke='black' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+:root :is(.mini-play,.mockup-play,.proto-toggle,.zecken-hero-motion,.c-pause,.sk-pause,.mood-pause):is([aria-label*="pausieren"],[aria-pressed="false"])::before{mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6 3v10M11 3v10' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")}
+@media(pointer:coarse){:root :is(.mini-play,.mockup-play,.proto-toggle,.zecken-hero-motion,.mood-pause){min-width:44px;min-height:44px;width:44px!important;height:44px!important}}
+@media(prefers-reduced-motion:reduce){:root .mood-pause{display:none!important}}
+.prokha-figma-section{width:100%;min-width:0;margin:clamp(28px,5vw,60px) 0 0;color:var(--ink);box-sizing:border-box}
+.prokha-figma-section h3{font:600 clamp(21px,2.4vw,32px)/1.14 "Archivo",Arial,sans-serif;letter-spacing:-.035em;margin:0 0 16px}
+.prokha-figma-frame{height:clamp(420px,68vh,720px);width:100%;border:1px solid var(--line,#d9d9df);border-radius:4px;overflow:hidden;background:var(--surface,#fff)}
+.prokha-figma-frame iframe{display:block;width:100%;height:100%;border:0}
+.prokha-figma-link{font:400 13px/1.35 "Space Grotesk",Arial,sans-serif;margin:12px 0 0;text-align:right}
+.prokha-figma-link a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:650px){.prokha-figma-frame{height:60svh;min-height:320px}.prokha-figma-section{margin-top:24px}}
 `;
         const sharedDir=join(out,"shared");
         await mkdir(sharedDir,{recursive:true});
@@ -202,9 +249,10 @@ export default function prokhaCaseFooter(){
             }
           }
           const supportsTheme=/data-theme[^{}]*dark/.test(caseCss);
-          try{const updated=transformCase(html,footer,cssLink,jsLink,source(home,fonts),supportsTheme);await writeFile(path,updated);count++;}
+          try{const updated=appendCaseFigma(applyChapterLabels(transformCase(html,footer,cssLink,jsLink,source(home,fonts),supportsTheme),entry.name),entry.name);await writeFile(path,updated);count++;}
           catch(e){throw new Error(`Footer for ${entry.name}: ${e.message}`)}
         }
+        for(const relative of ["index.html","archive/index.html"]){const path=join(out,relative);try{const raw=await readFile(path,"utf8");const normalized=normalizeCaseControls(raw).replace("</head>","<style id=\"prokha-common-arrow-style\">.prokha-ui-arrow{display:inline-block;width:18px;height:18px;vertical-align:-.18em;flex:none;pointer-events:none}.archive-case-link .prokha-ui-arrow{width:15px;height:15px}</style>"+"</head>");await writeFile(path,normalized);}catch(e){if(e.code!=="ENOENT")throw e;}}
         logger.info(`Unified homepage footer on ${count} case pages`);
       }
     }

@@ -33,7 +33,7 @@
     button?.addEventListener("click", () => {
       apply(root.dataset.theme !== "dark", true);
       if (location.hash) history.replaceState(history.state,"",location.pathname+location.search);
-      window.scrollTo({top:0,left:0,behavior:"instant"});
+      window.scrollTo({top:0,left:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
       document.querySelector(".site-header a, .case-global-header a")?.focus({preventScroll:true});
     });
     system.addEventListener("change", () => {

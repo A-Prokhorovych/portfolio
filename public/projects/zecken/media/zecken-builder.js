@@ -55,7 +55,7 @@ class ZeckenBuilder extends HTMLElement {
  root.innerHTML=`
  <style>
  :host{scroll-margin-top:88px;--zb-blue:#2457F5;--zb-border:color-mix(in srgb,currentColor 16%,transparent);display:block;position:relative;font:inherit;color:inherit;box-sizing:border-box}
- *,*::before,*::after{box-sizing:border-box} .wrap{padding:clamp(14px,2.4vw,36px);border:1px solid var(--zb-border);border-radius:8px}
+ *,*::before,*::after{box-sizing:border-box} .wrap{padding:0;border:0;border-radius:0}
  .specimens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,2vw,24px)}
  .specimen{border-radius:6px;position:relative;overflow:hidden;background:#eeece7;color:#202020;aspect-ratio:1/1;min-width:0}
  .specimen::before{content:"";position:absolute;inset:0;background:linear-gradient(to right,#20202008 1px,transparent 1px),linear-gradient(to bottom,#20202008 1px,transparent 1px);background-size:24px 24px;pointer-events:none}
@@ -82,12 +82,10 @@ class ZeckenBuilder extends HTMLElement {
  .title{margin:0 0 5px;font-weight:600;font-size:clamp(1.25rem,3vw,2rem);line-height:1.14;letter-spacing:-.02em}
  .intro{font-size:.95em;line-height:1.5;margin:0 0 22px;max-width:60ch}
  .visually-hidden{position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden}
- @media(max-width:620px){.controls{grid-template-columns:1fr;gap:14px}.bottom{grid-template-columns:1fr;gap:12px}.wrap{padding:14px}.tag{padding:.3em .4em}.buttons{display:flex;gap:8px;flex-wrap:wrap}.buttons button.alt{margin:0}.specimen{aspect-ratio:1/1.10}.specimen canvas{object-fit:contain}}
+ @media(max-width:620px){.controls{grid-template-columns:1fr;gap:14px}.bottom{grid-template-columns:1fr;gap:12px}.wrap{padding:0}.tag{padding:.3em .4em}.buttons{display:flex;gap:8px;flex-wrap:wrap}.buttons button.alt{margin:0}.specimen{aspect-ratio:1/1.10}.specimen canvas{object-fit:contain}}
  @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;}}
  </style>
  <section class="wrap" aria-label="Interaktive Zecken-Studie">
-  <h3 class="title">Setze die Zecke zusammen.</h3>
-  <p class="intro">Passe Beinlänge, Hinterleib und Kopf an die Vorlage an. Wie nah kommst du dem Original?</p>
   <div class="specimens">
    <div class="specimen"><span class="tag">Vorlage</span><canvas width="800" height="800" role="img" aria-label="Gemeiner Holzbock, Originalmodell mit acht Beinen"></canvas></div>
    <div class="specimen"><span class="tag live">Dein Modell</span><canvas width="800" height="800" role="img" aria-label="Dein veränderbares Modell der Zecke"></canvas><canvas class="comparison" width="800" height="800" aria-hidden="true" hidden></canvas><strong class="score-overlay" aria-hidden="true" hidden></strong><span class="overlay-key" hidden>Blau: Vorlage</span></div>

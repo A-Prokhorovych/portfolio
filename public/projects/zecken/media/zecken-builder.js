@@ -61,10 +61,10 @@ class ZeckenBuilder extends HTMLElement {
  .specimen::before{content:"";position:absolute;inset:0;background:linear-gradient(to right,#20202008 1px,transparent 1px),linear-gradient(to bottom,#20202008 1px,transparent 1px);background-size:24px 24px;pointer-events:none}
  .specimen canvas{display:block;width:100%;height:100%;position:relative;object-fit:contain}
  .specimens{max-width:1000px;margin:0 auto}.specimen{max-height:min(48vh,480px)}
- .specimen .comparison{position:absolute;inset:0;opacity:.53;pointer-events:none;z-index:2;transition:opacity .2s ease}.specimen .comparison[hidden],.specimen .score-overlay[hidden],.specimen .overlay-key[hidden]{display:none}
+ .specimen .comparison{position:absolute;inset:0;opacity:.53;pointer-events:none;z-index:2;transition:opacity .2s ease}.specimen .comparison[hidden],.specimen .score-overlay[hidden]{display:none}
  .score-overlay{position:absolute;z-index:3;top:clamp(7px,1vw,16px);right:clamp(7px,1vw,16px);background:#2457f5;color:#fff;padding:.35em .55em;font-weight:600;font-size:clamp(16px,2.4vw,27px);line-height:1;border-radius:4px;box-shadow:0 2px 6px #0002}
- .overlay-key{position:absolute;z-index:3;bottom:8px;left:8px;background:#fff;color:#2457f5;font-weight:600;border-radius:4px;font-size:clamp(10px,1vw,13px);padding:4px 7px}.specimen .comparison[hidden]{opacity:0}
- @media(max-width:620px){.score-overlay{font-size:15px;top:28px;right:5px}.specimen{max-height:none}.overlay-key{font-size:9px;bottom:4px;left:4px;padding:3px 4px}}
+ .specimen .comparison[hidden]{opacity:0}
+ @media(max-width:620px){.score-overlay{font-size:15px;top:28px;right:5px}.specimen{max-height:none}}
  .tag{position:absolute;z-index:1;top:clamp(7px,1vw,16px);left:clamp(7px,1vw,16px);font-size:clamp(10px,1.1vw,13px);letter-spacing:.03em;padding:.35em .6em;border:1px solid #20202025;background:#f8f6f1;border-radius:4px;}
  .tag.live{border-color:#2457F54d;background:#2457F5;color:white}
  .controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2.4vw,36px);margin-top:24px}
@@ -88,7 +88,7 @@ class ZeckenBuilder extends HTMLElement {
  <section class="wrap" aria-label="Interaktive Zecken-Studie">
   <div class="specimens">
    <div class="specimen"><span class="tag">Vorlage</span><canvas width="800" height="800" role="img" aria-label="Gemeiner Holzbock, Originalmodell mit acht Beinen"></canvas></div>
-   <div class="specimen"><span class="tag live">Dein Modell</span><canvas width="800" height="800" role="img" aria-label="Dein veränderbares Modell der Zecke"></canvas><canvas class="comparison" width="800" height="800" aria-hidden="true" hidden></canvas><strong class="score-overlay" aria-hidden="true" hidden></strong><span class="overlay-key" hidden>Blau: Vorlage</span></div>
+   <div class="specimen"><span class="tag live">Dein Modell</span><canvas width="800" height="800" role="img" aria-label="Dein veränderbares Modell der Zecke"></canvas><canvas class="comparison" width="800" height="800" aria-hidden="true" hidden></canvas><strong class="score-overlay" aria-hidden="true" hidden></strong></div>
   </div>
   <div class="controls">
    ${[['Beinlänge','kürzer','länger'],['Hinterleib','kleiner','größer'],['Kopf','kleiner','größer']].map(([label,min,max],i)=>`<div class="control"><label for="zb-${i}">${label}</label><input id="zb-${i}" type="range" min="${limits[i][0]}" max="${limits[i][1]}" step="0.01" value="${initial[i]}" disabled><div class="ends" aria-hidden="true"><span>${min}</span><span>${max}</span></div></div>`).join('')}
@@ -99,19 +99,26 @@ class ZeckenBuilder extends HTMLElement {
   </div>
   <p class="hint">Spielerischer Vergleich der drei Proportionen, keine wissenschaftliche Messung.</p>
  </section>`;
- const [ref,model,overlay]=root.querySelectorAll('canvas'), scoreBadge=root.querySelector('.score-overlay'),overlayKey=root.querySelector('.overlay-key'), inputs=[...root.querySelectorAll('input')],check=root.querySelector('.check'),retry=root.querySelector('.retry'),feedback=root.querySelector('.feedback');
- let p=initial.slice(), run=0, pending=0, imgs;
+ const [ref,model,overlay]=root.querySelectorAll('canvas'), scoreBadge=root.querySelector('.score-overlay'), inputs=[...root.querySelectorAll('input')],check=root.querySelector('.check'),retry=root.querySelector('.retry'),feedback=root.querySelector('.feedback');
+ let p=initial.slice(), run=0, pending=0, imgs, scanAnimation=null, scanToken=0;
  const redraw=()=>{if(!imgs)return;if(pending)cancelAnimationFrame(pending);pending=requestAnimationFrame(()=>{pending=0;draw(model,imgs,p);});};
  const updateLabels=()=>{inputs.forEach((v,i)=>{let x=Number(v.value);v.setAttribute('aria-valuetext',`${Math.round(x*100)} Prozent der Vorlage`);});};
- const clearComparison=()=>{overlay.hidden=true;scoreBadge.hidden=true;overlayKey.hidden=true};const neutral=()=>{clearComparison();feedback.textContent='Vergleiche die Formen und prüfe dein Ergebnis.';};
+ const clearComparison=()=>{scanToken++;if(scanAnimation){scanAnimation.cancel();scanAnimation=null}overlay.hidden=true;scoreBadge.hidden=true;check.disabled=!imgs;};const neutral=()=>{clearComparison();feedback.textContent='Vergleiche die Formen und prüfe dein Ergebnis.';};
  const start=()=>loadImages().then(im=>{imgs=im;draw(ref,imgs,[1,1,1]);draw(model,imgs,p);inputs.forEach(i=>i.disabled=false);check.disabled=false;updateLabels();neutral()}).catch(()=>{feedback.textContent='Das Modell konnte nicht geladen werden.'});
  if('IntersectionObserver' in window){const near=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){near.disconnect();start()}},{rootMargin:'650px 0px'});near.observe(this)}else start();
  inputs.forEach((input,i)=>input.addEventListener('input',()=>{p[i]=Number(input.value);updateLabels();redraw();neutral();retry.hidden=true;}));
  check.addEventListener('click',()=>{
-  let n=score(p),message=n>=95?'Sehr gut! Fast wie die Vorlage.':n>=80?'Schon sehr nah. Schau noch einmal auf die Proportionen.':'Schau noch einmal auf die Proportionen und versuche es erneut.';
-  feedback.innerHTML=`<strong class="visually-hidden">${n} % Übereinstimmung.</strong><span>${message}</span>`;retry.hidden=false;
-  const ctx=overlay.getContext('2d');ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,overlay.width,overlay.height);ctx.globalCompositeOperation='source-over';ctx.drawImage(ref,0,0);ctx.globalCompositeOperation='source-in';ctx.fillStyle='#2457f5';ctx.fillRect(0,0,overlay.width,overlay.height);ctx.globalCompositeOperation='source-over';overlay.hidden=false;scoreBadge.textContent=n+' %';scoreBadge.hidden=false;overlayKey.hidden=false;const r=scoreBadge.getBoundingClientRect();if(r.top<80||r.bottom>innerHeight){this.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+  clearComparison();const token=scanToken;
+  const n=score(p),message=n>=95?'Sehr gut! Fast wie die Vorlage.':n>=80?'Schon sehr nah. Schau noch einmal auf die Proportionen.':'Schau noch einmal auf die Proportionen und versuche es erneut.';
+  feedback.textContent='Proportionen werden verglichen …';retry.hidden=true;check.disabled=true;
+  const ctx=overlay.getContext('2d');ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,overlay.width,overlay.height);ctx.globalCompositeOperation='source-over';ctx.drawImage(ref,0,0);ctx.globalCompositeOperation='source-in';ctx.fillStyle='#2457f5';ctx.fillRect(0,0,overlay.width,overlay.height);ctx.globalCompositeOperation='source-over';overlay.hidden=false;
+  const reveal=()=>{if(token!==scanToken)return;scanAnimation=null;scoreBadge.textContent=n+' %';scoreBadge.hidden=false;feedback.innerHTML=`<strong class="visually-hidden">${n} % Übereinstimmung.</strong><span>${message}</span>`;retry.hidden=false;check.disabled=false;const r=scoreBadge.getBoundingClientRect();if(r.top<80||r.bottom>innerHeight)this.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+  const r=overlay.getBoundingClientRect();if(r.top<80||r.top>innerHeight-120)this.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||document.hidden||!overlay.animate){reveal();return}
+  scanAnimation=overlay.animate([{opacity:0,offset:0},{opacity:.53,offset:.20},{opacity:.18,offset:.29},{opacity:.68,offset:.39},{opacity:.18,offset:.48},{opacity:.68,offset:.58},{opacity:.18,offset:.67},{opacity:.68,offset:.81},{opacity:.53,offset:1}],{duration:1900,easing:'ease-in-out'});
+  scanAnimation.finished.then(reveal).catch(()=>{});
  });
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&scanAnimation)scanAnimation.finish()});
  retry.addEventListener('click',()=>{
   p=randomRound();inputs.forEach((i,j)=>i.value=p[j]);updateLabels();redraw();neutral();retry.hidden=true;inputs[0].focus();
  });

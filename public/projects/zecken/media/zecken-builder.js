@@ -72,9 +72,9 @@ class ZeckenBuilder extends HTMLElement {
  input[type=range]{accent-color:var(--zb-blue);width:100%;cursor:ew-resize;margin:0;height:22px}
  input[type=range]:focus-visible,button:focus-visible{outline:2px solid var(--zb-blue);outline-offset:3px}
  .ends{display:flex;justify-content:space-between;font-size:.73em;opacity:.62;margin-top:3px}
- .bottom{display:grid;grid-template-columns:auto 1fr;gap:12px 24px;align-items:center;margin-top:28px}
+ .bottom{display:grid;grid-template-columns:auto 1fr;gap:12px 24px;align-items:center;margin-top:28px}.buttons{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.buttons button.alt{margin:0}
  button{font:inherit;font-weight:600;cursor:pointer;border:none;background:var(--zb-blue);color:#fff;padding:12px 20px;min-height:44px;border-radius:3px;text-align:center}
- button.alt{color:inherit;background:transparent;border:1px solid var(--zb-border);margin-top:10px}
+ button.alt{color:inherit;background:transparent;border:1px solid var(--zb-border);margin:0}
  button:hover{filter:brightness(.91)}button:disabled{opacity:.5;cursor:default}
  .feedback{display:flex;flex-direction:column;justify-content:center;min-height:54px;font-size:.88em;line-height:1.45}
  .feedback strong{font-size:clamp(20px,3vw,34px);line-height:1.1;color:var(--zb-blue);font-weight:600}
@@ -82,7 +82,7 @@ class ZeckenBuilder extends HTMLElement {
  .title{margin:0 0 5px;font-weight:600;font-size:clamp(1.25rem,3vw,2rem);line-height:1.14;letter-spacing:-.02em}
  .intro{font-size:.95em;line-height:1.5;margin:0 0 22px;max-width:60ch}
  .visually-hidden{position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden}
- @media(max-width:620px){.controls{grid-template-columns:1fr;gap:14px}.bottom{grid-template-columns:1fr;gap:12px}.wrap{padding:0}.tag{padding:.3em .4em}.buttons{display:flex;gap:8px;flex-wrap:wrap}.buttons button.alt{margin:0}.specimen{aspect-ratio:1/1.10}.specimen canvas{object-fit:contain}}
+ @media(max-width:620px){.controls{grid-template-columns:1fr;gap:14px}.bottom{grid-template-columns:1fr;gap:12px}.wrap{padding:0}.tag{padding:.3em .4em}.buttons{display:flex;gap:12px;flex-wrap:wrap}.buttons button.alt{margin:0}.specimen{aspect-ratio:1/1.10}.specimen canvas{object-fit:contain}}
  @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;}}
  </style>
  <section class="wrap" aria-label="Interaktive Zecken-Studie">
@@ -97,7 +97,7 @@ class ZeckenBuilder extends HTMLElement {
    <div class="buttons"><button class="check" disabled>Übereinstimmung prüfen</button><button class="alt retry" hidden>Noch einmal versuchen</button></div>
    <div class="feedback" aria-live="polite" aria-atomic="true">Das Modell wird geladen …</div>
   </div>
-  <p class="hint">Der Wert vergleicht die drei Proportionen des Modells. Er ist eine spielerische Annäherung, keine wissenschaftliche Messung.</p>
+  <p class="hint">Spielerischer Vergleich der drei Proportionen, keine wissenschaftliche Messung.</p>
  </section>`;
  const [ref,model,overlay]=root.querySelectorAll('canvas'), scoreBadge=root.querySelector('.score-overlay'),overlayKey=root.querySelector('.overlay-key'), inputs=[...root.querySelectorAll('input')],check=root.querySelector('.check'),retry=root.querySelector('.retry'),feedback=root.querySelector('.feedback');
  let p=initial.slice(), run=0, pending=0, imgs;

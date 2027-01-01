@@ -54,7 +54,7 @@ class ZeckenBuilder extends HTMLElement {
  const root=this.attachShadow({mode:'open'});
  root.innerHTML=`
  <style>
- :host{--zb-blue:#2457F5;--zb-border:color-mix(in srgb,currentColor 16%,transparent);display:block;position:relative;font:inherit;color:inherit;box-sizing:border-box}
+ :host{scroll-margin-top:88px;--zb-blue:#2457F5;--zb-border:color-mix(in srgb,currentColor 16%,transparent);display:block;position:relative;font:inherit;color:inherit;box-sizing:border-box}
  *,*::before,*::after{box-sizing:border-box} .wrap{padding:clamp(14px,2.4vw,36px);border:1px solid var(--zb-border);border-radius:8px}
  .specimens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,2vw,24px)}
  .specimen{border-radius:6px;position:relative;overflow:hidden;background:#eeece7;color:#202020;aspect-ratio:1/1;min-width:0}
@@ -112,7 +112,7 @@ class ZeckenBuilder extends HTMLElement {
  check.addEventListener('click',()=>{
   let n=score(p),message=n>=95?'Sehr gut! Fast wie die Vorlage.':n>=80?'Schon sehr nah. Schau noch einmal auf die Proportionen.':'Schau noch einmal auf die Proportionen und versuche es erneut.';
   feedback.innerHTML=`<strong class="visually-hidden">${n} % Übereinstimmung.</strong><span>${message}</span>`;retry.hidden=false;
-  const ctx=overlay.getContext('2d');ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,overlay.width,overlay.height);ctx.globalCompositeOperation='source-over';ctx.drawImage(ref,0,0);ctx.globalCompositeOperation='source-in';ctx.fillStyle='#2457f5';ctx.fillRect(0,0,overlay.width,overlay.height);ctx.globalCompositeOperation='source-over';overlay.hidden=false;scoreBadge.textContent=n+' %';scoreBadge.hidden=false;overlayKey.hidden=false;
+  const ctx=overlay.getContext('2d');ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,overlay.width,overlay.height);ctx.globalCompositeOperation='source-over';ctx.drawImage(ref,0,0);ctx.globalCompositeOperation='source-in';ctx.fillStyle='#2457f5';ctx.fillRect(0,0,overlay.width,overlay.height);ctx.globalCompositeOperation='source-over';overlay.hidden=false;scoreBadge.textContent=n+' %';scoreBadge.hidden=false;overlayKey.hidden=false;const r=scoreBadge.getBoundingClientRect();if(r.top<80||r.bottom>innerHeight){this.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
  });
  retry.addEventListener('click',()=>{
   p=randomRound();inputs.forEach((i,j)=>i.value=p[j]);updateLabels();redraw();neutral();retry.hidden=true;inputs[0].focus();

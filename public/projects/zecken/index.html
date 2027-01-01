@@ -209,7 +209,7 @@ function playDevice(){clearTimeout(dTimer);clearTimeout(dStart);device.classList
 io(device,v=>{shown=v;if(v&&!rm.matches){bg.play().catch(()=>{});playDevice()}else{clearTimeout(dTimer);clearTimeout(dStart);movie.pause();bg.pause();device.classList.remove('is-playing','is-mobile');if(rm.matches)device.classList.add('is-mobile')}});movie.addEventListener('ended',()=>{if(shown)playDevice()});
 
 
-const processCards=$('.process-v7 .process-card:not(.research-card):not(.figma-embed-card)'), processInView=new WeakMap();
+const processCards=$$('.process-v7 .process-card:not(.research-card):not(.figma-embed-card)'), processInView=new WeakMap();
 function processMotion(card){const play=processInView.get(card)&&!document.hidden&&(card.classList.contains('is-hover')||card.classList.contains('is-active'))&&!rm.matches;
 const v=$('.process-video',card);if(v){if(play)v.play().catch(()=>{});else{v.pause();if(v.readyState)v.currentTime=0}}const g=$('img[data-motion-src]',card);if(g){const target=play?g.dataset.motionSrc:g.dataset.motionSrc.replace(/\.gif$/,'-still.png');if(g.getAttribute('src')!==target)g.src=target;}}
 processCards.forEach(card=>io(card,on=>{processInView.set(card,on);card.classList.toggle('motion-offscreen',!on);processMotion(card)},{threshold:0}));

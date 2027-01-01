@@ -7,7 +7,7 @@ function exactly(s,oldText,newText,label){if(s.split(oldText).length!==2)throw n
 function walk(node,out=[]){if(node.tagName)out.push(node);for(const n of node.childNodes||[])walk(n,out);return out}
 function patchZecken(s){
  const old='<small>Gemeiner Holzbock · <i>Ixodes ricinus</i> · <time datetime="2026">2026</time></small>';
- const replacement='<small>· <time datetime="2026">2026</time> · <a class="z-portfolio-brand" href="/portfolio/projects/zecken/">PROKHA ↗</a></small>';
+ const replacement='<small>· <time datetime="2026">2026</time> · <a class="z-portfolio-brand" href="/portfolio/">PROKHA ↗</a></small>';
  s=exactly(s,JSON.stringify(old).slice(1,-1),JSON.stringify(replacement).slice(1,-1),"Zecken footer title");
  s=exactly(s,"<title>Kleine Zecke. Große Fragen.</title>","<title>Kleine Zecke. Große Fragen. · 2026 · PROKHA</title>","Zecken page title");
  const nodes=walk(parse(s,{sourceCodeLocationInfo:true}));const about=nodes.find(n=>n.attrs?.some(a=>a.name==="id"&&a.value==="z-about"));
